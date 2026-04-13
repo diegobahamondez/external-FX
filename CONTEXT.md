@@ -55,7 +55,7 @@ Full analog signal path, Pioneer-style effects.
 
 ## Build approach
 - Prototyping on breadboard block by block
-- Each block: SVG schematic first → breadboard test → KiCad 8 schematic file
+- Each block: SVG schematic first → breadboard test → KiCad 10 schematic file
 - Block order: power supply → input stage → BPM engine → echo → delay → reverb → gate → output mixer → balanced I/O
 - IC sockets used throughout (machined pin, Mill-Max 110-41-3xx series)
 
@@ -70,8 +70,8 @@ Full analog signal path, Pioneer-style effects.
 - Musikding order pending (PT2399 x4, V2164D, BTDR-2H Medium, 6x 100k log pot)
 - Mouser order finalised and ready to place (see mouser_full_build.csv)
 - INA217AIP + DRV134PA: source from Farnell or Digi-Key (see farnell_digikey.txt)
+- KiCad 10 installed, starting schematic design
 - Next step: schematic design, block 1 — power supply
-- KiCad 8 not yet installed
 
 ## Files in this folder
 - master_bom.csv — SOURCE OF TRUTH: all final PCB components with confirmed part numbers
