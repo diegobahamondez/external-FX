@@ -23,7 +23,10 @@
       "WebFetch(domain:dev-docs.kicad.org)",
       "WebFetch(domain:gitlab.com)",
       "WebFetch(domain:kicad.github.io)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(sed -n '6616,6730p' \"/c/Program Files/KiCad/10.0/share/kicad/symbols/power.kicad_sym\")",
+      "Bash(sed -n '4453,4600p' \"/c/Program Files/KiCad/10.0/share/kicad/symbols/power.kicad_sym\")",
+      "Bash(sed -n '10990,11070p' \"/c/Program Files/KiCad/10.0/share/kicad/symbols/power.kicad_sym\")"
     ]
   }
 }
