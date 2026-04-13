@@ -1,0 +1,38 @@
+COMPONENTS TO SOURCE MANUALLY
+==============================
+These could not be matched to confirmed Mouser part numbers.
+Search by spec on Mouser, Farnell, or Digi-Key and pick whatever is in stock.
+
+ELECTROLYTIC CAPACITORS (radial, 25V, standard grade)
+------------------------------------------------------
+12x  10uF  25V radial electrolytic
+ 4x  4.7uF 25V radial electrolytic
+ 4x  2.2uF 25V radial electrolytic
+ 4x  22uF  25V radial electrolytic
+ 4x  100uF 25V radial electrolytic
+
+Any reputable brand works: Panasonic, Nichicon, Rubycon, Wurth.
+Search Mouser: "10uF 25V radial" etc., filter by through-hole.
+
+FILM CAPACITORS (through-hole, 63V or higher)
+----------------------------------------------
+ 8x  47nF  film cap through-hole  - PT2399 clock filter
+ 4x  1uF   film cap through-hole  - hi-cut filter paths
+ 1x  100nF film cap through-hole  - reverb pre-delay
+
+WIMA MKS2 or MKP2 are the go-to. Search Mouser: "WIMA 47nF through-hole".
+Polyester (MKT/MKS) is fine. Polypropylene (MKP) is better but larger/pricier.
+
+LOG POTENTIOMETER
+-----------------
+ 6x  100k log (A) taper, 9mm body, 6mm D-shaft, 2.54mm pin pitch
+     Bourns PTV09A series, log taper variant
+     Search Mouser: "PTV09A" + "log" or "audio taper"
+     If unavailable, ALPS RK09L series is a common alternative
+
+TO-220 HEATSINK
+---------------
+ 1x  clip-on heatsink for TO-220 package (for L7805CV)
+     Any small clip heatsink rated for TO-220, thermal resistance <20 C/W
+     Search Mouser: "TO-220 heatsink clip"
+     Brands: Aavid, Ohmite, Wakefield, Assmann

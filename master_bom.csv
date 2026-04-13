@@ -1,0 +1,56 @@
+Qty,Value,Description,Mfr Part Number,Source,Status
+,,ACTIVE ICs,,,,
+4,TL072CP,Dual op-amp DIP-8,TL072CP,Mouser,CONFIRMED
+2,TL071CP,Single op-amp DIP-8,TL071CP,Mouser,CONFIRMED
+1,LM393P,Dual comparator DIP-8,LM393P,Mouser,CONFIRMED
+1,INA217AIP,Balanced line receiver DIP-8,INA217AIP,Farnell/DigiKey,SEARCH
+1,DRV134PA,Balanced line driver DIP-8,DRV134PA,Farnell/DigiKey,SEARCH
+1,ATmega328P-PU,MCU DIP-28 BPM engine,ATMEGA328P-PU,Mouser,CONFIRMED
+1,L7805CV,+5V regulator TO-220,L7805CV,Mouser,CONFIRMED
+2,PT2399,Echo/delay IC DIP-16,PT2399,Musikding,ORDERED
+1,V2164D,Quad VCA DIP-16,V2164D,Musikding,ORDERED
+1,BTDR-2H Medium,Reverb module,BTDR-2H,Musikding,ORDERED
+,,RESISTORS (1% 1/4W metal film) — exact qty TBD at schematic stage,,,,
+10,10k,Metal film resistor,MRS25000C1002FC100,Mouser,CONFIRMED
+10,4.7k,Metal film resistor,MRS25000C4701FC100,Mouser,CONFIRMED
+10,2.2k,Metal film resistor,MRS25000C2201FC100,Mouser,CONFIRMED
+10,22k,Metal film resistor,MRS25000C2202FC100,Mouser,CONFIRMED
+10,47k,Metal film resistor,MRS25000C4702FC100,Mouser,CONFIRMED
+10,100k,Metal film resistor,MRS25000C1003FC100,Mouser,CONFIRMED
+10,220k,Metal film resistor,MRS25000C2203FC100,Mouser,CONFIRMED
+20,1k,Metal film resistor,MRS25000C1001FC100,Mouser,CONFIRMED
+20,470R,Metal film resistor,MFR-25FBF52-470R,Mouser,CONFIRMED
+,,CAPACITORS — ELECTROLYTIC (radial 25V) — exact qty TBD at schematic stage,,,,
+4,100uF 25V,Radial electrolytic,TBD,Mouser/Farnell,SEARCH
+12,10uF 25V,Radial electrolytic,TBD,Mouser/Farnell,SEARCH
+4,22uF 25V,Radial electrolytic,TBD,Mouser/Farnell,SEARCH
+4,4.7uF 25V,Radial electrolytic,TBD,Mouser/Farnell,SEARCH
+4,2.2uF 25V,Radial electrolytic,TBD,Mouser/Farnell,SEARCH
+,,CAPACITORS — FILM (through-hole 63V+) — exact qty TBD at schematic stage,,,,
+8,47nF,Polyester film through-hole,TBD,Mouser,SEARCH
+4,1uF,Polyester film through-hole,TBD,Mouser,SEARCH
+1,100nF,Polyester film through-hole,TBD,Mouser,SEARCH
+,,CAPACITORS — CERAMIC (through-hole),,,,
+40,100nF 50V X7R,Ceramic radial bypass,C315C104M5U5TA,Mouser,CONFIRMED
+4,22pF C0G,Ceramic radial crystal load,K220J15C0GF5TL2,Mouser,CONFIRMED
+,,INDUCTORS,,,,
+2,10uH,Axial inductor PT2399 supply filter,78F100J-RC,Mouser,CONFIRMED
+,,CRYSTAL,,,,
+1,16MHz,HC-49/US through-hole ATmega328P,ECS-160-20-4X,Mouser,CONFIRMED
+,,POTENTIOMETERS,,,,
+6,100k log,9mm D-shaft 6mm rotary - wet level controls,TBD,Mouser,SEARCH
+10,100k lin,9mm D-shaft 6mm rotary - feedback/filter/time,PTV09A-4020F-B104,Mouser,CONFIRMED
+4,10k lin,9mm D-shaft 6mm rotary - gate controls,PTV09A-4020F-B103,Mouser,CONFIRMED
+4,50k lin,9mm D-shaft 6mm rotary - PT2399 delay time,PTV09A-4020F-B503,Mouser,CONFIRMED
+,,SWITCHES,,,,
+8,SPDT slide,2.54mm pitch breadboard switch - bypass,EG1218,Mouser,CONFIRMED
+6,6mm tactile,Through-hole momentary - division + tap tempo,B3F-1000,Mouser,CONFIRMED
+,,LEDS,,,,
+10,5mm red,THT LED - bypass status indicators,WP7113ID,Mouser,CONFIRMED
+2,5mm green,THT LED - power on + BPM beat,WP7113GD,Mouser,CONFIRMED
+,,IC SOCKETS (for final PCB),,,,
+15,DIP-8,Dual wipe IC socket,1-2199298-2,Mouser,CONFIRMED
+3,DIP-16,Dual wipe IC socket,1-2199298-3,Mouser,CONFIRMED
+1,DIP-28,Dual wipe IC socket,1-2199298-8,Mouser,CONFIRMED
+,,MISCELLANEOUS,,,,
+1,TO-220 clip,Heatsink for L7805CV,TBD,Mouser,SEARCH

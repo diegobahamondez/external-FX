@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.mouser.com)",
+      "WebFetch(domain:www.google.com)",
+      "WebFetch(domain:www.digikey.com)",
+      "WebFetch(domain:www.mill-max.com)",
+      "WebFetch(domain:www.bourns.com)",
+      "WebFetch(domain:www.digikey.de)",
+      "WebFetch(domain:www.tme.eu)",
+      "WebFetch(domain:www.reichelt.de)",
+      "WebFetch(domain:www.farnell.com)",
+      "WebFetch(domain:www.newark.com)",
+      "WebFetch(domain:componentsearchengine.com)",
+      "WebFetch(domain:www.tayda.com.au)",
+      "WebFetch(domain:www.taydaelectronics.com)",
+      "WebFetch(domain:www.musikding.de)",
+      "WebFetch(domain:www.thonk.co.uk)",
+      "WebFetch(domain:www.mouser.co.uk)",
+      "WebFetch(domain:mou.sr)",
+      "WebFetch(domain:duckduckgo.com)",
+      "WebFetch(domain:html.duckduckgo.com)"
+    ]
+  }
+}

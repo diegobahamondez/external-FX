@@ -1,0 +1,18 @@
+FARNELL / DIGI-KEY ORDER
+=========================
+These two ICs are unavailable on Mouser. Order from Farnell or Digi-Key.
+
+INA217AIP
+----------
+Qty: 1
+Description: Balanced line receiver / instrumentation amp, DIP-8 (Texas Instruments / Burr-Brown)
+Search: "INA217AIP" on farnell.com or digikey.com
+Note: if out of stock everywhere, the THAT1240 (THAT Corp, SIP-8) is a modern
+      equivalent but requires a different pinout — defer this decision to schematic stage.
+
+DRV134PA
+---------
+Qty: 1
+Description: Balanced line driver, DIP-8 (Texas Instruments / Burr-Brown)
+Search: "DRV134PA" on farnell.com or digikey.com
+Note: same as above — THAT1646 (THAT Corp) is the modern alternative if needed.

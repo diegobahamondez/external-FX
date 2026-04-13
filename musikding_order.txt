@@ -1,0 +1,34 @@
+MUSIKDING.DE ORDER LIST
+========================
+Website: www.musikding.de (ships from Germany, ~3 EUR shipping)
+
+SEARCH TERM / ITEM                     QTY    APPROX PRICE
+-------------------------------------------------------------
+PT2399                                  4     ~0.95 EUR ea
+  Search: "PT2399"
+  Note: buy 4 for spares, you only need 2 for the build
+
+V2164D (CoolAudio Quad VCA)             1     ~4.50 EUR
+  Search: "V2164D"
+  Note: this is the SSM2164 clone used for gate + wet levels
+
+BTDR-2H Medium (Belton reverb brick)    1     ~10 EUR
+  Search: "BTDR-2H" or "Belton BTDR"
+  Note: choose "Medium" (2.5s decay) - best all-round for DJ use
+  The "Short" version also works if Medium is out of stock
+
+Alpha 9mm pot 100k log (A)              6     ~0.80 EUR ea
+  Search: "Alpha pot 100k log" or "RV09 100k log"
+  Note: single-gang, D-shaft, 9mm body - same footprint as Bourns PTV09A
+  Not stocked on Mouser - confirmed available on Musikding
+
+TOTAL MUSIKDING: ~39 EUR + ~3 EUR shipping = ~42 EUR
+-------------------------------------------------------------
+
+NOT BUYING FROM MUSIKDING (already on Mouser or elsewhere):
+  TL072, TL071 -> on Mouser
+  Toggle switches DPDT/SPDT -> on Mouser (EG1218)
+  3-position rotary switches -> replaced by tactile buttons (on Mouser)
+
+Note: musikding.de also has knobs, enclosure hardware, and panel
+components - worth browsing when ready to move to final build.
