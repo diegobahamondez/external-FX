@@ -19,7 +19,11 @@
       "WebFetch(domain:www.mouser.co.uk)",
       "WebFetch(domain:mou.sr)",
       "WebFetch(domain:duckduckgo.com)",
-      "WebFetch(domain:html.duckduckgo.com)"
+      "WebFetch(domain:html.duckduckgo.com)",
+      "WebFetch(domain:dev-docs.kicad.org)",
+      "WebFetch(domain:gitlab.com)",
+      "WebFetch(domain:kicad.github.io)",
+      "WebSearch"
     ]
   }
 }
