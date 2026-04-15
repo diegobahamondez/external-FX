@@ -1,0 +1,11 @@
+[
+  {"ref": "U1",  "part": "L7805",  "value": "L7805CV"},
+  {"ref": "C1",  "part": "C",      "value": "100nF"},
+  {"ref": "C2",  "part": "C",      "value": "100nF"},
+  {"ref": "C3",  "part": "C_Polarized", "value": "100uF 25V"},
+  {"ref": "C4",  "part": "C_Polarized", "value": "100uF 25V"},
+  {"ref": "D1",  "part": "LED",    "value": "PWR_LED green"},
+  {"ref": "R1",  "part": "R",      "value": "1k"},
+  {"ref": "J1",  "part": "Conn_01x02", "value": "+15V_IN"},
+  {"ref": "J2",  "part": "Conn_01x02", "value": "5V_OUT"}
+]

@@ -49,7 +49,7 @@ Full analog signal path, Pioneer-style effects.
 - Gate: threshold (10k lin), attack (100k lin), release (100k lin), hold (100k lin), wet (100k log)
 - Global: dry/wet (100k log)
 - BPM: envelope sensitivity (100k lin)
-- All pots: Bourns PTV09A 9mm D-shaft (lin), Alpha RV09 9mm D-shaft (log from Musikding)
+- All pots: Bourns PTV09A 9mm D-shaft (lin), Alpha RV09 9mm D-shaft (log from Banzai Music)
 - All bypass switches: SPDT slide EG1218 (breadboard), final build TBD
 - Note division: Omron B3F-1000 tactile buttons x3 (one per effect)
 
@@ -66,22 +66,9 @@ Full analog signal path, Pioneer-style effects.
 - Burn bootloader first on bare ATmega328P-PU chip before uploading sketches
 
 ## Status
-- ALL Amazon items bought (Mega, ATtiny85 spare, TM1637, breadboards, jumpers, multimeter, Mean Well RD-35A)
-- Musikding order pending (PT2399 x4, V2164D, BTDR-2H Medium, 6x 100k log pot)
-- Mouser order finalised and ready to place (see mouser_full_build.csv)
-- INA217AIP + DRV134PA: source from Farnell or Digi-Key (see farnell_digikey.txt)
-- KiCad 10 installed, starting schematic design
+- ALL parts ordered — Amazon (arriving tomorrow), Mouser, Banzai Music
+- KiCad 10 installed
 - Next step: schematic design, block 1 — power supply
 
 ## Files in this folder
-- master_bom.csv — SOURCE OF TRUTH: all final PCB components with confirmed part numbers
-- mouser_full_build.csv — Mouser-only BOM (confirmed PNs, ready to import via BOM tool)
-- sourcing_manual.txt — parts searched manually by spec (now mostly resolved)
-- farnell_digikey.txt — INA217AIP + DRV134PA: unavailable on Mouser
-- musikding_order.txt — PT2399 x4, V2164D, BTDR-2H Medium, 6x 100k log pot
-- amazon_phase2.txt — all items bought
-
-## Web search notes (for future reference)
-- Mouser product pages and search URLs consistently time out via WebFetch
-- DuckDuckGo (html.duckduckgo.com/html/?q=...) reliably returns results
-- Use DuckDuckGo for part number lookups, then verify on distributor site manually
+- master_bom.csv — SOURCE OF TRUTH: all final PCB components with part numbers and order status

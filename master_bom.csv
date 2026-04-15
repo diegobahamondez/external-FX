@@ -1,56 +1,56 @@
 Qty,Value,Description,Mfr Part Number,Source,Status
 ,,ACTIVE ICs,,,
-4,TL072CP,Dual op-amp DIP-8,TL072CP,Mouser,CONFIRMED
-2,TL071CP,Single op-amp DIP-8,TL071CP,Mouser,CONFIRMED
-1,LM393P,Dual comparator DIP-8,LM393P,Mouser,CONFIRMED
-1,INA217AIP,Balanced line receiver DIP-8,INA217AIP,Farnell/DigiKey,SEARCH
-1,DRV134PA,Balanced line driver DIP-8,DRV134PA,Farnell/DigiKey,SEARCH
-1,ATmega328P-PU,MCU DIP-28 BPM engine,ATMEGA328P-PU,Mouser,CONFIRMED
-1,L7805CV,+5V regulator TO-220,L7805CV,Mouser,CONFIRMED
-2,PT2399,Echo/delay IC DIP-16,PT2399,Musikding,PENDING
-1,V2164D,Quad VCA DIP-16,V2164D,Musikding,PENDING
-1,BTDR-2H Medium,Reverb module,BTDR-2H,Musikding,PENDING
+4,TL072CP,Dual op-amp DIP-8,TL072CP,Mouser,ORDERED
+2,TL071CP,Single op-amp DIP-8,TL071CP,Mouser,ORDERED
+1,LM393P,Dual comparator DIP-8,LM393P,Mouser,ORDERED
+1,INA217AIP,Balanced line receiver DIP-8,INA217AIP,Banzai Music,ORDERED
+1,DRV134PA,Balanced line driver DIP-8,DRV134PA,Banzai Music,ORDERED
+1,ATmega328P-PU,MCU DIP-28 BPM engine,ATMEGA328P-PU,Mouser,ORDERED
+1,L7805CV,+5V regulator TO-220,L7805CV,Mouser,ORDERED
+2,PT2399,Echo/delay IC DIP-16,PT2399,Banzai Music,ORDERED
+1,V2164D,Quad VCA DIP-16,V2164D,Banzai Music,ORDERED
+1,BTDR-2H Medium,Reverb module,BTDR-2H,Banzai Music,ORDERED
 ,,RESISTORS (1% metal film through-hole),,,
-10,10k,Metal film resistor,MRS25000C1002FC100,Mouser,CONFIRMED
-10,4.7k,Metal film resistor,MRS25000C4701FC100,Mouser,CONFIRMED
-10,2.2k,Metal film resistor,MRS25000C2201FC100,Mouser,CONFIRMED
-10,22k,Metal film resistor,MRS25000C2202FC100,Mouser,CONFIRMED
-10,47k,Metal film resistor,MRS25000C4702FC100,Mouser,CONFIRMED
-10,100k,Metal film resistor,MRS25000C1003FC100,Mouser,CONFIRMED
-10,220k,Metal film resistor,MRS25000C2203FC100,Mouser,CONFIRMED
-20,1k,Metal film resistor,MRS25000C1001FC100,Mouser,CONFIRMED
-20,470R,Metal film resistor,MFR-25FBF52-470R,Mouser,CONFIRMED
+10,10k,Metal film resistor,MRS25000C1002FC100,Mouser,ORDERED
+10,4.7k,Metal film resistor,MRS25000C4701FC100,Mouser,ORDERED
+10,2.2k,Metal film resistor,MRS25000C2201FC100,Mouser,ORDERED
+10,22k,Metal film resistor,MRS25000C2202FC100,Mouser,ORDERED
+10,47k,Metal film resistor,MRS25000C4702FC100,Mouser,ORDERED
+10,100k,Metal film resistor,MRS25000C1003FC100,Mouser,ORDERED
+10,220k,Metal film resistor,MRS25000C2203FC100,Mouser,ORDERED
+20,1k,Metal film resistor,MRS25000C1001FC100,Mouser,ORDERED
+20,470R,Metal film resistor,MFR-25FBF52-470R,Mouser,ORDERED
 ,,CAPACITORS — ELECTROLYTIC (radial polarized),,,
-4,100uF 25V,Radial electrolytic,EEU-HD1E101H,Mouser,CONFIRMED
-12,10uF 25V,Radial electrolytic,EEA-FC1E100,Mouser,CONFIRMED
-4,22uF 25V,Radial electrolytic,ECE-A1EN220XI,Mouser,CONFIRMED
-4,4.7uF 25V,Radial electrolytic,ECE-A1EKS4R7,Mouser,CONFIRMED
-4,2.2uF 50V,Radial electrolytic,ECE-A1HKA2R2,Mouser,CONFIRMED
+4,100uF 25V,Radial electrolytic,EEU-HD1E101H,Mouser,ORDERED
+12,10uF 25V,Radial electrolytic,EEA-FC1E100,Mouser,ORDERED
+4,22uF 25V,Radial electrolytic,ECE-A1EN220XI,Mouser,ORDERED
+4,4.7uF 25V,Radial electrolytic,ECE-A1EKS4R7,Mouser,ORDERED
+4,2.2uF 50V,Radial electrolytic,ECE-A1HKA2R2,Mouser,ORDERED
 ,,CAPACITORS — FILM (through-hole),,,
-8,47nF 250V,Polypropylene film - PT2399 clock filter,MKP2-.047/250/10,Mouser,CONFIRMED
-4,1uF 63V,Polyester film - hi-cut filter paths,MKS2-1/63/10T,Mouser,CONFIRMED
-1,100nF 250V,Polyester film - reverb pre-delay,MKS2F031001E00JSSD,Mouser,CONFIRMED
+8,47nF 250V,Polypropylene film - PT2399 clock filter,MKP2-.047/250/10,Mouser,ORDERED
+4,1uF 63V,Polyester film - hi-cut filter paths,MKS2-1/63/10T,Mouser,ORDERED
+1,100nF 250V,Polyester film - reverb pre-delay,MKS2F031001E00JSSD,Mouser,ORDERED
 ,,CAPACITORS — CERAMIC (through-hole),,,
-40,100nF 50V X7R,Ceramic radial bypass,1C20X7R104K050B,Mouser,CONFIRMED
-4,22pF C0G,Ceramic radial crystal load caps,K220J15C0GF5TL2,Mouser,CONFIRMED
+40,100nF 50V X7R,Ceramic radial bypass,1C20X7R104K050B,Mouser,ORDERED
+4,22pF C0G,Ceramic radial crystal load caps,K220J15C0GF5TL2,Mouser,ORDERED
 ,,INDUCTORS,,,
-2,10uH,Axial inductor - PT2399 supply filter,78F100J-RC,Mouser,CONFIRMED
+2,10uH,Axial inductor - PT2399 supply filter,78F100J-RC,Mouser,ORDERED
 ,,CRYSTAL,,,
-2,16MHz,HC-49/US through-hole - ATmega328P (1 spare),ECS-160-20-4X,Mouser,CONFIRMED
+2,16MHz,HC-49/US through-hole - ATmega328P (1 spare),ECS-160-20-4X,Mouser,ORDERED
 ,,POTENTIOMETERS,,,
-6,100k log,9mm D-shaft rotary - wet level controls,Alpha RV09 100k log,Musikding,PENDING
-10,100k lin,9mm D-shaft rotary - feedback/filter/time,PTV09A-4020F-B104,Mouser,CONFIRMED
-4,10k lin,9mm D-shaft rotary - gate controls,PTV09A-4020F-B103,Mouser,CONFIRMED
-4,50k lin,9mm D-shaft rotary - PT2399 delay time,PTV09A-4020F-B503,Mouser,CONFIRMED
+6,100k log,9mm D-shaft rotary - wet level controls,Alpha RV09 100k log,Banzai Music,ORDERED
+10,100k lin,9mm D-shaft rotary - feedback/filter/time,PTV09A-4020F-B104,Mouser,ORDERED
+4,10k lin,9mm D-shaft rotary - gate controls,PTV09A-4020F-B103,Mouser,ORDERED
+4,50k lin,9mm D-shaft rotary - PT2399 delay time,PTV09A-4020F-B503,Mouser,ORDERED
 ,,SWITCHES,,,
-8,SPDT slide,2.54mm pitch - bypass switches,EG1218,Mouser,CONFIRMED
-6,6mm tactile,Through-hole momentary - division + tap tempo,B3F-1000,Mouser,CONFIRMED
+8,SPDT slide,2.54mm pitch - bypass switches,EG1218,Mouser,ORDERED
+6,6mm tactile,Through-hole momentary - division + tap tempo,B3F-1000,Mouser,ORDERED
 ,,LEDS,,,
-10,5mm red,THT LED - bypass status indicators,WP7113ID,Mouser,CONFIRMED
-2,5mm green,THT LED - power on + BPM beat,WP7113GD,Mouser,CONFIRMED
+10,5mm red,THT LED - bypass status indicators,WP7113ID,Mouser,ORDERED
+2,5mm green,THT LED - power on + BPM beat,WP7113GD,Mouser,ORDERED
 ,,IC SOCKETS (for final PCB),,,
-15,DIP-8,Machined pin IC socket,110-41-308-41-001000,Mouser,CONFIRMED
-3,DIP-16,Machined pin IC socket,110-41-316-41-001000,Mouser,CONFIRMED
-1,DIP-28,Machined pin IC socket,110-41-328-41-001000,Mouser,CONFIRMED
+15,DIP-8,Machined pin IC socket,110-41-308-41-001000,Mouser,ORDERED
+3,DIP-16,Machined pin IC socket,110-41-316-41-001000,Mouser,ORDERED
+1,DIP-28,Machined pin IC socket,110-41-328-41-001000,Mouser,ORDERED
 ,,MISCELLANEOUS,,,
-1,TO-220 clip,Heatsink for L7805CV,268-85CTE,Mouser,CONFIRMED
+1,TO-220 clip-on,Heatsink for L7805CV,268-85CTE,Mouser,ORDERED
