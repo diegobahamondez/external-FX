@@ -3,8 +3,6 @@ Qty,Value,Description,Mfr Part Number,Source,Status
 4,TL072CP,Dual op-amp DIP-8,TL072CP,Mouser,ORDERED
 2,TL071CP,Single op-amp DIP-8,TL071CP,Mouser,ORDERED
 1,LM393P,Dual comparator DIP-8,LM393P,Mouser,ORDERED
-1,INA217AIP,Balanced line receiver DIP-8,INA217AIP,Banzai Music,ORDERED
-1,DRV134PA,Balanced line driver DIP-8,DRV134PA,Banzai Music,ORDERED
 1,ATmega328P-PU,MCU DIP-28 BPM engine,ATMEGA328P-PU,Mouser,ORDERED
 1,L7805CV,+5V regulator TO-220,L7805CV,Mouser,ORDERED
 2,PT2399,Echo/delay IC DIP-16,PT2399,Banzai Music,ORDERED

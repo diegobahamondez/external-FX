@@ -1,7 +1,7 @@
 # DJ FX Unit — Project Context
 
 ## What this is
-Custom analog FX device for Allen Heath Xone:43 mixer (Send/Return loop).
+Custom analog FX device for Allen & Heath Xone:43 mixer (RCA Send/Return loop).
 Full analog signal path, Pioneer-style effects.
 
 ## Effects (in signal chain order)
@@ -20,9 +20,9 @@ Full analog signal path, Pioneer-style effects.
 - Outputs BPM-derived clock to Echo, Delay, Gate circuits
 
 ## I/O
-- Balanced TRS input: INA217AIP (DIP-8)
-- Balanced TRS output: DRV134PA (DIP-8)
-- Unbalanced signal path internally
+- Unbalanced RCA input: Direct to internal path (buffer recommended)
+- Unbalanced RCA output: Direct from output mixer/buffer
+- Unbalanced signal path internally (matches Xone:43 SEND/RETURN)
 
 ## Power supply
 - Mean Well RD-35A — already bought, BUT outputs +5V/4A and +12V/1.5A (both positive, no negative rail) — unusable as-is for analog section
@@ -34,16 +34,14 @@ Full analog signal path, Pioneer-style effects.
 - No bridge rectifier or linear regs needed
 
 ## Power rail current budget
-- +12V or +15V: ~35mA actual, ~55mA with margin (INA217, DRV134, TL072×6, TL071×3, LM393, V2164D)
-- −12V or −15V: ~35mA actual, ~55mA with margin (same ICs, symmetric draw)
+- +12V or +15V: ~30mA actual, ~50mA with margin (TL072×6, TL071×3, LM393, V2164D)
+- −12V or −15V: ~30mA actual, ~50mA with margin (same ICs, symmetric draw)
 - +5V: ~125mA actual, ~190mA with margin (PT2399×2, ATmega328P, TM1637+display, BTDR-2H)
 
 ## Key ICs
 - TL072CP — dual op-amp (signal path, filters)
-- TL071CP — single op-amp (output buffers)
+- TL071CP — single op-amp (input/output buffers)
 - LM393P — dual comparator (BPM envelope detect + gate trigger)
-- INA217AIP — balanced input receiver
-- DRV134PA — balanced output driver
 - PT2399 x2 — echo + delay
 - BTDR-2H Medium — reverb brick
 - V2164D — quad VCA (gate chopper + per-effect wet levels)
@@ -64,7 +62,7 @@ Full analog signal path, Pioneer-style effects.
 ## Build approach
 - Prototyping on breadboard block by block
 - Each block: SVG schematic first → breadboard test → KiCad 10 schematic file
-- Block order: power supply → input stage → BPM engine → echo → delay → reverb → gate → output mixer → balanced I/O
+- Block order: power supply → input stage → BPM engine → echo → delay → reverb → gate → output mixer → RCA I/O
 - IC sockets used throughout (machined pin, Mill-Max 110-41-3xx series)
 
 ## Programmer setup
