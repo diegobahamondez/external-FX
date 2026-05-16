@@ -20,16 +20,18 @@ The **mono output** of the TL072CP buffer is our signal source for this stage.
 
 ## BTDR-2H Module — Quick Reference
 
-### Pinout (left to right, label facing you, pins toward you)
+### Pinout (verify orientation first)
 
-| Pin | Function | Connect to |
-|-----|----------|------------|
-| 1 | **+5V** | +5V rail (from PSU) |
-| 2 | **Power GND** | 0V / GND rail |
-| 3 | **Input** | Audio signal (from driver stage) |
-| 4 | **Signal GND** | 0V / GND rail (internally connected to pin 2) |
-| 5 | **Output 2** | Recovery op-amp input |
-| 6 | **Output 1** | Recovery op-amp input |
+When the label is facing you (readable) and the pins point down into the breadboard, the module itself is typically marked **`6 5 4 3 2 1` left → right**. That means **pin 1 is the right-most pin** (and is **+5V**).
+
+| Pin | Function | Physical position (label facing you, pins down) | Connect to |
+|-----|----------|----------------------------------------------|------------|
+| 1 | **+5V** | right-most pin | +5V rail (from PSU) |
+| 2 | **Power GND (PGND)** | 2nd from right | 0V / GND rail |
+| 3 | **Input (VIN)** | 3rd from right | Audio signal (from buffer/driver stage) |
+| 4 | **Signal GND (SGND)** | 4th from right | 0V / GND rail *(note: internally tied to pin 2)* |
+| 5 | **Output 2 (VOUT2)** | 2nd from left | Recovery/mix stage input |
+| 6 | **Output 1 (VOUT1)** | left-most pin | Recovery/mix stage input |
 
 ### Key Electrical Specs
 
@@ -66,7 +68,7 @@ TL072 mono out
                      ▼
               TL072 inverting input (second half)
               ├── Rf = 100kΩ feedback
-              ├── Cf = damp pot + cap (variable LPF)
+              ├── Cf = optional damp cap/network
               │
               ▼
           TL072 output → speakers (via output cap if needed)
@@ -79,11 +81,12 @@ TL072 mono out
 ### Step 1 — Power the BTDR-2H
 
 1. Place the BTDR-2H on the breadboard. Orient it so the label text faces you and pins point down into the board.
-2. **Pin 1** → +5V rail
-3. **Pin 2** → GND rail
-4. **Pin 4** → GND rail (redundant but good practice)
-5. Add a **100nF ceramic bypass cap** between pin 1 and pin 2, as close to the brick as possible — this filters digital noise from the internal PT2399s.
-6. *(Optional but recommended)* Add a **10µF electrolytic** in parallel for bulk decoupling (+5V to GND near the brick).
+2. Confirm the pin order on the module body: **`6 5 4 3 2 1` left → right**, so **pin 1 (+5V)** is on the **right**.
+3. **Pin 1** → +5V rail
+4. **Pin 2** → GND rail
+5. **Pin 4** → GND rail (redundant but good practice)
+6. Add a **100nF ceramic bypass cap** between pin 1 and pin 2, as close to the brick as possible — this filters digital noise from the internal PT2399s.
+7. *(Optional but recommended)* Add a **10µF electrolytic** in parallel for bulk decoupling (+5V to GND near the brick).
 
 > Parts from BOM: 100nF ceramics (1C20X7R104K050B) and 10µF electrolytics (EEA-FC1E100).
 
@@ -91,28 +94,32 @@ TL072 mono out
 
 ### Step 2 — Drive the BTDR-2H Input
 
-The mono output of the TL072 buffer swings around 0V (±12V rails). The BTDR-2H expects a signal up to 1.5V peak into ~10kΩ. Your mixer output level (passive summing with 100kΩ to ground) is already well attenuated, but we add a series resistor for safety and impedance matching.
+The mono output of the TL072 buffer swings around 0V (±12V rails). The BTDR-2H input is **~10kΩ** and is specified for **≤ 1.5V peak**. The module is internally AC-coupled, so a coupling cap is optional here; we still keep one as a “belt & suspenders” DC blocker.
+
+> The BTDR-2 datasheet application circuit uses an **active inverting driver stage** (R1/C1/R2) to set level and apply a strong pre-EQ high-pass. In this phase we’re intentionally keeping the interface simple (buffer → brick) and will add/tune pre-EQ later if needed.
 
 1. From the **TL072 buffer output pin (pin 1 or pin 7**, depending on which half you used):
    - Connect a **1µF film capacitor** in series (AC coupling safety — blocks any DC offset). BOM part: `MKS2-1/63/10T`.
    - From the other leg of the cap, connect a **4.7kΩ resistor** in series.
    - The other end of the 4.7kΩ goes to **BTDR-2H Pin 3** (Input).
 
-> **Why 4.7kΩ?** Combined with the brick's ~10kΩ input impedance, this forms a voltage divider that attenuates the signal by roughly ×0.68 (−3.3 dB). This keeps the signal safely under the 1.5V peak limit even if the buffer output reaches ~2V peak. It also provides current limiting. If your signal is already very low, you can reduce this to 1kΩ or bridge it entirely for testing.
+> **Why 4.7kΩ?** It’s a simple **pad/current limiter**, not “impedance matching”. With ~10kΩ input impedance it attenuates by about ×0.68 (≈ −3.3 dB). If the brick distorts, increase the series resistor (e.g., 10kΩ) or add a simple divider/trim. If the reverb is too quiet, reduce the series resistor.
 
 ---
 
-### Step 3 — Sum the Two Reverb Outputs (Mono Recovery)
+### Step 3 — Recover the Reverb Output (Mono)
 
 The BTDR-2H provides two outputs (pin 5 and pin 6) with slightly different reverb character. For mono, we sum them into an inverting op-amp stage using the **second half of the same TL072CP**.
 
 > **Design decision — using only one output vs. summing both:**
-> The GGG D-VERB documentation notes that using a single output is sufficient for mono. However, summing both outputs through matched resistors gives a slightly fuller reverb sound due to the internal phase differences between the two taps. For this test, we sum both — if it sounds phasey or thin, you can disconnect one.
+> Many builds use **only one output** for mono, and (per GGG D‑VERB notes) tying both outputs together for mono doesn’t necessarily sound “deeper”. For this phase you can:
+> - **Option A (simplest):** use **one output only** (pin 5 *or* pin 6)
+> - **Option B (what we wire below):** sum both outputs through resistors
 
 **Wiring the recovery/summing amplifier (TL072CP — second op-amp half, pins 5/6/7):**
 
-1. **Pin 5 (Out2)** of BTDR-2H → **47kΩ resistor** → TL072 **pin 6** (inverting input of op-amp B)
-2. **Pin 6 (Out1)** of BTDR-2H → **47kΩ resistor** → TL072 **pin 6** (same inverting input node)
+1. **BTDR pin 5 (Output 2)** → **47kΩ resistor** → TL072 **pin 6** (inverting input of op-amp B)
+2. **BTDR pin 6 (Output 1)** → **47kΩ resistor** → TL072 **pin 6** (same inverting input node)
 3. **Feedback resistor:** 100kΩ from TL072 **pin 7** (output B) back to **pin 6** (inverting input B)
 4. **TL072 pin 5** (non-inverting input B) → **GND** (0V reference, since we're on ±12V split supply)
 
@@ -121,23 +128,21 @@ The BTDR-2H provides two outputs (pin 5 and pin 6) with slightly different rever
 - The brick's outputs are relatively low level, so this makeup gain is appropriate
 - The inverting topology inverts polarity — irrelevant for a reverb wet signal
 
+> If the output clips your next device, do **Option A** (use only one BTDR output), or reduce gain (lower Rf and/or increase Rin).
+
 ---
 
-### Step 4 — Damp Control (Variable Low-Pass Filter)
+### Step 4 — Damp Control (optional, add after basic function works)
 
 The "damp" control rolls off high frequencies from the reverb output, making the tail darker/warmer. This is implemented as a **capacitor in parallel with the feedback resistor**, creating a first-order LPF in the feedback path.
 
-**Option A — Fixed damp (for initial testing):**
-- Place a **4.7nF ceramic or film cap** in parallel with the 100kΩ feedback resistor
-- Cutoff: f = 1 / (2π × 100k × 4.7n) ≈ **339 Hz** — quite dark, good for lush reverb
+The exact damp topology is flexible, but **avoid very large caps** here unless you intentionally want an extremely dark sound (e.g., 4.7nF across 100kΩ gives a corner in the few-hundred-Hz range).
 
-**Option B — Variable damp (final build, matches CONTEXT.md):**
-- Wire a **100kΩ linear pot** (damp pot, BOM: PTV09A-4020F-B104) in series with a **1nF cap**
-- Place this series combination in parallel with the 100kΩ feedback resistor
-- Pot fully CW (0Ω): cutoff ≈ 1 / (2π × 100k × 1n) ≈ **1.6 kHz** (brightest)
-- Pot fully CCW (100kΩ): cutoff ≈ 1 / (2π × 200k × 1n) ≈ **800 Hz** (darkest)
+**Recommended starting points (feedback-cap method):**
+- **Fixed damp:** try **330pF–1nF** across the 100kΩ feedback resistor
+- **Variable damp:** put your **damp pot** in series with a small cap (e.g., 220pF–1nF) and place that series network in parallel with the feedback resistor
 
-> For the first breadboard test, **start with Option A** (fixed 4.7nF) or **omit the damp cap entirely** to confirm the circuit works. Swap to Option B once you're satisfied with the reverb tone.
+> For the first breadboard test, **omit the damp parts entirely**. Once the reverb works, add a small cap and tune by ear.
 
 ---
 
@@ -164,10 +169,10 @@ Since you're testing against your speakers and the op-amp output is already low-
 | 1 | 4.7kΩ resistor | MRS25000C4701FC100 | Input series R / attenuator |
 | 2 | 47kΩ resistor | MRS25000C4702FC100 | Output summing inputs |
 | 1 | 100kΩ resistor | MRS25000C1003FC100 | Feedback resistor |
-| 1 | 4.7nF cap | *(not in BOM — optional for damp)* | Fixed damp filter |
+| 1 | 330pF–1nF cap | *(not in BOM — optional for damp)* | Damp HF rolloff |
 | — | TL072CP (second half) | TL072CP | Recovery amplifier (already on board) |
 
-> **Note:** 4.7nF capacitor is not in the BOM. For initial testing, omit the damp cap entirely — the circuit will work fine, just brighter. Source small-value caps separately for the variable damp later.
+> **Note:** For initial testing, omit the damp cap entirely — the circuit will work fine, just brighter. Source small-value caps later and tune by ear.
 
 ---
 
@@ -200,8 +205,8 @@ Since you're testing against your speakers and the op-amp output is already low-
 ## Sources & References
 
 ### BTDR-2H Datasheet & Pinout
-- **Accutronics/Belton BTDR-2H datasheet** — Available from [Tone Tubes](https://tonetubes.co.za) and [SynthCube](https://synthcube.com). Confirms 6-pin layout: +5V / PGND / IN / SGND / OUT2 / OUT1. Specifies +5V regulated supply, 10kΩ input impedance, 1.5V peak max input, internally AC-coupled I/O.
-- **Brian Neunaber application notes** — The module designer's original documentation on biasing and interfacing the BTDR-2H with op-amp circuits.
+- **Accutronics/Belton BTDR-2 datasheet (PDF)** — pin functions, specs (VIN max 1.5Vpeak, ZIN 10kΩ, ZOUT 220Ω), and the “Common” note for split-supply vs single-supply: https://pedalpartsandkits.com/content/btdr2.pdf
+- Alternate mirror (same datasheet family, includes the pin numbering on the module graphic): https://diy.smallbearelec.com/Library/Datasheets/Belton_BTDR-2.pdf
 
 ### Reference Circuits
 - **"Box of Hall" reverb pedal** — [Tagboard Effects](http://tagboardeffects.blogspot.com) — Community-verified stripboard layout using TL074 (quad op-amp) around the BTDR-2H. Shows input buffer, output summing, and damp filter stages. Our circuit simplifies this to a TL072 (dual) since we already have buffering upstream.
@@ -214,9 +219,9 @@ Since you're testing against your speakers and the op-amp output is already low-
 |----------|-----------|--------|
 | AC coupling cap at input (1µF) | Safety measure — BTDR-2H is internally AC-coupled but a cap guarantees zero DC even if buffer has offset | Belton datasheet; PedalPCB community consensus |
 | 4.7kΩ series input resistor | Forms voltage divider with 10kΩ Zin, attenuates ~3 dB, protects against overdrive beyond 1.5V peak | Belton datasheet max input spec |
-| Summing both outputs (47kΩ each) | Fuller reverb sound from two decorrelated taps; GGG notes single output is also fine | GGG D-VERB docs; Box of Hall schematic |
-| 100kΩ feedback = ~×2.1 gain | Makeup gain for the low-level brick output; matches Box of Hall gain structure | Box of Hall schematic; standard inverting summing amp design |
-| Damp cap in feedback path | Standard active LPF technique; 4.7nF across 100kΩ gives ~340 Hz rolloff | Box of Hall "Dampen" control; op-amp filter theory |
+| Summing both outputs (47kΩ each) | Optional for mono; many builds use a single output, and summing both isn’t required for a good mono result | GGG D-VERB docs; Belton datasheet (“stereo outputs may be summed for mono”) |
+| 100kΩ feedback = ~×2.1 gain | Starting-point makeup gain for wet-only test; adjust Rf/Rin as needed for your speaker amp input | Standard inverting summing amp design |
+| Damp = small HF rolloff | Implement after basic function works; use small caps (hundreds of pF to ~1nF range) and tune by ear | Box of Hall / Verb-style builds; general RC filter practice |
 | No Vref bias needed | ±12V split supply means signal sits at 0V — no virtual ground divider needed unlike 9V single-supply pedals | Standard split-supply op-amp practice |
 
 ---
