@@ -8,6 +8,7 @@ Qty,Value,Description,Mfr Part Number,Source,Status
 2,PT2399,Echo/delay IC DIP-16,PT2399,Banzai Music,ORDERED
 1,V2164D,Quad VCA DIP-16,V2164D,Banzai Music,ORDERED
 1,BTDR-2H Medium,Reverb module,BTDR-2H,Banzai Music,ORDERED
+3,MCP4131-503E/P,50 kΩ SPI digipot DIP-8,MCP4131-503E/P,Mouser,TO BUY
 ,,RESISTORS (1% metal film through-hole),,,
 10,10k,Metal film resistor,MRS25000C1002FC100,Mouser,ORDERED
 10,4.7k,Metal film resistor,MRS25000C4701FC100,Mouser,ORDERED
