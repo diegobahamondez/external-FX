@@ -25,10 +25,18 @@ Full analog signal path, Pioneer-style effects.
 - Unbalanced signal path internally
 
 ## Power supply
-- Mean Well RD-35A switching PSU → ±15V regulated (1.2A per rail) — already bought
-- +5V: L7805CV fed from +15V rail (~1W drop, 1x heatsink)
-- ±15V for analog signal path, +5V for MCU/display/PT2399
-- No bridge rectifier or linear ±15V regs needed
+- Mean Well RD-35A — already bought, BUT outputs +5V/4A and +12V/1.5A (both positive, no negative rail) — unusable as-is for analog section
+- Replacement needed: triple-output PSU with +5V, +12V/+15V, −12V/−15V
+  - Candidate: Mean Well RT-65B (+5V/5A, +12V/2.8A, −12V/1A) — ±12V sufficient for all ICs
+  - Candidate: Mean Well RT-65C (+5V/5A, +15V/2.2A, −15V/0.5A)
+- ±12V (or ±15V) for analog signal path, +5V for MCU/display/PT2399/BTDR-2H
+- L7805CV not needed — +5V comes directly from PSU
+- No bridge rectifier or linear regs needed
+
+## Power rail current budget
+- +12V or +15V: ~35mA actual, ~55mA with margin (INA217, DRV134, TL072×6, TL071×3, LM393, V2164D)
+- −12V or −15V: ~35mA actual, ~55mA with margin (same ICs, symmetric draw)
+- +5V: ~125mA actual, ~190mA with margin (PT2399×2, ATmega328P, TM1637+display, BTDR-2H)
 
 ## Key ICs
 - TL072CP — dual op-amp (signal path, filters)
