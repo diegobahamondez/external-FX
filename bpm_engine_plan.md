@@ -245,12 +245,11 @@ graph TB
         DIV1[Echo Division Btn]
         DIV2[Delay Division Btn]
         DIV3[Gate Division Btn]
-        SW[Auto/Manual Toggle]
         TM[TM1637 Display]
     end
 
     subgraph "ATmega328P"
-        BPM_DET[BPM Detection<br/>tap tempo / auto-detect]
+        BPM_DET[BPM Detection<br/>tap tempo]
         DIV_MGR[Division Manager<br/>per-effect 1/4, 1/2, 3/4]
         CALC[Delay Calculator<br/>ms = 60000/BPM × div]
         SPI_OUT[SPI Driver<br/>MCP4131 commands]
@@ -271,7 +270,6 @@ graph TB
     end
 
     TAP --> BPM_DET
-    SW --> BPM_DET
     DIV1 --> DIV_MGR
     DIV2 --> DIV_MGR
     DIV3 --> DIV_MGR
@@ -293,14 +291,12 @@ graph TB
 
 | ATmega Pin | Arduino Pin | Function | Connects to |
 |:---:|:---:|:---|:---|
-| PC0 (23) | A0 | Envelope follower input (ADC) | LM393 envelope output or direct envelope |
 | PD2 (4) | D2 | TM1637 DIO | Display data |
 | PD3 (5) | D3 | TM1637 CLK | Display clock |
 | PD4 (6) | D4 | Tap tempo button | Tactile button to GND (INPUT_PULLUP) |
 | PD5 (11) | D5 | Echo division button | Tactile button to GND |
 | PD6 (12) | D6 | Delay division button | Tactile button to GND |
 | PD7 (13) | D7 | Gate division button | Tactile button to GND |
-| PB0 (14) | D8 | Auto/Manual toggle switch | SPDT switch |
 | PB1 (15) | D9 | Gate PWM output (Timer1 OC1A) | RC filter → V2164D CV |
 | PB3 (17) | D11 | SPI MOSI | MCP4131 SDI (shared) |
 | PB5 (19) | D13 | SPI SCK | MCP4131 SCK (shared) |
@@ -317,33 +313,13 @@ graph TB
 
 ## BPM Detection Subsystem
 
-### Mode 1 — Manual Tap Tempo
+### Tap Tempo Subsystem
 
 1. User presses the tap button repeatedly.
 2. ATmega measures `millis()` interval between presses.
 3. Averages the last 4 intervals for stability.
 4. `BPM = 60000 / avg_interval_ms`
 5. Clamp BPM to usable range: **60–200 BPM** (beyond this, PT2399 delay values become impractical).
-
-### Mode 2 — Auto-Detect (Envelope Follower + LM393)
-
-```
-  Audio from       TL072 half-wave      RC envelope       LM393 comparator      ATmega
-  signal path      rectifier            follower           (beat pulses)         pin A0 or D-int
-  ──────────► ──[diode + op-amp]──► ──[R·C filter]──► ──[+ vs threshold]──► ──────────►
-                                    τ ≈ 20–50 ms         sensitivity pot        interrupt or ADC
-```
-
-1. A half-wave rectifier (using one half of a TL072 + signal diode) extracts the positive envelope.
-2. An RC network (R = 47 kΩ, C = 1 µF → τ ≈ 47 ms) smooths it into a "loudness" curve.
-3. The LM393 comparator compares this envelope against a threshold set by the **BPM sensitivity pot** (100 kΩ lin, already in BOM).
-4. The LM393 output is **open-collector** → needs a 10 kΩ pull-up to +5 V.
-5. The output is a clean digital pulse: HIGH when a beat transient crosses the threshold.
-6. The ATmega reads this as a **pin-change interrupt** and measures intervals, same as tap tempo.
-7. A low-pass filter in software (moving average of last 8 intervals, rejecting outliers >2× or <0.5× the running average) smooths the BPM reading.
-
-> [!WARNING]
-> Auto-detect is the **hardest part** to get right. Start with tap tempo only. Auto-detect can be added later as a refinement — the hardware (envelope follower + LM393) is independent and can be wired after the core BPM engine works.
 
 ---
 
@@ -356,11 +332,9 @@ graph TB
 | 2 | MCP4131-503E/P | 50 kΩ SPI digipot, DIP-8 | PT2399 delay time control | ~€1 ea |
 | 2 | DIP-8 socket | Machined pin | For MCP4131s | (have 15 in BOM) |
 | 2 | 2.2 kΩ resistor | Metal film | Anti-latch-up series R | (have 10 in BOM ✓) |
-| 1 | Signal diode | 1N4148 | Envelope rectifier | ~€0.10 |
-| 1 | 10 kΩ pull-up resistor | Metal film | LM393 open-collector | (have 10 in BOM ✓) |
 
 > [!IMPORTANT]
-> The **MCP4131-503E/P** (50 kΩ, DIP-8) is the only critical part not yet ordered. Available from Mouser. Order 2 (+ 1 spare recommended). You already have enough DIP-8 sockets, 2.2 kΩ resistors, and 10 kΩ resistors in the BOM.
+> The **MCP4131-503E/P** (50 kΩ, DIP-8) is the only critical part not yet ordered. Available from Mouser. Order 2 (+ 1 spare recommended). You already have enough DIP-8 sockets and 2.2 kΩ resistors in the BOM.
 
 ---
 
@@ -369,9 +343,8 @@ graph TB
 #### [NEW] `bpm_engine.ino` — Main sketch
 
 Top-level Arduino sketch containing:
-- `setup()`: init SPI, display, buttons, interrupts
+- `setup()`: init SPI, display, buttons
 - `loop()`: read buttons, update BPM, compute delay times, update display
-- ISR for auto-detect beat pulse
 
 #### [NEW] `delay_control.h / .cpp` — PT2399 delay time setter
 
@@ -385,11 +358,9 @@ Top-level Arduino sketch containing:
 - Duty cycle = hold time / beat period
 - Handles attack/release shaping (if implemented in firmware vs. analog RC)
 
-#### [NEW] `bpm_detect.h / .cpp` — Tap tempo & auto-detect
+#### [NEW] `bpm_detect.h / .cpp` — Tap tempo
 
 - Tap tempo: debounced button, 4-tap moving average
-- Auto-detect: ISR-driven interval measurement, 8-beat moving average with outlier rejection
-- Mode switch (auto/manual toggle)
 
 #### [NEW] `display.h / .cpp` — TM1637 wrapper
 
@@ -406,9 +377,7 @@ New hierarchical sheet containing:
 - ATmega328P-PU with 16 MHz crystal, decoupling caps, ISP header
 - TM1637 module connector (4 pins: VCC, GND, DIO, CLK)
 - 4× tactile button footprints (tap + 3 divisions)
-- Auto/manual toggle switch
 - MCP4131 #1 and #2 with SPI bus and anti-latch-up resistors
-- LM393 comparator with envelope follower front-end
 - Gate PWM filter (RC + TL071 buffer)
 - BPM beat LED with 470 Ω series resistor
 
@@ -426,8 +395,7 @@ New hierarchical sheet containing:
 | **6** | Connect MCP4131 wiper to PT2399 Pin 6 (with 2.2 kΩ series R). Test: tapping BPM changes delay time audibly. | PT2399 circuit must be wired first |
 | **7** | Wire second MCP4131 for the second PT2399. | Same as above |
 | **8** | Wire gate PWM output → RC filter → buffer → V2164D CV. Test: gate chops audio rhythmically. | V2164D circuit must be wired first |
-| **9** | Wire envelope follower + LM393 for auto-detect. Test with music. | TL072, LM393, diode |
-| **10** | KiCad schematic for the full BPM engine block. | All testing complete |
+| **9** | KiCad schematic for the full BPM engine block. | All testing complete |
 
 ---
 
@@ -444,7 +412,6 @@ New hierarchical sheet containing:
 - Listen for PT2399 latch-up (silence or oscillation on power-cycle) — ensure anti-latch-up resistor works
 - Listen for PWM whine in gate output — adjust RC filter if present
 - Test all 3 division settings per effect
-- Test auto/manual toggle
 
 ---
 
