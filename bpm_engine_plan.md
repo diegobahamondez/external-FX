@@ -76,7 +76,11 @@ A **digital potentiometer** is literally a variable resistor on a chip. Instead 
 - A **2.2 kΩ fixed resistor in series** between the wiper and Pin 6 prevents latch-up.
 - Total resistance range: 2.2 kΩ → 52.2 kΩ → delay range ~50–630 ms.
 - **Two MCP4131s needed** — one per PT2399 (echo + delay). They share MOSI/SCK, each gets its own CS pin.
-- Resolution: 50 kΩ / 129 ≈ **388 Ω/step** ≈ **4.4 ms/step**. Fine enough for musical BPM sync.
+- **Wiring Detail**: Since the ATmega only needs to *set* the resistance (write), we only connect **MOSI (D11)** to the MCP4131 **SDI/SDO (Pin 3)**. The MISO (D12) line is left free for the BPM Beat LED.
+- **Resolution**: 50 kΩ / 129 ≈ **388 Ω/step** ≈ **4.4 ms/step**. Fine enough for musical BPM sync.
+
+> [!IMPORTANT]
+> **SPI/ISP Coexistence**: The SPI pins (D11, D13) are shared with the ISP programming header. To prevent interference during firmware uploads, **10 kΩ pull-up resistors** must be added to both CS pins (D10 and A1). This keeps the digipots disabled while the MCU is being programmed.
 
 **Why this is the best option:** The MCP4131 outputs a real, stable resistance — no noise, no ripple, no filtering needed. The PT2399 can't tell the difference between this and a physical pot. Code is trivial (2-byte SPI transfer). Cost: ~€1 each.
 
@@ -298,11 +302,11 @@ graph TB
 | PD6 (12) | D6 | Delay division button | Tactile button to GND |
 | PD7 (13) | D7 | Gate division button | Tactile button to GND |
 | PB1 (15) | D9 | Gate PWM output (Timer1 OC1A) | RC filter → V2164D CV |
-| PB3 (17) | D11 | SPI MOSI | MCP4131 SDI (shared) |
-| PB5 (19) | D13 | SPI SCK | MCP4131 SCK (shared) |
-| PB2 (16) | D10 | SPI CS — Echo digipot | MCP4131 #1 CS |
-| PC1 (24) | A1 | SPI CS — Delay digipot | MCP4131 #2 CS |
-| PB4 (18) | D12 | BPM beat LED | Green LED via 470 Ω |
+| PB3 (17) | D11 | SPI MOSI | MCP4131 SDI (shared with ISP) |
+| PB5 (19) | D13 | SPI SCK | MCP4131 SCK (shared with ISP) |
+| PB2 (16) | D10 | SPI CS — Echo digipot | MCP4131 #1 CS (**+10k pull-up**) |
+| PC1 (24) | A1 | SPI CS — Delay digipot | MCP4131 #2 CS (**+10k pull-up**) |
+| PB4 (18) | D12 | BPM beat LED | Green LED (shared with ISP MISO) |
 | PB6 (9) | XTAL1 | 16 MHz crystal | Crystal + 22 pF load caps |
 | PB7 (10) | XTAL2 | 16 MHz crystal | Crystal + 22 pF load caps |
 
@@ -332,9 +336,10 @@ graph TB
 | 2 | MCP4131-503E/P | 50 kΩ SPI digipot, DIP-8 | PT2399 delay time control | ~€1 ea |
 | 2 | DIP-8 socket | Machined pin | For MCP4131s | (have 15 in BOM) |
 | 2 | 2.2 kΩ resistor | Metal film | Anti-latch-up series R | (have 10 in BOM ✓) |
+| 2 | 10 kΩ resistor | Metal film | CS pull-up resistors | (have 10 in BOM ✓) |
 
 > [!IMPORTANT]
-> The **MCP4131-503E/P** (50 kΩ, DIP-8) is the only critical part not yet ordered. Available from Mouser. Order 2 (+ 1 spare recommended). You already have enough DIP-8 sockets and 2.2 kΩ resistors in the BOM.
+> The **MCP4131-503E/P** (50 kΩ, DIP-8) is the only critical part not yet ordered. Available from Mouser. Order 2 (+ 1 spare recommended). You already have enough DIP-8 sockets, 2.2 kΩ resistors, and 10 kΩ resistors in the BOM.
 
 ---
 
