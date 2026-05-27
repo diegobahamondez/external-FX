@@ -32,7 +32,7 @@
 #include <Arduino.h>
 
 #define TM_DIO  2
-#define TM_CLK  3
+#define TM_CLK  8
 
 #define DISPLAY_DIV_TIMEOUT_MS  1000
 
@@ -59,10 +59,20 @@ static const uint8_t SEG_BLANK = 0x00;
 // '/' glyph: segments B + F = 0b01000010 = 0x42
 static const uint8_t SEG_SLASH = 0b01000010;
 
-static const uint8_t DIV_SEGS[3][4] = {
-    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK },  // 1/4
-    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[2], SEG_BLANK },  // 1/2
-    { SEG_DIGITS[3], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK },  // 3/4
+// Segments for Delay note divisions: 1/1, 3/4, 1/2, 1/4, 1/16
+static const uint8_t SEG_DELAY_DIVS[5][4] = {
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[1], SEG_BLANK },    // 1/1
+    { SEG_DIGITS[3], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK },    // 3/4
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[2], SEG_BLANK },    // 1/2
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK },    // 1/4
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[1], SEG_DIGITS[6] }  // 1/16
+};
+
+// Segments for Gate note divisions: 1/4, 1/2, 3/4
+static const uint8_t SEG_GATE_DIVS[3][4] = {
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK },    // 1/4
+    { SEG_DIGITS[1], SEG_SLASH, SEG_DIGITS[2], SEG_BLANK },    // 1/2
+    { SEG_DIGITS[3], SEG_SLASH, SEG_DIGITS[4], SEG_BLANK }     // 3/4
 };
 
 // State
@@ -177,9 +187,16 @@ void displayBpm(uint16_t bpm) {
     tm_showBpm(bpm);
 }
 
-void displayDivision(uint8_t div_idx) {
+void displayDelayDivision(uint8_t div_idx) {
+    if (div_idx > 4) div_idx = 4;
+    tm_writeSegments(SEG_DELAY_DIVS[div_idx]);
+    g_showing_div = true;
+    g_div_show_ms = millis();
+}
+
+void displayGateDivision(uint8_t div_idx) {
     if (div_idx > 2) div_idx = 2;
-    tm_writeSegments(DIV_SEGS[div_idx]);
+    tm_writeSegments(SEG_GATE_DIVS[div_idx]);
     g_showing_div = true;
     g_div_show_ms = millis();
 }

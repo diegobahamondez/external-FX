@@ -11,9 +11,9 @@ void displayInit();
 void displayBpm(uint16_t bpm);
 
 // Briefly show division string for 1 second.
-//   div_idx: 0="1/4", 1="1/2", 2="3/4"
 //   After 1 second, displayTick() will restore the BPM display.
-void displayDivision(uint8_t div_idx);
+void displayDelayDivision(uint8_t div_idx);
+void displayGateDivision(uint8_t div_idx);
 
 // Call every loop() — handles the timed return from division display to BPM.
 void displayTick();
