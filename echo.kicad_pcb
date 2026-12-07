@@ -4360,6 +4360,7 @@
 		(property "LCSC" "C2897384"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ac6ccf80-7b6b-4fdf-bcf4-e748d28c9a39")
 			(effects
 				(font
@@ -4371,6 +4372,7 @@
 		(property "MPN" "PM254-1-02-W-8.5"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e45b4029-72c2-4ea9-bb16-68113ada6429")
 			(effects
 				(font
@@ -4382,6 +4384,7 @@
 		(property "Manufacturer" "HCTL"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "df7aec17-b7c8-431b-9804-c6a0573414a3")
 			(effects
 				(font
@@ -8879,6 +8882,7 @@
 		(property "LCSC" "C2897384"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9f1bd504-bcf4-40a2-899e-15cf31026e6c")
 			(effects
 				(font
@@ -8890,6 +8894,7 @@
 		(property "MPN" "PM254-1-02-W-8.5"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2352f8ef-9527-4186-9ff1-9eafebfb27a5")
 			(effects
 				(font
@@ -8901,6 +8906,7 @@
 		(property "Manufacturer" "HCTL"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3b374fac-1b0a-4090-9a33-35177c16d301")
 			(effects
 				(font
@@ -14187,6 +14193,7 @@
 		(property "LCSC" "C2897384"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fb98f9d9-8f31-4faa-baca-fe7bebdcf975")
 			(effects
 				(font
@@ -14198,6 +14205,7 @@
 		(property "MPN" "PM254-1-02-W-8.5"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "36ee3db6-a9c5-4b90-9e42-4fb126970107")
 			(effects
 				(font
@@ -14209,6 +14217,7 @@
 		(property "Manufacturer" "HCTL"
 			(at 0 0 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "080f1bde-a759-4e4c-9705-9b8e7e4721bf")
 			(effects
 				(font
