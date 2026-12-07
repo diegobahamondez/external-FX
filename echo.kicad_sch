@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55")
-	(paper "A4")
+	(paper "A3")
 	(title_block
 		(date "mar. 31 mars 2015")
 	)
@@ -5220,6 +5220,17 @@
 		)
 		(uuid "c364973a-9a67-4667-8185-a3a5c6c6cbdf")
 	)
+	(text "COMPONENT HEIGHT (stacked boards)\n- Stack gap = 8.5 mm (standard Arduino stacking headers). Leads of the board\n  above protrude about 1.5-2 mm.\n- MAX COMPONENT HEIGHT under the next board: 6.5 mm.\n- CAPACITORS: MAX HEIGHT 5.5 mm.\n- TO DO: change ALL radial electrolytics to SMD footprints:\n  C3 C5 C19 C24 C27 C31 C34 C35 C39 C40 C41 (now CP_Radial_D5.0mm, ~11 mm tall).\n  Use MLCC 1206/1210 X7R/X5R up to 10 uF, SMD aluminium electrolytic\n  5x5.4 / 6.3x5.4 mm for 47-100 uF.\n- No IC sockets (socket + DIP is about 8 mm). Pots only on the top / controls board.\n- J5 / J6 / J7 vertical 2.54 mm sockets (8.5 mm) are too tall: side entry or remove.\n\nASSEMBLY (JLCPCB)\n- Design for JLCPCB automatic (SMT) assembly: most components are SMD parts\n  from JLCPCB / LCSC stock: resistors, capacitors, D1, U3 (TO-252) and the TL072\n  (TO DO: DIP-8 -> SOIC-8). Add the LCSC part number to every SMD part.\n- Exceptions, THROUGH HOLE, not placed by JLCPCB (hand soldered):\n  U1 PT2399 (not stocked by JLCPCB), Arduino stacking headers (must be THT),\n  plus PJ1/PJ2 jacks, J8 JST PH and the pots RV1/RV3/RV6/RV7.\n\nOPEN ITEMS\n- PCB: update from schematic, board outline on the UNO header positions,\n  PJ-307 pegs -> non-plated holes (NPTH).\n- Optional 100 pF across the RV6 feedback. No-connect flags on RESET / AREF."
+		(exclude_from_sim no)
+		(at 205.74 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c69412e0-fe99-4e62-842a-fa24d5f1db58")
+	)
 	(text "Input: stereo jack L+R summed to mono, buffered (U15B)"
 		(exclude_from_sim no)
 		(at 137.16 133.35 0)
@@ -5231,6 +5242,17 @@
 		)
 		(uuid "ce758f39-23cc-437c-9960-9aebfbe4becd")
 	)
+	(text "DESIGN DECISIONS  (Vector session 2026-12-07 - one git commit per change)\n\n1. SYSTEM\n- Modular FX chain for the Allen & Heath Xone:43 X:FX loop: stereo RCA, unbalanced,\n  0 dBu nominal / +20 dBu max, PARALLEL return (the mixer keeps the dry signal).\n- Audio is processed MONO inside the chain; stereo only at the jacks.\n- Boards are linked with 3.5 mm TRS cables: line level ~0 dBu, AC coupled,\n  output ~470 R, input >= 10 k.\n- Boards stack as Arduino UNO shields; the controls board sits on TOP of the stack.\n\n2. GROUNDS\n- Only two grounds. A GND = audio (PT2399 AGND, TL072, jacks, bias, regulator).\n  D GND = power return (J5, PT2399 DGND, Arduino GND). Joined ONLY at NT1.\n\n3. POWER\n- One 9 V input: J5 on any ONE board, through D1 SS14 (reverse polarity + OR-ing)\n  -> +9V (about 8.6 V).\n- +9V and D GND are shared with every stacked board via the Arduino VIN / GND\n  header pins. The Arduino runs from VIN (needs >= 7 V).\n- Arduino 5V pin NOT connected: U3 (7805) feeds only the PT2399 (+5V).\n- TL072 (U15) and the 4.5 V bias (R52/R53) run from +9V.\n- USB only = effect boards unpowered (normal).\n\n4. ARDUINO PINS\n- Never used for audio or pot signals (0-5 V clamp diodes, back-powering, shared\n  bus, digital noise). Reserved for power and future DIGITAL control\n  (tap tempo, LEDs, SPI digital pots)."
+		(exclude_from_sim no)
+		(at 15.24 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d682ec47-987c-4c61-b831-40afd6fe0bbf")
+	)
 	(text "1Vrms"
 		(exclude_from_sim no)
 		(at 234.95 51.562 0)
@@ -5240,6 +5262,17 @@
 			)
 		)
 		(uuid "f87f25b8-874a-48c5-afc6-e8de4c42e6e9")
+	)
+	(text "5. AUDIO PATH (this board)\n- PJ1 / PJ2 = HOOYA PJ-307, pinout read from the HOOYA drawing:\n  1 sleeve, 2 ring (R), 3 ring NC switch, 4 tip NC switch, 5 tip (L).\n- Input: L + R summed by R64/R65 10 k -> U15B follower (4.5 V bias)\n  -> C41 -> ECHO_IN.\n  Mono plug into the input: about -7 dB, harmless.\n- Echo-only signal = PT2399 pin 14 path (FEEDBACK_14).\n  The old pin-15 mixed output (R9 / C26) was removed.\n- RV7 BLEND: CCW = dry, CW = echo only. Use full CW in the Xone parallel loop.\n- Output: U15A drives PJ2 tip AND ring through R60 / R61 470 R each (dual mono),\n  R62 100 k pulldown. A mono plug on the output is safe.\n\n6. CONTROLS (J8)\n- J8 = JST PH 2.0 mm side entry, 10 pin, S10B-PH-K-S (6.25 mm tall).\n- 1 WET  2 FB wiper  3 A GND  4 TIME  5 D GND  6 LEVEL_A  7 LEVEL_B\n  8 A GND  9 DRY  10 BLEND\n- Fit each pot EITHER on this board OR on the controls board, never both.\n- Keep pot wires short and twisted with their ground (RV6 sits in the op-amp\n  feedback loop, RV1 sets the PT2399 clock).\n- Future effect boards: same connector type, grounds in the same positions."
+		(exclude_from_sim no)
+		(at 113.03 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "fd61fd2e-bbe7-4373-9cdb-3e0c8e31249a")
 	)
 	(junction
 		(at 73.66 160.02)
