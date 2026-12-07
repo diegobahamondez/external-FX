@@ -5220,7 +5220,7 @@
 		)
 		(uuid "c364973a-9a67-4667-8185-a3a5c6c6cbdf")
 	)
-	(text "COMPONENT HEIGHT (stacked boards)\n- Stack gap = 8.5 mm (standard Arduino stacking headers). Leads of the board\n  above protrude about 1.5-2 mm.\n- MAX COMPONENT HEIGHT under the next board: 6.5 mm.\n- CAPACITORS: MAX HEIGHT 5.5 mm.\n- DONE: radial electrolytics replaced. <=10 uF -> MLCC 1206 50 V (C19 C24 C27 C35\n  C39 C40 C41). 47-100 uF -> SMD aluminium electrolytic, 5.4 mm tall\n  (C3 C31 C34: 6.3x5.4 mm, C5: 5x5.4 mm). LCSC numbers in each part's LCSC field.\n- ICs are SMD (PT2399 SOP-16, TL072 SOIC-8). Pots only on the top / controls board.\n- J5 / J6 / J7 vertical 2.54 mm sockets (8.5 mm) are too tall: side entry or remove.\n\nASSEMBLY (JLCPCB)\n- Design for JLCPCB automatic (SMT) assembly. Every SMD part has its LCSC number in\n  the LCSC field: resistors, capacitors, D1, U3 L78M05 (TO-252), U15 TL072IDR (SOIC-8)\n  and U1 PT2399-SN (SOP-16 150 mil, C126407 - JLCPCB does stock it).\n- Exceptions, THROUGH HOLE, not placed by JLCPCB (hand soldered):\n  Arduino stacking headers (must be THT, not stocked by JLCPCB),\n  PJ1/PJ2 jacks (C2939173, low stock), J8 JST PH (C157947), pots RV1/RV3/RV6/RV7,\n  J5/J6/J7 pin sockets.\n\nOPEN ITEMS\n- PCB: update from schematic, board outline on the UNO header positions,\n  PJ-307 pegs -> non-plated holes (NPTH).\n- Optional 100 pF across the RV6 feedback. No-connect flags on RESET / AREF."
+	(text "COMPONENT HEIGHT (stacked boards)\n- Stack gap = 8.5 mm (standard Arduino stacking headers). Leads of the board\n  above protrude about 1.5-2 mm.\n- MAX COMPONENT HEIGHT under the next board: 6.5 mm.\n- CAPACITORS: MAX HEIGHT 5.5 mm.\n- DONE: radial electrolytics replaced. <=10 uF -> MLCC 1206 50 V (C19 C24 C27 C35\n  C39 C40 C41). 47-100 uF -> SMD aluminium electrolytic, 5.4 mm tall\n  (C3 C31 C34: 6.3x5.4 mm, C5: 5x5.4 mm). LCSC numbers in each part's LCSC field.\n- ICs are SMD (PT2399 SOP-16, TL072 SOIC-8). Pots only on the top / controls board.\n- J5 / J6 / J7 vertical 2.54 mm sockets (8.5 mm) are too tall: side entry or remove.\n\nASSEMBLY (JLCPCB)\n- Design for JLCPCB automatic (SMT) assembly. Every SMD part has its LCSC number in\n  the LCSC field: resistors, capacitors, D1, U3 L78M05 (TO-252), U15 TL072IDR (SOIC-8)\n  and U1 PT2399-SN (SOP-16 150 mil, C126407 - JLCPCB does stock it).\n- Passives are 1206, except R7 R10 R12 R60 R61 C29 C32 in 0805 (JLCPCB Basic/Preferred,\n  no extended-part fee). Remaining extended parts: U1 U15 C3/C31/C34 C5 C12/C20 C17.\n- Exceptions, THROUGH HOLE, not placed by JLCPCB (hand soldered):\n  Arduino stacking headers (must be THT, not stocked by JLCPCB),\n  PJ1/PJ2 jacks (C2939173, low stock), J8 JST PH (C157947), pots RV1/RV3/RV6/RV7,\n  J5/J6/J7 pin sockets.\n\nOPEN ITEMS\n- PCB: update from schematic, board outline on the UNO header positions,\n  PJ-307 pegs -> non-plated holes (NPTH).\n- Optional 100 pF across the RV6 feedback. No-connect flags on RESET / AREF."
 		(exclude_from_sim no)
 		(at 205.74 205.74 0)
 		(effects
@@ -9857,7 +9857,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 199.39 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9890,7 +9890,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC1206F5601TS"
+		(property "MPN" "0805W8F5601T5E"
 			(at 199.39 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9901,7 +9901,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "FOJAN"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 199.39 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9912,7 +9912,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2933730"
+		(property "LCSC" "C4382"
 			(at 199.39 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10641,7 +10641,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 196.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10674,7 +10674,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC1206F1502TS"
+		(property "MPN" "0805W8F1502T5E"
 			(at 196.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10685,7 +10685,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "FOJAN"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 196.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10696,7 +10696,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2930338"
+		(property "LCSC" "C17475"
 			(at 196.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -12967,7 +12967,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 129.54 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13000,7 +13000,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-07470RL"
+		(property "MPN" "0805W8F4700T5E"
 			(at 129.54 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13011,7 +13011,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 129.54 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13022,7 +13022,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114945"
+		(property "LCSC" "C17710"
 			(at 129.54 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -14197,7 +14197,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14230,7 +14230,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC1206KRX7R9BB334"
+		(property "MPN" "0805B334K500NT"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14241,7 +14241,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14252,7 +14252,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C274377"
+		(property "LCSC" "C1740"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -15997,7 +15997,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 129.54 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -16030,7 +16030,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-07470RL"
+		(property "MPN" "0805W8F4700T5E"
 			(at 129.54 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -16041,7 +16041,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 129.54 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -16052,7 +16052,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114945"
+		(property "LCSC" "C17710"
 			(at 129.54 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -17453,7 +17453,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 213.36 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -17486,7 +17486,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC1206F1502TS"
+		(property "MPN" "0805W8F1502T5E"
 			(at 213.36 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -17497,7 +17497,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "FOJAN"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 213.36 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -17508,7 +17508,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2930338"
+		(property "LCSC" "C17475"
 			(at 213.36 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -18643,7 +18643,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 227.33 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -18676,7 +18676,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC1206JRNPO9BN472"
+		(property "MPN" "0805B472K500NT"
 			(at 227.33 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -18687,7 +18687,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "FH (Guangdong Fenghua Advanced Tech)"
 			(at 227.33 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -18698,7 +18698,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C113886"
+		(property "LCSC" "C1744"
 			(at 227.33 107.95 0)
 			(hide yes)
 			(show_name no)
