@@ -5220,7 +5220,7 @@
 		)
 		(uuid "c364973a-9a67-4667-8185-a3a5c6c6cbdf")
 	)
-	(text "COMPONENT HEIGHT (stacked boards)\n- Stack gap = 8.5 mm (standard Arduino stacking headers). Leads of the board\n  above protrude about 1.5-2 mm.\n- MAX COMPONENT HEIGHT under the next board: 6.5 mm.\n- CAPACITORS: MAX HEIGHT 5.5 mm.\n- TO DO: change ALL radial electrolytics to SMD footprints:\n  C3 C5 C19 C24 C27 C31 C34 C35 C39 C40 C41 (now CP_Radial_D5.0mm, ~11 mm tall).\n  Use MLCC 1206/1210 X7R/X5R up to 10 uF, SMD aluminium electrolytic\n  5x5.4 / 6.3x5.4 mm for 47-100 uF.\n- No IC sockets (socket + DIP is about 8 mm). Pots only on the top / controls board.\n- J5 / J6 / J7 vertical 2.54 mm sockets (8.5 mm) are too tall: side entry or remove.\n\nASSEMBLY (JLCPCB)\n- Design for JLCPCB automatic (SMT) assembly: most components are SMD parts\n  from JLCPCB / LCSC stock: resistors, capacitors, D1, U3 (TO-252) and the TL072\n  (TO DO: DIP-8 -> SOIC-8). Add the LCSC part number to every SMD part.\n- Exceptions, THROUGH HOLE, not placed by JLCPCB (hand soldered):\n  U1 PT2399 (not stocked by JLCPCB), Arduino stacking headers (must be THT),\n  plus PJ1/PJ2 jacks, J8 JST PH and the pots RV1/RV3/RV6/RV7.\n\nOPEN ITEMS\n- PCB: update from schematic, board outline on the UNO header positions,\n  PJ-307 pegs -> non-plated holes (NPTH).\n- Optional 100 pF across the RV6 feedback. No-connect flags on RESET / AREF."
+	(text "COMPONENT HEIGHT (stacked boards)\n- Stack gap = 8.5 mm (standard Arduino stacking headers). Leads of the board\n  above protrude about 1.5-2 mm.\n- MAX COMPONENT HEIGHT under the next board: 6.5 mm.\n- CAPACITORS: MAX HEIGHT 5.5 mm.\n- DONE: radial electrolytics replaced. <=10 uF -> MLCC 1206 50 V (C19 C24 C27 C35\n  C39 C40 C41). 47-100 uF -> SMD aluminium electrolytic, 5.4 mm tall\n  (C3 C31 C34: 6.3x5.4 mm, C5: 5x5.4 mm). LCSC numbers in each part's LCSC field.\n- No IC sockets (socket + DIP is about 8 mm). Pots only on the top / controls board.\n- J5 / J6 / J7 vertical 2.54 mm sockets (8.5 mm) are too tall: side entry or remove.\n\nASSEMBLY (JLCPCB)\n- Design for JLCPCB automatic (SMT) assembly: most components are SMD parts\n  from JLCPCB / LCSC stock: resistors, capacitors, D1, U3 (TO-252) and the TL072\n  (TO DO: DIP-8 -> SOIC-8). Add the LCSC part number to every SMD part.\n- Exceptions, THROUGH HOLE, not placed by JLCPCB (hand soldered):\n  U1 PT2399 (not stocked by JLCPCB), Arduino stacking headers (must be THT),\n  plus PJ1/PJ2 jacks, J8 JST PH and the pots RV1/RV3/RV6/RV7.\n\nOPEN ITEMS\n- PCB: update from schematic, board outline on the UNO header positions,\n  PJ-307 pegs -> non-plated holes (NPTH).\n- Optional 100 pF across the RV6 feedback. No-connect flags on RESET / AREF."
 		(exclude_from_sim no)
 		(at 205.74 205.74 0)
 		(effects
@@ -10365,7 +10365,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 207.01 53.34 90)
 		(unit 1)
 		(body_style 1)
@@ -10396,7 +10396,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 207.01 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10419,6 +10419,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 207.01 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B475K500NT"
+			(at 207.01 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
+			(at 207.01 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C29823"
 			(at 207.01 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10659,6 +10692,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 175.26 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 175.26 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 175.26 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
 			(at 175.26 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -11118,7 +11184,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 187.96 152.4 90)
 		(unit 1)
 		(body_style 1)
@@ -11148,7 +11214,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 190.5 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -11181,6 +11247,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 190.5 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 190.5 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 190.5 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f917777e-49ee-445b-a37d-f87bbbac5a2e")
 		)
@@ -11197,7 +11296,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 209.55 83.82 90)
 		(unit 1)
 		(body_style 1)
@@ -11228,7 +11327,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 209.55 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11251,6 +11350,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 209.55 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 209.55 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 209.55 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 209.55 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12393,7 +12525,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
 			(at 119.38 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -12416,6 +12548,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 119.38 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RVT100UF35V167RV0082"
+			(at 119.38 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KNSCHA"
+			(at 119.38 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5138965"
 			(at 119.38 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -13537,6 +13702,39 @@
 				)
 			)
 		)
+		(property "MPN" "CC1206KRX7R9BB334"
+			(at 314.96 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 314.96 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C274377"
+			(at 314.96 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e9b031c9-7076-4547-aff9-c3ae24a05d3b")
 		)
@@ -13586,7 +13784,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
 			(at 351.79 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -13609,6 +13807,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 351.79 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RVT100UF35V167RV0082"
+			(at 351.79 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KNSCHA"
+			(at 351.79 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5138965"
 			(at 351.79 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -13781,6 +14012,39 @@
 				)
 			)
 		)
+		(property "MPN" "1206B103K500NT"
+			(at 203.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
+			(at 203.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1846"
+			(at 203.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a481d560-885a-4b45-a2f1-9d9f2a24d75f")
 		)
@@ -13819,7 +14083,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "560pf"
+		(property "Value" "560pF"
 			(at 203.2 109.2135 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13853,6 +14117,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 200.66 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC1206JKNPOZBN561"
+			(at 200.66 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 200.66 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C527270"
 			(at 200.66 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14116,7 +14413,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 200.66 63.5 90)
 		(unit 1)
 		(body_style 1)
@@ -14147,7 +14444,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 200.66 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14170,6 +14467,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 200.66 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B475K500NT"
+			(at 200.66 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
+			(at 200.66 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C29823"
 			(at 200.66 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14411,6 +14741,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 181.61 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 181.61 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 181.61 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
 			(at 181.61 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -15101,7 +15464,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
 			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -15124,6 +15487,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 132.08 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RST47UF25V035"
+			(at 132.08 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KNSCHA"
+			(at 132.08 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4747958"
 			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -15216,6 +15612,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 106.68 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 106.68 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
+			(at 106.68 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0ae7fcc6-ca5b-479d-a8bc-71cf7fa92f94")
 		)
@@ -15298,6 +15727,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 339.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 339.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
+			(at 339.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "13b2a691-5c6f-4672-8b74-f953ca02691e")
 		)
@@ -15370,6 +15832,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 142.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 142.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 142.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
 			(at 142.24 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -15619,6 +16114,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL31B105KBHNNNE"
+			(at 160.02 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 160.02 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1848"
+			(at 160.02 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1abc081d-714b-41e8-aaa6-92fe1069a292")
 		)
@@ -15699,6 +16227,39 @@
 				)
 			)
 		)
+		(property "MPN" "FP31N392J631EEG"
+			(at 184.15 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "PSA (Prosperity Dielectrics)"
+			(at 184.15 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5156769"
+			(at 184.15 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d81063ac-5f17-4d7c-8644-38869666f211")
 		)
@@ -15737,7 +16298,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "560pf"
+		(property "Value" "560pF"
 			(at 179.07 68.5735 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15781,6 +16342,39 @@
 				)
 			)
 		)
+		(property "MPN" "CC1206JKNPOZBN561"
+			(at 176.53 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 176.53 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C527270"
+			(at 176.53 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "22806a1d-abe5-4222-ae09-eb302d84fed8")
 		)
@@ -15797,7 +16391,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 72.39 177.8 0)
 		(unit 1)
 		(body_style 1)
@@ -15830,7 +16424,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 72.39 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -15853,6 +16447,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 72.39 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 72.39 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 72.39 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 72.39 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16277,7 +16904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 113.03 162.56 90)
 		(unit 1)
 		(body_style 1)
@@ -16308,7 +16935,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 113.03 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -16331,6 +16958,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 113.03 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 113.03 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 113.03 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 113.03 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -16848,6 +17508,39 @@
 				)
 			)
 		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 132.08 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 132.08 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
+			(at 132.08 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "661f7385-79ea-4bbf-9280-889bd098608c")
 		)
@@ -17125,6 +17818,39 @@
 				)
 			)
 		)
+		(property "MPN" "CC1206JRNPO9BN472"
+			(at 227.33 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 227.33 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C113886"
+			(at 227.33 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "6f299130-5a27-4f77-af04-cc24434c3a81")
 		)
@@ -17174,7 +17900,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
 			(at 304.8 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -17197,6 +17923,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 304.8 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RVT100UF35V167RV0082"
+			(at 304.8 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KNSCHA"
+			(at 304.8 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5138965"
 			(at 304.8 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -17303,7 +18062,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_Small_US")
+		(lib_id "Device:C_Small")
 		(at 44.45 146.05 0)
 		(unit 1)
 		(body_style 1)
@@ -17336,7 +18095,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 44.45 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -17359,6 +18118,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor, small US symbol"
+			(at 44.45 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 44.45 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 44.45 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 44.45 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -17439,6 +18231,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 63.5 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B104KBCNNNC"
+			(at 63.5 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 63.5 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24497"
 			(at 63.5 160.02 0)
 			(hide yes)
 			(show_name no)
