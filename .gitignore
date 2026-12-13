@@ -1,4 +1,25 @@
 .claude/**
-kicad/.history/
-kicad/FX-project-backups/
-kicad/**
+
+# Superseded KiCad projects stay on disk only (about 200 MB with their backups)
+old/kicad/**
+
+# Third-party reference material: datasheets, saved web pages
+docs/reference/**
+
+# KiCad local and generated files
+*.lck
+*.kicad_prl
+fp-info-cache
+.history/
+*-backups/
+_autosave-*
+*.bak
+
+# Vector working drafts
+vector-drafts/
+
+# Manual backup copies (git history replaces these)
+*_backup.*
+
+# Google Drive upload cache
+.tmp.driveupload/

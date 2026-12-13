@@ -24,8 +24,8 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import least_squares
 
-SIMULATION = Path(globals().get("SIMULATION", r"D:\documents\_proyectos\external-FX\kicad\modular\PT2399 Echo Shield\echo\simulation"))
-SCHEMATIC = Path(globals().get("SCHEMATIC", r"D:\documents\_proyectos\external-FX\kicad\modular\PT2399 Echo Shield\echo\echo.kicad_sch"))
+SIMULATION = Path(globals().get("SIMULATION", r"D:\documents\_proyectos\external-FX\kicad\echo\simulation"))
+SCHEMATIC = Path(globals().get("SCHEMATIC", r"D:\documents\_proyectos\external-FX\kicad\echo\echo.kicad_sch"))
 SUPPLY_NET = "+12V"
 SUPPLY_VOLTS = 11.6          # 12 V jack less about 0.4 V in D1 (SS14)
 SEND_OHMS = 100.0            # Xone:43 X:FX send, per channel (assumed)
