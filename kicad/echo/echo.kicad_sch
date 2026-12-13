@@ -8195,6 +8195,17 @@
 		)
 		(uuid "73b0db45-8df1-4a3e-b1d5-c060fb74e460")
 	)
+	(text "J4 DELAY POT: QUESTIONS AND ANSWERS  (Vector session 2026-12-13)\nQ1. What is J4 for?  A plug for an off-board pot that the Arduino reads. Not in the audio path.\n    Pin 1 +5V (from U2), pin 2 wiper -> R47 1k -> A0 (C38 100n to D GND), pin 3 D GND.\nQ2. What does the pot do, and does it set the delay of both the echo and the delay board?\n    One pot, one A0 reading for the whole stack, used only in Arduino mode (SYNC_OFF low).\n    D4 is common, so both boards follow the Arduino together; each has its own DAC (0x62 / 0x63),\n    so the two delay times can differ. OPEN: what the position means (tempo, time or division)\n    is for the new firmware. The firmware in the repository is outdated: not a reference.\nQ3. Why is it on this board and not on the control board?  When the tempo sync was added (11 Dec),\n    off-board controls reached this board by JST cable, like J2. On 13 Dec the pot and tap button\n    moved to the header pins. J3 / J4 still let an echo + Uno run synced without a control board.\nQ4. The boards are ordered with J3 / J4 fitted: a problem?  No: unplugged they are open connectors.\n    With a control board leave both unplugged. Never a pot in J4 and one on the control board\n    together. The delay board has no J3 / J4."
+		(exclude_from_sim no)
+		(at 370.84 225.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "7b6245d3-11b9-4446-ba03-bad3e11eee6e")
+	)
 	(text "JLCPCB ASSEMBLY CORRECTIONS  (Vector session 2026-12-11)\nHidden fields on these symbols and footprints. The Fabrication Toolkit plugin reads them when it\nwrites positions.csv. They put right what JLCPCB's placement preview of this board showed wrong.\n  FT Rotation Offset = 180    : J3, J4 (JST PH, through-hole) and C2, C3, C16, C19 (electrolytics).\n                                The plugin's own +180 for these footprint names is wrong for these parts.\n  FT Position Offset = -1.7,0 : U2 (TO-252). JLCPCB's part sits 1.7 mm toward the legs from KiCad's\n                                footprint origin (measured in the preview).\n  FT Origin = Anchor          : PJ1, PJ2 (PJ-307). Placed by the footprint origin, not the pad centre.\nKeep the fields when these parts go onto another board. Another LCSC part in the same footprint may\nneed another value: check JLCPCB's placement preview before paying, every order."
 		(exclude_from_sim no)
 		(at 370.84 256.794 0)

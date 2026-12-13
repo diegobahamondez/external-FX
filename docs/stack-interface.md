@@ -5,6 +5,7 @@ This file is the contract between the boards: change it first, then the boards.
 
 Read on 13 Dec 2026 from `kicad\echo\echo.kicad_sch` (saved 13 Dec 14:28) and `kicad\echo\echo.kicad_pcb`
 (saved 11 Dec). The board's pad nets match the schematic's netlist on every pin.
+The schematic was saved again on 13 Dec 19:52 with one more note (see 8): its connections are unchanged.
 **Decided** = agreed on 13 Dec 2026. **Open** = still to settle.
 
 ## 1. The stack
@@ -16,8 +17,9 @@ Read on 13 Dec 2026 from `kicad\echo\echo.kicad_sch` (saved 13 Dec 14:28) and `k
   headers the plastic body adds about 2.5 mm (standard parts assumed, not measured).
 - Nothing taller than 6.5 mm fits under a board (capacitors 5.5 mm). Pots and the reverb module therefore sit
   on the control board only, on its top side.
-- With a control board fitted, the echo board is built WITHOUT its own pots (RV1, RV2, RV4, RV5), without
-  J1 (DC jack) and without J3 / J4 (see 4). A pot is fitted on one board or the other, never both.
+- With a control board fitted, the echo board is built WITHOUT its own pots (RV1, RV2, RV4, RV5) and
+  without J1 (DC jack). A pot is fitted on one board or the other, never both.
+- J3 / J4 are fitted on the echo board and left unplugged when a control board is used (see 4).
 
 ## 2. Arduino header pins
 
@@ -84,12 +86,16 @@ Rules:
 
 ## 4. Tap button and delay pot
 
-**Decided:** through the header pins, no cable. `J3` and `J4` stay unfitted on the echo board.
+**Decided:** through the header pins, no cable. `J3` and `J4` are fitted on the echo board but left
+unplugged when a control board is used. Changed on 13 Dec 2026 from "stay unfitted": the echo boards
+were ordered with both connectors in the BOM and placement files of 11 Dec.
 
 - Tap button: between D2 and GND, with 1 k in series on the control board. The 10 k pull-up is on the echo
   board; the firmware also enables the Arduino's internal pull-up so the button works without the echo.
 - Delay pot: between the Arduino 5V pin and GND, wiper to A0 through 1 k on the control board.
 - D3 (SYNC_IN) stays reserved.
+- Never a pot in `J4` and the control board's delay pot at the same time: A0 would read a mix of the two.
+- The delay board has no `J3` / `J4`.
 
 For reference, the two connectors on the echo board (JST PH 2.0 mm, side entry, through hole):
 
@@ -134,3 +140,29 @@ pot, 4-digit display (TM1637 module), note-division buttons, beat LED.
 2. Which reverb controls.
 3. How the reverb's audio ground meets D GND, with the two pot islands kept separate.
 4. Pin assignment of display, buttons and LED on A1-A3 and D8-D13.
+
+## 8. J4 delay pot: questions and answers (13 Dec 2026)
+
+The same summary is a note on the echo schematic, above "JLCPCB ASSEMBLY CORRECTIONS".
+
+**What is J4 for?** A 3-pin plug (JST PH, side entry) for an off-board pot that the Arduino reads. It is not
+in the audio path. Pinout in section 4. On the echo board the wiper goes through R47 (1 k) to A0, with C38
+(100 nF) from A0 to D GND.
+
+**What does the pot do, and does it set the delay of both the echo and the delay board?**
+
+- One pot, one A0 reading for the whole stack. It acts only in Arduino mode (SYNC_OFF low). Otherwise each
+  board's own TIME pot sets its delay and this pot is ignored.
+- D4 (SYNC_OFF) is common, so both boards follow the Arduino together. One board cannot stay on its TIME
+  pot while the other is synced.
+- Each board has its own DAC (0x62 echo, 0x63 delay), so the two delay times can differ.
+- **Open:** what the pot position means (tempo, delay time or note division). The new firmware defines it.
+  The code in `firmware` is outdated and is not a reference.
+
+**Why is it on the echo board and not on the control board?** When the tempo sync was added to the echo
+(commit of 11 Dec), off-board controls reached an effect board by JST cable, as the four pots do through
+`J2`. On 13 Dec the tap button and the delay pot were moved to the header pins (section 4). `J3` and `J4`
+still let an echo and an Uno run synced with a wired pot and button, without a control board.
+
+**The echo boards were ordered with J3 and J4 fitted. Is that a problem?** No. Unplugged, they are open
+connectors. With a control board, leave both unplugged.
