@@ -1,0 +1,987 @@
+** Drc report for echo.kicad_pcb **
+** Created on 2026-12-07T22:17:45 **
+** Report includes: Errors, Warnings **
+
+** Found 242 DRC violations **
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(6.8602 in, 4.3996 in): Track [Net-(U15A--)] on B.Cu, length 0.0394 in
+    @(6.8898 in, 4.4193 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0094 in)
+    Rule: netclass 'Power'; error
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+    @(5.0492 in, 5.1870 in): Track [+9V] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(6.8317 in, 4.3951 in): Pad 3 [Net-(U15A-+)] of U15 on F.Cu
+    @(6.8898 in, 4.4193 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(4.2717 in, 4.4685 in): Via [A GND] on F.Cu - B.Cu
+    @(4.4390 in, 4.5866 in): Track [+9V] on F.Cu, length 0.2227 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Power'; error
+    @(6.8799 in, 4.4488 in): Track [Net-(U15A--)] on B.Cu, length 0.0557 in
+    @(6.8898 in, 4.4193 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Power'; error
+    @(6.8386 in, 4.8740 in): PTH pad MP [unconnected-(RV7-MountPin-PadMP)_1] of RV7
+    @(6.9390 in, 4.8425 in): Track [+9V] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0110 in)
+    Rule: netclass 'Default'; error
+    @(4.7638 in, 4.6161 in): Track [Net-(C17-Pad1)] on F.Cu, length 0.0139 in
+    @(4.7146 in, 4.6063 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0295 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(6.0236 in, 5.3839 in): Track [/ECHO_IN] on F.Cu, length 0.3051 in
+    @(6.1811 in, 5.4134 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.7638 in, 4.5965 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0696 in
+    @(4.8130 in, 4.6161 in): Track [Net-(C17-Pad1)] on F.Cu, length 0.0492 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0100 in)
+    Rule: netclass 'Power'; error
+    @(7.0472 in, 4.1535 in): Via [A GND] on F.Cu - B.Cu
+    @(7.0072 in, 4.1100 in): Pad 1 [/LEVEL_A] of RV6 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0090 in)
+    Rule: netclass 'Default'; error
+    @(4.9016 in, 4.7146 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0295 in
+    @(4.9381 in, 4.7091 in): Pad 1 [Net-(C24-Pad1)] of C24 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Power'; error
+    @(6.8701 in, 4.4488 in): Track [Net-(U15A--)] on B.Cu, length 0.0098 in
+    @(6.8898 in, 4.4193 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(4.5965 in, 5.0787 in): Via [/TIME] on F.Cu - B.Cu
+    @(4.2323 in, 5.1083 in): Track [D GND] on F.Cu, length 0.3839 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(6.7028 in, 4.5374 in): Track [Net-(U15A-+)] on F.Cu, length 0.0278 in
+    @(6.6831 in, 4.5276 in): Track [4.5V] on F.Cu, length 0.0492 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.1732 in, 4.8524 in): Track [/HPF_CTL] on F.Cu, length 0.0689 in
+    @(4.2047 in, 4.8913 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0336 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Default'; error
+    @(4.7224 in, 4.5581 in): Pad 2 [/FEEDBACK_14] of C27 on F.Cu
+    @(4.7441 in, 4.6063 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(6.0236 in, 4.7736 in): Via [/FEEDBACK_14] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Power'; error
+    @(6.8386 in, 4.8740 in): PTH pad MP [unconnected-(RV7-MountPin-PadMP)_1] of RV7
+    @(6.9390 in, 4.8228 in): Track [+9V] on F.Cu, length 0.0197 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.6240 in, 5.0197 in): Via [/ECHO_IN] on F.Cu - B.Cu
+    @(6.5945 in, 5.0098 in): Track [/BLEND] on F.Cu, length 0.0696 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0091 in)
+    Rule: netclass 'Power'; error
+    @(6.4370 in, 5.9370 in): PTH pad 14 [/A5] of A1
+    @(6.4764 in, 5.9055 in): Track [+5V] on F.Cu, length 0.1083 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(5.0098 in, 5.0886 in): Via [/HPF_CTL] on F.Cu - B.Cu
+    @(5.0000 in, 5.1181 in): Track [+9V] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.0098 in, 4.5965 in): Via [Net-(C17-Pad1)] on F.Cu - B.Cu
+    @(5.0098 in, 4.5571 in): Track [Net-(U1-LPF1-OUT)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Power'; error
+    @(6.5846 in, 5.9055 in): Track [+5V] on F.Cu, length 0.0696 in
+    @(6.5837 in, 5.9646 in): Pad 2 [A GND] of C33 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0118 in)
+    Rule: netclass 'Power'; error
+    @(6.7224 in, 4.4783 in): Track [Net-(U15A-+)] on F.Cu, length 0.0278 in
+    @(6.7356 in, 4.5187 in): Pad 2 [+9V] of R52 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9646 in, 4.3701 in): Via [Net-(JP1-A)] on F.Cu - B.Cu
+    @(5.9449 in, 4.3406 in): Track [D GND] on F.Cu, length 0.0689 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(6.9193 in, 4.2224 in): Track [Net-(U15B-+)] on F.Cu, length 0.1673 in
+    @(6.9488 in, 4.3012 in): Via [+9V] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.7835 in, 4.5768 in): Via [/FEEDBACK_MID] on F.Cu - B.Cu
+    @(4.8173 in, 4.6017 in): Pad 1 [Net-(C17-Pad1)] of R4 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(6.0236 in, 5.3839 in): Via [/ECHO_IN] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(5.9646 in, 5.3839 in): Via [/ECHO_IN] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(6.1614 in, 5.8563 in): Via [+9V] on F.Cu - B.Cu
+    @(6.1614 in, 5.8071 in): Track [+5V] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(4.4685 in, 4.7736 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0886 in
+    @(4.4882 in, 4.8031 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.4331 in, 4.7441 in): Track [/TIME] on F.Cu, length 0.0984 in
+    @(5.5118 in, 4.7146 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.8661 in, 5.4134 in): Via [A GND] on F.Cu - B.Cu
+    @(5.2559 in, 5.3839 in): Track [/ECHO_IN] on F.Cu, length 0.7087 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(6.8317 in, 4.2951 in): Pad 1 [/LEVEL_B] of U15 on F.Cu
+    @(6.8406 in, 4.2224 in): Track [4.5V] on F.Cu, length 0.0696 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.3150 in, 4.3406 in): Via [Net-(U1-OP1-IN)] on F.Cu - B.Cu
+    @(5.3445 in, 4.3307 in): Track [Net-(U1-LPF2-IN)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(6.1614 in, 5.8071 in): Track [+5V] on F.Cu, length 0.0418 in
+    @(6.2008 in, 5.7972 in): Via [+9V] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0091 in)
+    Rule: netclass 'Power'; error
+    @(6.2008 in, 5.7972 in): Via [+9V] on F.Cu - B.Cu
+    @(6.1614 in, 5.8071 in): Via [+5V] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(4.8130 in, 5.0591 in): Via [/TIME] on F.Cu - B.Cu
+    @(4.8425 in, 5.0295 in): Track [D GND] on F.Cu, length 0.2264 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.3150 in, 4.3898 in): Via [Net-(U1-OP2-IN)] on F.Cu - B.Cu
+    @(5.3051 in, 4.4390 in): Track [Net-(U1-LPF2-IN)] on F.Cu, length 0.0557 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(5.8017 in, 4.3878 in): Track [D GND] on F.Cu, length 0.0154 in
+    @(5.8465 in, 4.4094 in): Track [+5V] on F.Cu, length 0.0591 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Default'; error
+    @(6.8317 in, 4.2951 in): Pad 1 [/LEVEL_B] of U15 on F.Cu
+    @(6.7815 in, 4.2717 in): Track [4.5V] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1870 in, 4.9409 in): Via [/FEEDBACK_MID] on F.Cu - B.Cu
+    @(5.1870 in, 4.9803 in): Track [/TIME] on B.Cu, length 0.0557 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(5.8465 in, 4.4094 in): Track [+5V] on F.Cu, length 0.0591 in
+    @(5.8169 in, 4.3898 in): Track [D GND] on F.Cu, length 0.0394 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.8701 in, 4.3504 in): Track [Net-(U15A--)] on F.Cu, length 0.0278 in
+    @(6.8898 in, 4.3307 in): Via [/LEVEL_B] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0099 in)
+    Rule: netclass 'Power'; error
+    @(6.1614 in, 5.8563 in): Via [+9V] on F.Cu - B.Cu
+    @(6.1909 in, 5.8366 in): Track [+5V] on F.Cu, length 0.2165 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(6.8898 in, 4.3307 in): Via [/LEVEL_B] on F.Cu - B.Cu
+    @(6.9488 in, 4.3012 in): Track [+9V] on B.Cu, length 0.0787 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(6.8898 in, 4.3307 in): Via [/LEVEL_B] on F.Cu - B.Cu
+    @(6.8602 in, 4.3110 in): Track [+9V] on B.Cu, length 0.0492 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.6142 in, 4.3996 in): Via [/ECHO_IN] on F.Cu - B.Cu
+    @(6.6043 in, 4.4291 in): Track [4.5V] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0094 in)
+    Rule: netclass 'Power'; error
+    @(5.4518 in, 4.5041 in): Pad 3 [A GND] of U1 on F.Cu
+    @(5.3839 in, 4.4980 in): Track [D GND] on F.Cu, length 0.0557 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.9882 in, 4.5276 in): Track [Net-(U15A--)] on F.Cu, length 0.0098 in
+    @(6.9685 in, 4.5571 in): Via [/LEVEL_B] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(6.8602 in, 4.3110 in): Track [+9V] on B.Cu, length 0.0492 in
+    @(6.8898 in, 4.3701 in): Via [Net-(U15A--)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.7717 in, 4.5965 in): Via [4.5V] on F.Cu - B.Cu
+    @(6.7815 in, 4.6260 in): Track [/BLEND] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1870 in, 5.4134 in): Via [/ECHO_IN] on F.Cu - B.Cu
+    @(5.0591 in, 5.5020 in): Track [/BLEND] on B.Cu, length 0.2227 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(6.8898 in, 4.3701 in): Via [Net-(U15A--)] on F.Cu - B.Cu
+    @(6.8602 in, 4.3602 in): Track [+9V] on B.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(6.2008 in, 5.8169 in): Track [+9V] on B.Cu, length 0.0557 in
+    @(6.1614 in, 5.8071 in): Via [+5V] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Default'; error
+    @(5.3150 in, 4.2913 in): Via [Net-(U1-LPF2-IN)] on F.Cu - B.Cu
+    @(5.2569 in, 4.3041 in): Pad 10 [Net-(U1-OP1-IN)] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.6201 in, 4.6555 in): Via [/TIME] on F.Cu - B.Cu
+    @(5.5610 in, 4.6260 in): Track [+5V] on F.Cu, length 0.3937 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0118 in)
+    Rule: netclass 'Default'; error
+    @(5.1280 in, 4.2618 in): Track [Net-(U1-LPF2-OUT)] on F.Cu, length 0.0591 in
+    @(5.1605 in, 4.2903 in): Pad 1 [Net-(U1-LPF2-IN)] of R13 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.8996 in, 4.3307 in): Track [/LEVEL_B] on B.Cu, length 0.1392 in
+    @(6.9193 in, 4.3898 in): Via [Net-(U15B-+)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(5.9252 in, 4.6260 in): Track [+5V] on F.Cu, length 0.1083 in
+    @(5.9606 in, 4.5010 in): Pad 1 [Net-(U16-Q7)] of R68 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(5.2569 in, 4.2541 in): Pad 9 [Net-(U1-OP1-OUT)] of U1 on F.Cu
+    @(5.1969 in, 4.2520 in): Via [Net-(U1-LPF2-IN)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Power'; error
+    @(6.7028 in, 4.5374 in): Track [Net-(U15A-+)] on F.Cu, length 0.0278 in
+    @(6.7356 in, 4.5187 in): Pad 2 [+9V] of R52 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(5.9252 in, 4.5177 in): Track [+5V] on F.Cu, length 0.0139 in
+    @(5.9606 in, 4.5010 in): Pad 1 [Net-(U16-Q7)] of R68 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(6.6706 in, 4.5187 in): Track [4.5V] on F.Cu, length 0.0153 in
+    @(6.7028 in, 4.4980 in): Track [Net-(U15A-+)] on F.Cu, length 0.0394 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Power'; error
+    @(4.7146 in, 4.7343 in): Track [/HPF_OUT] on F.Cu, length 0.0139 in
+    @(4.6949 in, 4.6949 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(4.9016 in, 4.9803 in): Via [D GND] on F.Cu - B.Cu
+    @(4.9902 in, 5.1181 in): Track [+9V] on F.Cu, length 0.6542 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(4.8524 in, 5.2756 in): Track [D GND] on F.Cu, length 0.0557 in
+    @(4.8819 in, 5.3445 in): Via [/ECHO_IN] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(5.9154 in, 4.4783 in): Track [+5V] on F.Cu, length 0.0974 in
+    @(5.8169 in, 4.3898 in): Track [D GND] on F.Cu, length 0.0394 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(4.4783 in, 4.2421 in): Track [4.5V] on F.Cu, length 0.1181 in
+    @(4.3898 in, 4.2717 in): Via [A GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0104 in)
+    Rule: netclass 'Default'; error
+    @(4.4094 in, 4.6457 in): Track [/FEEDBACK_14] on F.Cu, length 0.0418 in
+    @(4.4703 in, 4.6325 in): Pad 1 [Net-(C48-Pad1)] of C48 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(6.2500 in, 4.7736 in): Track [/FEEDBACK_14] on F.Cu, length 0.1392 in
+    @(6.2087 in, 4.8740 in): PTH pad MP [unconnected-(RV8-MountPin-PadMP)_1] of RV8
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.1181 in, 4.1339 in): Track [Net-(U1-LPF2-OUT)] on F.Cu, length 0.0787 in
+    @(5.1378 in, 4.1634 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.6240 in, 5.0197 in): Track [/ECHO_IN] on B.Cu, length 0.0394 in
+    @(6.6437 in, 4.9606 in): Via [/BLEND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.2264 in, 4.9409 in): Via [/TIME] on F.Cu - B.Cu
+    @(5.1870 in, 4.9409 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0835 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0108 in)
+    Rule: netclass 'Default'; error
+    @(6.6142 in, 4.9705 in): Track [/ECHO_IN] on B.Cu, length 0.1280 in
+    @(6.5630 in, 4.9488 in): PTH pad 3 [/FEEDBACK_14] of RV7
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0097 in)
+    Rule: netclass 'Power'; error
+    @(5.8760 in, 4.3209 in): Track [+5V] on F.Cu, length 0.0172 in
+    @(5.8957 in, 4.3504 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1969 in, 4.1339 in): Track [Net-(U1-LPF2-OUT)] on F.Cu, length 0.0418 in
+    @(5.2362 in, 4.1339 in): Via [Net-(C29-Pad2)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(4.8130 in, 5.0591 in): Via [/TIME] on F.Cu - B.Cu
+    @(4.7047 in, 5.0295 in): Track [D GND] on F.Cu, length 0.1476 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.8858 in, 4.1929 in): Via [D GND] on F.Cu - B.Cu
+    @(5.8770 in, 4.2362 in): Pad 1 [+5V] of C44 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0091 in)
+    Rule: netclass 'Default'; error
+    @(4.9803 in, 4.5866 in): Track [Net-(U1-LPF1-OUT)] on F.Cu, length 0.0886 in
+    @(4.9587 in, 4.6163 in): Pad 1 [Net-(C24-Pad1)] of R7 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.6437 in, 4.9606 in): Via [/BLEND] on F.Cu - B.Cu
+    @(6.6240 in, 4.9803 in): Track [/ECHO_IN] on B.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.1083 in, 4.1929 in): Track [Net-(U1-LPF2-OUT)] on F.Cu, length 0.0492 in
+    @(5.1378 in, 4.1634 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.5571 in, 4.5276 in): Track [Net-(U18A-+)] on F.Cu, length 0.0591 in
+    @(4.5866 in, 4.5079 in): Track [/HPF_OUT] on F.Cu, length 0.0394 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.2323 in, 4.7933 in): Track [/FEEDBACK_14] on F.Cu, length 0.1531 in
+    @(4.3602 in, 4.7343 in): Track [/HPF_CTL] on F.Cu, length 0.0492 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(4.9016 in, 4.9803 in): Track [D GND] on F.Cu, length 0.1969 in
+    @(4.9311 in, 5.0098 in): Via [/TIME] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.1772 in, 4.1929 in): Track [Net-(C29-Pad2)] on B.Cu, length 0.0689 in
+    @(5.1378 in, 4.1634 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Power'; error
+    @(4.9902 in, 5.1181 in): Track [+9V] on F.Cu, length 0.6542 in
+    @(4.8524 in, 5.0295 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(7.0669 in, 4.2717 in): Track [Net-(U15B--)] on F.Cu, length 0.0139 in
+    @(7.0266 in, 4.2951 in): Pad 8 [+9V] of U15 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0090 in)
+    Rule: netclass 'Default'; error
+    @(4.5671 in, 4.5378 in): Pad 1 [Net-(U18A-+)] of R70 on F.Cu
+    @(4.6358 in, 4.5571 in): Track [/HPF_OUT] on F.Cu, length 0.0696 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(4.8524 in, 5.0295 in): Via [D GND] on F.Cu - B.Cu
+    @(4.8130 in, 5.0591 in): Track [/TIME] on B.Cu, length 0.0689 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1870 in, 4.9409 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0835 in
+    @(5.1870 in, 4.9803 in): Via [/TIME] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Default'; error
+    @(5.5413 in, 4.7736 in): Track [/FEEDBACK_14] on F.Cu, length 0.4232 in
+    @(5.5787 in, 4.8740 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)] of RV3
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0099 in)
+    Rule: netclass 'Power'; error
+    @(5.8465 in, 4.4094 in): Track [+5V] on F.Cu, length 0.0591 in
+    @(5.8169 in, 4.4291 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.3602 in, 4.7343 in): Track [/HPF_CTL] on F.Cu, length 0.0492 in
+    @(4.3406 in, 4.6850 in): Track [/FEEDBACK_14] on F.Cu, length 0.0295 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.5571 in, 4.5276 in): Track [Net-(U18A-+)] on F.Cu, length 0.0591 in
+    @(4.5472 in, 4.5079 in): Track [/HPF_OUT] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(5.8912 in, 4.3878 in): Pad 4 [Net-(U16-CLK)] of U17 on F.Cu
+    @(5.8957 in, 4.3504 in): Via [D GND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0100 in)
+    Rule: netclass 'Power'; error
+    @(4.8031 in, 4.7343 in): Track [/HPF_OUT] on F.Cu, length 0.0886 in
+    @(4.7381 in, 4.7016 in): Pad 2 [A GND] of C17 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.8996 in, 4.3307 in): Track [/LEVEL_B] on B.Cu, length 0.1392 in
+    @(6.9685 in, 4.4390 in): Via [Net-(U15B-+)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0119 in)
+    Rule: netclass 'Default'; error
+    @(6.8898 in, 4.3701 in): Via [Net-(U15A--)] on F.Cu - B.Cu
+    @(6.9193 in, 4.3898 in): Via [Net-(U15B-+)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.6358 in, 4.7047 in): Track [/ECHO_IN] on F.Cu, length 0.0278 in
+    @(4.6752 in, 4.7244 in): Track [/HPF_OUT] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0116 in)
+    Rule: netclass 'Default'; error
+    @(4.9587 in, 4.6163 in): Pad 1 [Net-(C24-Pad1)] of R7 on F.Cu
+    @(5.0098 in, 4.5571 in): Track [Net-(U1-LPF1-OUT)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Power'; error
+    @(6.4370 in, 5.9370 in): PTH pad 14 [/A5] of A1
+    @(6.4075 in, 5.8366 in): Track [+5V] on F.Cu, length 0.0974 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Power'; error
+    @(7.0768 in, 4.2815 in): Track [Net-(U15B--)] on F.Cu, length 0.0098 in
+    @(7.0266 in, 4.2951 in): Pad 8 [+9V] of U15 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(6.1024 in, 4.3307 in): Track [D GND] on F.Cu, length 0.3150 in
+    @(6.0443 in, 4.5344 in): Pad 15 [unconnected-(U16-Q10-Pad15)] of U16 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.8017 in, 4.3504 in): Pad 2 [Net-(R67-Pad2)] of U17 on F.Cu
+    @(5.8465 in, 4.3504 in): Track [+5V] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Default'; error
+    @(6.2087 in, 4.8740 in): PTH pad MP [unconnected-(RV8-MountPin-PadMP)_1] of RV8
+    @(6.0236 in, 4.7736 in): Track [/FEEDBACK_14] on F.Cu, length 0.2264 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Default'; error
+    @(6.9157 in, 4.2078 in): Pad 2 [Net-(U15B-+)] of R63 on F.Cu
+    @(6.9488 in, 4.1929 in): Track [Net-(U15B--)] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0106 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 4.8740 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)] of RV3
+    @(5.5217 in, 4.7835 in): Track [/FEEDBACK_14] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.6358 in, 4.7047 in): Track [/ECHO_IN] on F.Cu, length 0.0278 in
+    @(4.6555 in, 4.7047 in): Track [/HPF_OUT] on F.Cu, length 0.0984 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Power'; error
+    @(7.0571 in, 4.3307 in): Track [Net-(U15B--)] on F.Cu, length 0.0418 in
+    @(7.0266 in, 4.2951 in): Pad 8 [+9V] of U15 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(7.0266 in, 4.2951 in): Pad 8 [+9V] of U15 on F.Cu
+    @(7.0768 in, 4.2717 in): Track [Net-(U15B--)] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0110 in)
+    Rule: netclass 'Default'; error
+    @(4.7047 in, 4.7244 in): Track [/HPF_OUT] on F.Cu, length 0.0295 in
+    @(4.6752 in, 4.7539 in): Track [/ECHO_IN] on F.Cu, length 0.0557 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(4.6654 in, 4.5768 in): Via [/FEEDBACK_14] on F.Cu - B.Cu
+    @(4.6555 in, 4.6063 in): Track [/HPF_OUT] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Default'; error
+    @(5.5217 in, 5.1378 in): Track [/HPF_CTL] on F.Cu, length 0.0139 in
+    @(5.5787 in, 5.2205 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)_1] of RV3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0110 in)
+    Rule: netclass 'Default'; error
+    @(6.8507 in, 4.2078 in): Pad 1 [4.5V] of R63 on F.Cu
+    @(6.9291 in, 4.1732 in): Track [Net-(U15B--)] on F.Cu, length 0.0984 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(4.6949 in, 5.1969 in): Track [/HPF_CTL] on F.Cu, length 0.0696 in
+    @(4.6732 in, 5.1457 in): PTH pad 1 [/TIME] of RV1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0108 in)
+    Rule: netclass 'Power'; error
+    @(5.3031 in, 5.1457 in): PTH pad 1 [A GND] of RV3
+    @(5.2854 in, 5.1969 in): Track [/HPF_CTL] on F.Cu, length 0.1673 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0100 in)
+    Rule: netclass 'Default'; error
+    @(4.5276 in, 4.4882 in): Via [/HPF_OUT] on F.Cu - B.Cu
+    @(4.5671 in, 4.4729 in): Pad 2 [4.5V] of R70 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Default'; error
+    @(5.1181 in, 4.2520 in): Via [Net-(U1-LPF2-OUT)] on F.Cu - B.Cu
+    @(5.0955 in, 4.2903 in): Pad 2 [Net-(C29-Pad2)] of R13 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Power'; error
+    @(7.0266 in, 4.2951 in): Pad 8 [+9V] of U15 on F.Cu
+    @(7.0866 in, 4.2913 in): Track [Net-(U15B--)] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(4.9016 in, 5.3150 in): Track [D GND] on F.Cu, length 0.2227 in
+    @(5.0492 in, 5.5020 in): Via [/BLEND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.2323 in, 4.8720 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0591 in
+    @(4.1732 in, 4.8524 in): Track [/HPF_CTL] on F.Cu, length 0.0689 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0112 in)
+    Rule: netclass 'Default'; error
+    @(4.3732 in, 4.6775 in): Pad 1 [/HPF_CTL] of R69 on F.Cu
+    @(4.3504 in, 4.6457 in): Track [/FEEDBACK_14] on F.Cu, length 0.0591 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Default'; error
+    @(5.1575 in, 4.4295 in): Pad 1 [Net-(U1-OP1-IN)] of C11 on F.Cu
+    @(5.1181 in, 4.4390 in): Via [Net-(U1-LPF2-OUT)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0106 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 4.8740 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)] of RV3
+    @(5.5315 in, 4.7835 in): Track [/FEEDBACK_14] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(6.9980 in, 4.2913 in): Track [+9V] on F.Cu, length 0.0787 in
+    @(7.0276 in, 4.2421 in): Via [Net-(U15B--)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(5.0492 in, 5.5020 in): Via [/BLEND] on F.Cu - B.Cu
+    @(5.0591 in, 5.4724 in): Track [D GND] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Power'; error
+    @(4.2047 in, 5.1276 in): PTH pad 5 [D GND] of J8
+    @(4.1634 in, 5.1476 in): Track [/HPF_CTL] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0093 in)
+    Rule: netclass 'Power'; error
+    @(5.3031 in, 5.1457 in): PTH pad 1 [A GND] of RV3
+    @(5.2756 in, 5.1870 in): Track [/HPF_CTL] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(6.9980 in, 4.2913 in): Track [+9V] on F.Cu, length 0.0787 in
+    @(6.9685 in, 4.2421 in): Via [Net-(U15B--)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(5.9646 in, 5.3445 in): Via [/BLEND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.2323 in, 4.8720 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0591 in
+    @(4.2421 in, 4.8524 in): Track [/HPF_CTL] on F.Cu, length 0.1670 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(6.0236 in, 5.3445 in): Via [/BLEND] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(4.7638 in, 4.5965 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0696 in
+    @(4.7835 in, 4.5374 in): Via [/FEEDBACK_14] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0083 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 5.2205 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)_1] of RV3
+    @(5.5315 in, 5.1280 in): Track [/HPF_CTL] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0108 in)
+    Rule: netclass 'Default'; error
+    @(4.2323 in, 5.1969 in): Track [/HPF_CTL] on F.Cu, length 0.4626 in
+    @(4.6732 in, 5.1457 in): PTH pad 1 [/TIME] of RV1
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0083 in)
+    Rule: netclass 'Default'; error
+    @(4.4703 in, 4.6325 in): Pad 1 [Net-(C48-Pad1)] of C48 on F.Cu
+    @(4.4980 in, 4.6752 in): Via [/FEEDBACK_14] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9941 in, 4.6850 in): Track [+5V] on F.Cu, length 0.9154 in
+    @(5.9646 in, 4.7736 in): Via [/FEEDBACK_14] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Power'; error
+    @(5.2264 in, 4.2224 in): Track [D GND] on F.Cu, length 0.0835 in
+    @(5.2322 in, 4.1731 in): Pad 1 [Net-(U1-LPF2-OUT)] of R12 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 5.2205 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)_1] of RV3
+    @(5.5118 in, 5.1378 in): Track [/HPF_CTL] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0083 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 5.2205 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)_1] of RV3
+    @(5.5413 in, 5.1280 in): Track [/HPF_CTL] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1673 in, 4.4980 in): Track [Net-(U1-LPF2-OUT)] on B.Cu, length 0.0418 in
+    @(5.1969 in, 4.4882 in): Via [Net-(U1-OP2-IN)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Power'; error
+    @(4.2047 in, 5.1276 in): PTH pad 5 [D GND] of J8
+    @(4.1634 in, 5.1575 in): Track [/HPF_CTL] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0093 in)
+    Rule: netclass 'Power'; error
+    @(5.3031 in, 5.1457 in): PTH pad 1 [A GND] of RV3
+    @(5.1181 in, 5.1870 in): Track [/HPF_CTL] on F.Cu, length 0.1575 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0101 in)
+    Rule: netclass 'Power'; error
+    @(4.8425 in, 5.2559 in): Track [D GND] on F.Cu, length 0.0139 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.2323 in, 4.7933 in): Track [/FEEDBACK_14] on F.Cu, length 0.1531 in
+    @(4.3602 in, 4.6850 in): Track [/HPF_CTL] on F.Cu, length 0.0149 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(6.7913 in, 4.2717 in): Track [4.5V] on F.Cu, length 0.0098 in
+    @(6.8317 in, 4.2951 in): Pad 1 [/LEVEL_B] of U15 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0108 in)
+    Rule: netclass 'Default'; error
+    @(5.5787 in, 5.2205 in): PTH pad MP [unconnected-(RV3-MountPin-PadMP)_1] of RV3
+    @(5.5512 in, 5.1181 in): Track [/HPF_CTL] on F.Cu, length 0.3150 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0100 in)
+    Rule: netclass 'Power'; error
+    @(5.3051 in, 4.2224 in): Track [D GND] on F.Cu, length 0.0787 in
+    @(5.2569 in, 4.2541 in): Pad 9 [Net-(U1-OP1-OUT)] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0118 in)
+    Rule: netclass 'Default'; error
+    @(4.2047 in, 4.8913 in): PTH pad 2 [/FEEDBACK_MID] of J8
+    @(4.1535 in, 5.1378 in): Track [/HPF_CTL] on F.Cu, length 0.2657 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.0335 in, 4.1535 in): Via [/*5] on F.Cu - B.Cu
+    @(6.1122 in, 4.1929 in): Track [4.5V] on F.Cu, length 0.1392 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(5.0394 in, 5.1575 in): Track [+9V] on F.Cu, length 0.0557 in
+    @(5.0098 in, 5.0886 in): Via [/HPF_CTL] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0100 in)
+    Rule: netclass 'Default'; error
+    @(5.0955 in, 4.2089 in): Pad 2 [Net-(U1-LPF2-OUT)] of C20 on F.Cu
+    @(5.0787 in, 4.1732 in): Track [Net-(C29-Pad2)] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0097 in)
+    Rule: netclass 'Power'; error
+    @(6.8307 in, 4.4882 in): Track [+9V] on F.Cu, length 0.0418 in
+    @(6.8174 in, 4.5338 in): Pad 2 [Net-(U15A-+)] of C38 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(4.8130 in, 5.0984 in): Via [/HPF_CTL] on F.Cu - B.Cu
+    @(4.8425 in, 5.0295 in): Track [D GND] on F.Cu, length 0.2264 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(7.0965 in, 4.3307 in): Via [Net-(C40-Pad2)] on F.Cu - B.Cu
+    @(7.0571 in, 4.3307 in): Track [Net-(U15B--)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(4.9803 in, 4.7638 in): Track [/FEEDBACK_MID] on F.Cu, length 0.1114 in
+    @(4.9488 in, 4.8740 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)] of RV1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Power'; error
+    @(6.2392 in, 4.2844 in): Pad 7 [unconnected-(U16-Q1-Pad7)] of U16 on F.Cu
+    @(6.2008 in, 4.2520 in): Track [D GND] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(4.9016 in, 4.7441 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0278 in
+    @(4.9381 in, 4.7091 in): Pad 1 [Net-(C24-Pad1)] of C24 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0099 in)
+    Rule: netclass 'Default'; error
+    @(7.1437 in, 4.4638 in): Pad 2 [Net-(U15B-+)] of C42 on F.Cu
+    @(7.0866 in, 4.4783 in): Via [Net-(C40-Pad2)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0116 in)
+    Rule: netclass 'Default'; error
+    @(5.2322 in, 4.1731 in): Pad 1 [Net-(U1-LPF2-OUT)] of R12 on F.Cu
+    @(5.2756 in, 4.1634 in): Track [Net-(C29-Pad2)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.9941 in, 4.3799 in): Track [Net-(U16-CLK)] on B.Cu, length 0.0278 in
+    @(5.9646 in, 4.3701 in): Via [Net-(JP1-A)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0107 in)
+    Rule: netclass 'Power'; error
+    @(4.8524 in, 5.2756 in): Track [D GND] on F.Cu, length 0.0557 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0119 in)
+    Rule: netclass 'Power'; error
+    @(4.5276 in, 4.6555 in): Track [+9V] on F.Cu, length 0.0492 in
+    @(4.4703 in, 4.6325 in): Pad 1 [Net-(C48-Pad1)] of C48 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0097 in)
+    Rule: netclass 'Power'; error
+    @(4.9772 in, 4.0370 in): PTH pad 29 [D GND] of A1
+    @(4.9311 in, 4.0157 in): Track [4.5V] on F.Cu, length 0.0197 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(6.8701 in, 4.6063 in): Track [+9V] on F.Cu, length 0.0696 in
+    @(6.8798 in, 4.6736 in): Pad 1 [A GND] of R53 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.5512 in, 5.4134 in): Via [A GND] on F.Cu - B.Cu
+    @(5.2559 in, 5.3839 in): Track [/ECHO_IN] on F.Cu, length 0.7087 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(4.4882 in, 4.2520 in): Track [4.5V] on F.Cu, length 0.0139 in
+    @(4.4478 in, 4.2754 in): Pad 4 [A GND] of U18 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0089 in)
+    Rule: netclass 'Power'; error
+    @(5.4232 in, 4.4488 in): Track [D GND] on F.Cu, length 0.0418 in
+    @(5.4518 in, 4.4041 in): Pad 5 [/PT_CLK] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.9843 in, 4.3110 in): Via [Net-(U16-CLK)] on F.Cu - B.Cu
+    @(5.9843 in, 4.2717 in): Track [Net-(JP1-A)] on B.Cu, length 0.0696 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Default'; error
+    @(5.2322 in, 4.1731 in): Pad 1 [Net-(U1-LPF2-OUT)] of R12 on F.Cu
+    @(5.2362 in, 4.1339 in): Via [Net-(C29-Pad2)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0090 in)
+    Rule: netclass 'Default'; error
+    @(4.8327 in, 4.6457 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0974 in
+    @(4.9381 in, 4.7091 in): Pad 1 [Net-(C24-Pad1)] of C24 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.7638 in, 4.6161 in): Track [Net-(C17-Pad1)] on F.Cu, length 0.0139 in
+    @(4.7638 in, 4.5965 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0696 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0101 in)
+    Rule: netclass 'Power'; error
+    @(4.8524 in, 5.2657 in): Track [D GND] on F.Cu, length 0.0098 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0112 in)
+    Rule: netclass 'Power'; error
+    @(4.9772 in, 4.0370 in): PTH pad 29 [D GND] of A1
+    @(4.9606 in, 3.9862 in): Track [4.5V] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.4016 in, 4.3209 in): Track [/OUT_L] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Power'; error
+    @(5.0492 in, 5.1772 in): Track [+9V] on F.Cu, length 0.0139 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Default'; error
+    @(4.7047 in, 4.6260 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0098 in
+    @(4.7381 in, 4.6406 in): Pad 1 [Net-(C17-Pad1)] of C17 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.6358 in, 4.7146 in): Track [/ECHO_IN] on F.Cu, length 0.0098 in
+    @(4.6752 in, 4.7244 in): Track [/HPF_OUT] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0109 in)
+    Rule: netclass 'Power'; error
+    @(6.9193 in, 4.8031 in): Track [+9V] on F.Cu, length 0.0278 in
+    @(6.8386 in, 4.8740 in): PTH pad MP [unconnected-(RV7-MountPin-PadMP)_1] of RV7
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.4213 in, 4.3406 in): Track [/OUT_L] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Default'; error
+    @(4.6850 in, 4.6457 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0278 in
+    @(4.7381 in, 4.6406 in): Pad 1 [Net-(C17-Pad1)] of C17 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Power'; error
+    @(6.2392 in, 4.2844 in): Pad 7 [unconnected-(U16-Q1-Pad7)] of U16 on F.Cu
+    @(6.1909 in, 4.2520 in): Track [D GND] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0105 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.4213 in, 4.3307 in): Track [/OUT_L] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(7.3228 in, 4.1437 in): Track [/OUT_L] on F.Cu, length 0.0098 in
+    @(7.3717 in, 4.1669 in): PTH pad 4 [unconnected-(PJ2-Pad4)] of PJ2
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.2933 in, 4.2323 in): Track [/OUT_L] on F.Cu, length 0.1114 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Default'; error
+    @(4.7539 in, 4.5965 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0098 in
+    @(4.7224 in, 4.5581 in): Pad 2 [/FEEDBACK_14] of C27 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.3720 in, 4.3110 in): Track [/OUT_L] on F.Cu, length 0.0197 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0116 in)
+    Rule: netclass 'Default'; error
+    @(6.5630 in, 5.0472 in): PTH pad 2 [/BLEND] of RV7
+    @(6.5945 in, 5.1181 in): Track [/ECHO_IN] on F.Cu, length 0.0295 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0092 in)
+    Rule: netclass 'Default'; error
+    @(5.3150 in, 4.3898 in): Via [Net-(U1-OP2-IN)] on F.Cu - B.Cu
+    @(5.2569 in, 4.4041 in): Pad 12 [Net-(U1-OP2-OUT)] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0080 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.3638 in): PTH pad 3 [unconnected-(PJ2-Pad3)] of PJ2
+    @(7.3917 in, 4.3110 in): Track [/OUT_L] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Power'; error
+    @(5.0394 in, 5.1673 in): Track [+9V] on F.Cu, length 0.0098 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0079 in)
+    Rule: netclass 'Power'; error
+    @(5.9843 in, 4.3110 in): Via [Net-(U16-CLK)] on F.Cu - B.Cu
+    @(5.9449 in, 4.3406 in): Track [D GND] on F.Cu, length 0.0689 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(7.3717 in, 4.1669 in): PTH pad 4 [unconnected-(PJ2-Pad4)] of PJ2
+    @(7.3130 in, 4.1535 in): Track [/OUT_L] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(4.9488 in, 4.8740 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)] of RV1
+    @(4.9016 in, 4.9803 in): Track [D GND] on F.Cu, length 0.1969 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.5630 in, 5.0472 in): PTH pad 2 [/BLEND] of RV7
+    @(6.5945 in, 5.0886 in): Track [/ECHO_IN] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0116 in)
+    Rule: netclass 'Default'; error
+    @(5.2569 in, 4.5041 in): Pad 14 [Net-(U1-LPF2-OUT)] of U1 on F.Cu
+    @(5.1969 in, 4.4882 in): Via [Net-(U1-OP2-IN)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.9843 in, 4.3110 in): Track [Net-(U16-CLK)] on B.Cu, length 0.0394 in
+    @(5.9646 in, 4.3701 in): Via [Net-(JP1-A)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.5866 in, 4.5079 in): Track [/HPF_OUT] on F.Cu, length 0.0394 in
+    @(4.5671 in, 4.5378 in): Track [Net-(U18A-+)] on F.Cu, length 0.0144 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.9843 in, 4.3504 in): Track [Net-(U16-CLK)] on B.Cu, length 0.0139 in
+    @(5.9646 in, 4.3701 in): Via [Net-(JP1-A)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0109 in)
+    Rule: netclass 'Power'; error
+    @(6.8386 in, 4.8740 in): PTH pad MP [unconnected-(RV7-MountPin-PadMP)_1] of RV7
+    @(6.9193 in, 4.6555 in): Track [+9V] on F.Cu, length 0.1476 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Power'; error
+    @(5.3937 in, 4.4193 in): Track [D GND] on F.Cu, length 0.1083 in
+    @(5.4518 in, 4.4041 in): Pad 5 [/PT_CLK] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0119 in)
+    Rule: netclass 'Default'; error
+    @(7.1949 in, 4.4390 in): Track [Net-(U15A--)] on F.Cu, length 0.0139 in
+    @(7.1437 in, 4.4638 in): Pad 2 [Net-(U15B-+)] of C42 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0110 in)
+    Rule: netclass 'Default'; error
+    @(4.6752 in, 4.7244 in): Track [/HPF_OUT] on F.Cu, length 0.0278 in
+    @(4.6752 in, 4.7539 in): Track [/ECHO_IN] on F.Cu, length 0.0557 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0088 in)
+    Rule: netclass 'Default'; error
+    @(6.0138 in, 4.4488 in): Track [Net-(U16-Q7)] on F.Cu, length 0.0557 in
+    @(6.0443 in, 4.4844 in): Pad 14 [unconnected-(U16-Q9-Pad14)] of U16 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0112 in)
+    Rule: netclass 'Power'; error
+    @(5.7776 in, 4.3602 in): Track [Net-(R67-Pad2)] on F.Cu, length 0.0098 in
+    @(5.8017 in, 4.3878 in): Pad 3 [D GND] of U17 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0090 in)
+    Rule: netclass 'Default'; error
+    @(5.6988 in, 4.0945 in): Track [4.5V] on F.Cu, length 0.1531 in
+    @(5.5772 in, 4.0370 in): PTH pad 23 [/8] of A1
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0099 in)
+    Rule: netclass 'Power'; error
+    @(5.4518 in, 4.3041 in): Pad 7 [Net-(U1-CC1)] of U1 on F.Cu
+    @(5.3937 in, 4.3110 in): Track [D GND] on F.Cu, length 0.1253 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.9882 in, 4.5374 in): Track [Net-(U15A--)] on F.Cu, length 0.0139 in
+    @(6.9685 in, 4.5571 in): Via [/LEVEL_B] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0098 in)
+    Rule: netclass 'Default'; error
+    @(4.7638 in, 4.6161 in): Track [Net-(C17-Pad1)] on F.Cu, length 0.0139 in
+    @(4.7539 in, 4.5965 in): Track [/FEEDBACK_MID] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0112 in)
+    Rule: netclass 'Power'; error
+    @(5.8017 in, 4.3878 in): Pad 3 [D GND] of U17 on F.Cu
+    @(5.8017 in, 4.3504 in): Track [Net-(R67-Pad2)] on F.Cu, length 0.0260 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0090 in)
+    Rule: netclass 'Default'; error
+    @(5.3150 in, 4.3406 in): Via [Net-(U1-OP1-IN)] on F.Cu - B.Cu
+    @(5.2569 in, 4.3541 in): Pad 11 [Net-(U1-OP2-IN)] of U1 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.2569 in, 4.4041 in): Pad 12 [Net-(U1-OP2-OUT)] of U1 on F.Cu
+    @(5.1969 in, 4.3898 in): Via [Net-(U1-OP1-IN)] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0115 in)
+    Rule: netclass 'Default'; error
+    @(7.1437 in, 4.4638 in): Pad 2 [Net-(U15B-+)] of C42 on F.Cu
+    @(7.1752 in, 4.5079 in): Track [Net-(U15A--)] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0095 in)
+    Rule: netclass 'Power'; error
+    @(4.8917 in, 5.3150 in): Track [D GND] on F.Cu, length 0.0098 in
+    @(4.8819 in, 5.3445 in): Via [/ECHO_IN] on F.Cu - B.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(7.0965 in, 4.3307 in): Via [Net-(C40-Pad2)] on F.Cu - B.Cu
+    @(7.1161 in, 4.3110 in): Track [Net-(U15A--)] on F.Cu, length 0.1673 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(6.8898 in, 4.3307 in): Via [/LEVEL_B] on F.Cu - B.Cu
+    @(6.8602 in, 4.3504 in): Track [Net-(U15A--)] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(4.8772 in, 4.0370 in): PTH pad 30 [/AREF] of A1
+    @(4.9213 in, 4.0453 in): Track [4.5V] on F.Cu, length 0.0197 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0108 in)
+    Rule: netclass 'Default'; error
+    @(7.1437 in, 4.4638 in): Pad 2 [Net-(U15B-+)] of C42 on F.Cu
+    @(7.1949 in, 4.4882 in): Track [Net-(U15A--)] on F.Cu, length 0.0492 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(5.1575 in, 4.4295 in): Pad 1 [Net-(U1-OP1-IN)] of C11 on F.Cu
+    @(5.1772 in, 4.4587 in): Track [Net-(U1-OP2-OUT)] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0091 in)
+    Rule: netclass 'Power'; error
+    @(4.6047 in, 4.6747 in): Pad 1 [/ECHO_IN] of C47 on F.Cu
+    @(4.9902 in, 5.1181 in): Track [+9V] on F.Cu, length 0.6542 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(5.1575 in, 4.4295 in): Pad 1 [Net-(U1-OP1-IN)] of C11 on F.Cu
+    @(5.1870 in, 4.4587 in): Track [Net-(U1-OP2-OUT)] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(5.1969 in, 4.2913 in): Track [Net-(U1-OP1-OUT)] on F.Cu, length 0.0418 in
+    @(5.1969 in, 4.2520 in): Via [Net-(U1-LPF2-IN)] on F.Cu - B.Cu
+[shorting_items]: Items shorting two nets (nets unconnected-(RV8-MountPin-PadMP)_1 and unconnected-(RV8-MountPin-PadMP))
+    Local override; error
+    @(6.2087 in, 4.8740 in): PTH pad MP [unconnected-(RV8-MountPin-PadMP)_1] of RV8
+    @(6.2087 in, 4.8740 in): Track [unconnected-(RV8-MountPin-PadMP)] on F.Cu, length 0.1086 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0097 in)
+    Rule: netclass 'Power'; error
+    @(4.9772 in, 4.0370 in): PTH pad 29 [D GND] of A1
+    @(4.9311 in, 4.0354 in): Track [4.5V] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Power'; error
+    @(4.4980 in, 4.2520 in): Track [4.5V] on F.Cu, length 0.0098 in
+    @(4.4478 in, 4.2754 in): Pad 4 [A GND] of U18 on F.Cu
+[clearance]: Clearance violation (netclass 'Power' clearance 0.0120 in; actual 0.0094 in)
+    Rule: netclass 'Power'; error
+    @(5.0591 in, 5.1969 in): Track [+9V] on F.Cu, length 0.0139 in
+    @(4.9488 in, 5.2205 in): PTH pad MP [unconnected-(RV1-MountPin-PadMP)_1] of RV1
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(5.1605 in, 4.2903 in): Pad 1 [Net-(U1-LPF2-IN)] of R13 on F.Cu
+    @(5.1870 in, 4.3307 in): Track [Net-(U1-OP1-OUT)] on F.Cu, length 0.0197 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0085 in)
+    Rule: netclass 'Default'; error
+    @(6.8317 in, 4.2951 in): Pad 1 [/LEVEL_B] of U15 on F.Cu
+    @(6.7815 in, 4.2815 in): Track [4.5V] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(5.1605 in, 4.2903 in): Pad 1 [Net-(U1-LPF2-IN)] of R13 on F.Cu
+    @(5.1870 in, 4.3110 in): Track [Net-(U1-OP1-OUT)] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0086 in)
+    Rule: netclass 'Default'; error
+    @(7.0429 in, 4.5439 in): Pad 2 [Net-(C40-Pad2)] of C40 on F.Cu
+    @(7.0079 in, 4.5768 in): Track [Net-(U15A--)] on F.Cu, length 0.0098 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0086 in)
+    Rule: netclass 'Default'; error
+    @(7.0429 in, 4.5439 in): Pad 2 [Net-(C40-Pad2)] of C40 on F.Cu
+    @(6.9980 in, 4.5669 in): Track [Net-(U15A--)] on F.Cu, length 0.0139 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0111 in)
+    Rule: netclass 'Default'; error
+    @(7.0965 in, 4.3307 in): Via [Net-(C40-Pad2)] on F.Cu - B.Cu
+    @(7.1457 in, 4.3406 in): Track [Net-(U15A--)] on F.Cu, length 0.0418 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(7.1557 in, 4.3800 in): Pad 1 [Net-(C40-Pad2)] of R61 on F.Cu
+    @(7.1850 in, 4.3602 in): Track [Net-(U15A--)] on F.Cu, length 0.0278 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0087 in)
+    Rule: netclass 'Default'; error
+    @(7.1557 in, 4.3800 in): Pad 1 [Net-(C40-Pad2)] of R61 on F.Cu
+    @(7.1850 in, 4.4291 in): Track [Net-(U15A--)] on F.Cu, length 0.0689 in
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0084 in)
+    Rule: netclass 'Default'; error
+    @(6.9193 in, 4.4882 in): Via [Net-(U15A--)] on F.Cu - B.Cu
+    @(6.9267 in, 4.5439 in): Pad 1 [/LEVEL_B] of C40 on F.Cu
+[clearance]: Clearance violation (netclass 'Default' clearance 0.0120 in; actual 0.0118 in)
+    Rule: netclass 'Default'; error
+    @(5.9350 in, 4.1457 in): Pad 1 [Net-(JP1-A)] of JP1 on F.Cu
+    @(5.9862 in, 4.1457 in): Pad 2 [/*5] of JP1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(6.2087 in, 4.8740 in): Track [unconnected-(RV8-MountPin-PadMP)] on F.Cu, length 0.1086 in
+    @(6.2087 in, 4.8740 in): PTH pad MP [unconnected-(RV8-MountPin-PadMP)_1] of RV8
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(7.8346 in, 3.9370 in): Segment on Edge.Cuts
+    @(7.8323 in, 4.0291 in): Circle of PJ2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(7.8346 in, 3.9370 in): Segment on Edge.Cuts
+    @(7.8323 in, 4.9346 in): Circle of PJ1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(3.9370 in, 3.9370 in): Segment on Edge.Cuts
+    @(6.4772 in, 3.9319 in): Segment of A1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(7.8346 in, 6.0370 in): Segment on Edge.Cuts
+    @(6.5421 in, 5.9370 in): Segment of A1 on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+
+** End of Report **

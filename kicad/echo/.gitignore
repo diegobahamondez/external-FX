@@ -1,0 +1,11 @@
+﻿# KiCad local/auto-generated files
+*.lck
+*.kicad_prl
+fp-info-cache
+.history/
+echo-backups/
+*-backups/
+# Vector working drafts
+vector-drafts/
+# manual backup copies (git history replaces these)
+*_backup.*
