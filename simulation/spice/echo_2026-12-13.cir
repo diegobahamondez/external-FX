@@ -1,0 +1,215 @@
+* echo, schematic saved 2026-12-13 14:28 - audio path, generated from the KiCad netlist
+C1 n2_5V 0 1e-07
+C2 n2_5V 0 0.0001
+C3 n83_Net_U1_REF 0 4.7e-05
+C4 n74_Net_U1_CC1 0 1e-07
+C5 n73_Net_U1_CC0 0 1e-07
+C6 n79_Net_U1_OP1_IN n80_Net_U1_OP1_OUT 1e-07
+C7 n76_Net_U1_LPF1_OUT n75_Net_U1_LPF1_IN 5.6e-10
+C8 n81_Net_U1_OP2_IN n82_Net_U1_OP2_OUT 1e-07
+C9 n46_Net_C10_Pad1 0 3.9e-09
+C10 n46_Net_C10_Pad1 n47_Net_C10_Pad2 4.7e-06
+C11 n77_Net_U1_LPF2_IN n78_Net_U1_LPF2_OUT 5.6e-10
+C12 n48_Net_C12_Pad1 0 1e-08
+C13 n49_Net_C13_Pad1 n26_HPF_OUT 4.7e-06
+C14 n48_Net_C12_Pad1 n23_FEEDBACK_14 1e-05
+C15 0 n50_Net_C15_Pad2 4.7e-09
+C16 n3_12V 0 0.0001
+C17 n3_12V 0 3.3e-07
+C18 n2_5V 0 1e-07
+C19 n2_5V 0 0.0001
+C20 n94_VBIAS 0 1e-05
+C21 n18_BLEND n89_Net_U6A 1e-06
+C22 n51_Net_C22_Pad1 0 1e-05
+C23 n52_Net_C23_Pad1 n53_Net_C23_Pad2 1e-05
+C24 n86_Net_U3B n21_ECHO_IN 1e-05
+C25 n54_Net_C25_Pad1 n85_Net_U3B 1e-06
+C26 n3_12V 0 1e-07
+C27 n2_5V 0 1e-07
+C28 n2_5V 0 1e-07
+C29 n3_12V 0 1e-07
+C30 n21_ECHO_IN n84_Net_U3A 1e-07
+C31 n55_Net_C31_Pad1 n84_Net_U3A 1e-05
+C32 n56_Net_C32_Pad1 n91_Net_U6B 1e-06
+C33 n57_Net_C33_Pad1 0 1e-05
+C34 n58_Net_C34_Pad1 n59_Net_C34_Pad2 1e-05
+C35 n2_5V 0 1e-07
+C36 n68_Net_Q2_D 0 1e-06
+C37 n2_5V 0 1e-07
+C38 n20_DELAY_POT 0 1e-07
+C39 n90_Net_U6A n52_Net_C23_Pad1 4.7e-11
+C40 n92_Net_U6B n58_Net_C34_Pad1 4.7e-11
+R1 n39_TIME n42_VCO_ECHO 2000
+R2 n46_Net_C10_Pad1 n75_Net_U1_LPF1_IN 10000
+R3 n46_Net_C10_Pad1 n76_Net_U1_LPF1_OUT 10000
+R4 n49_Net_C13_Pad1 n46_Net_C10_Pad1 15000
+R5 n78_Net_U1_LPF2_OUT n48_Net_C12_Pad1 5600
+R6 n78_Net_U1_LPF2_OUT n50_Net_C15_Pad2 15000
+R7 n77_Net_U1_LPF2_IN n50_Net_C15_Pad2 10000
+R8 n82_Net_U1_OP2_OUT n50_Net_C15_Pad2 10000
+R9 n21_ECHO_IN 0 100000
+R10 n24_FEEDBACK_MID n47_Net_C10_Pad2 10000
+R11 n51_Net_C22_Pad1 n90_Net_U6A 10000
+R12 n94_VBIAS n3_12V 10000
+R13 0 n94_VBIAS 10000
+R14 n89_Net_U6A n94_VBIAS 100000
+R15 n90_Net_U6A n52_Net_C23_Pad1 21500
+R16 n59_Net_C34_Pad2 n30_OUT_L 470
+R17 n53_Net_C23_Pad2 n31_OUT_R 470
+R18 n59_Net_C34_Pad2 0 100000
+R19 n94_VBIAS n85_Net_U3B 100000
+R20 n27_IN_L n54_Net_C25_Pad1 10000
+R21 n28_IN_R n54_Net_C25_Pad1 10000
+R22 n54_Net_C25_Pad1 0 100000
+R23 n32_PT_CLK n71_Net_R23_Pad2 1000
+R24 n69_Net_Q4_D n64_Net_JP1_A 470
+R25 n25_HPF_CTL n55_Net_C31_Pad1 1500
+R26 n84_Net_U3A n94_VBIAS 1e+06
+R27 n28_IN_R n18_BLEND 100000
+R28 n22_ECHO_LVL n18_BLEND 100000
+R29 n27_IN_L n56_Net_C32_Pad1 100000
+R30 n22_ECHO_LVL n56_Net_C32_Pad1 100000
+R31 n94_VBIAS n91_Net_U6B 100000
+R32 n92_Net_U6B n57_Net_C33_Pad1 10000
+R33 n92_Net_U6B n58_Net_C34_Pad1 21500
+R34 n53_Net_C23_Pad2 0 100000
+R35 n2_5V n15_A4 4700
+R36 n2_5V n16_A5 4700
+R37 n93_Net_U7_VOUT n68_Net_Q2_D 22000
+R38 n68_Net_Q2_D 0 10000
+R39 n2_5V n37_SYNC_OFF 10000
+R40 n72_Net_R40_Pad1 n65_Net_Q1_B 1000
+R41 n67_Net_Q1_E 0 2000
+R42 n42_VCO_ECHO n66_Net_Q1_C 22
+R43 n61_Net_J3_Pin_2 n38_TAP 1000
+R44 n2_5V n38_TAP 10000
+R45 n62_Net_J3_Pin_3 n36_SYNC_IN 1000
+R46 n2_5V n36_SYNC_IN 10000
+R47 n63_Net_J4_Pin_2 n20_DELAY_POT 1000
+R48 n2_5V n67_Net_Q1_E 1e+06
+R49 n19_CLK_OFF 0 10000
+R50 n2_5V n64_Net_JP1_A 4700
+R51 n19_CLK_OFF n88_Net_U4_Reset 1000
+RRV1a n39_TIME n40_TIME_RTN 25000
+RRV1b n40_TIME_RTN n102_unconnected_RV1_Pad3 25000
+RRV2a 0 n24_FEEDBACK_MID 25000
+RRV2b n24_FEEDBACK_MID n23_FEEDBACK_14 25000
+RRV4a 0 n22_ECHO_LVL 25000
+RRV4b n22_ECHO_LVL n23_FEEDBACK_14 25000
+RRV5a 0 n25_HPF_CTL 100000
+RRV5b n25_HPF_CTL n25_HPF_CTL 1
+XU1 n2_5V n83_Net_U1_REF 0 0 n32_PT_CLK n42_VCO_ECHO n74_Net_U1_CC1 n73_Net_U1_CC0 n80_Net_U1_OP1_OUT n79_Net_U1_OP1_IN n81_Net_U1_OP2_IN n82_Net_U1_OP2_OUT n77_Net_U1_LPF2_IN n78_Net_U1_LPF2_OUT n76_Net_U1_LPF1_OUT n75_Net_U1_LPF1_IN gctl inj PT2399
+XU3A n84_Net_U3A n26_HPF_OUT n26_HPF_OUT n3_12V 0 OA params: en_r=1222.0 gbw=16000000.0 sw=0.8
+XU3B n85_Net_U3B n86_Net_U3B n86_Net_U3B n3_12V 0 OA params: en_r=1222.0 gbw=16000000.0 sw=0.8
+XU6A n89_Net_U6A n90_Net_U6A n52_Net_C23_Pad1 n3_12V 0 OA params: en_r=1222.0 gbw=16000000.0 sw=0.8
+XU6B n91_Net_U6B n92_Net_U6B n58_Net_C34_Pad1 n3_12V 0 OA params: en_r=1222.0 gbw=16000000.0 sw=0.8
+Vsup n3_12V 0 DC 11.6
+Vreg n2_5V 0 DC 5
+Vg gctl 0 DC 0.0
+Vinj inj 0 DC 0 AC 0.0
+VSL sl 0 DC 0 AC 1.0
+RSL sl n27_IN_L 100
+VSR sr 0 DC 0 AC 0.0
+RSR sr n28_IN_R 100
+RRL n30_OUT_L 0 10000
+RRR n31_OUT_R 0 10000
+Rbl0 n102_unconnected_RV1_Pad3 0 1G
+Rbl1 n15_A4 0 1G
+Rbl2 n16_A5 0 1G
+Rbl3 n18_BLEND 0 1G
+Rbl4 n19_CLK_OFF 0 1G
+Rbl5 n20_DELAY_POT 0 1G
+Rbl6 n21_ECHO_IN 0 1G
+Rbl7 n22_ECHO_LVL 0 1G
+Rbl8 n23_FEEDBACK_14 0 1G
+Rbl9 n24_FEEDBACK_MID 0 1G
+Rbl10 n25_HPF_CTL 0 1G
+Rbl11 n26_HPF_OUT 0 1G
+Rbl12 n27_IN_L 0 1G
+Rbl13 n28_IN_R 0 1G
+Rbl14 n2_5V 0 1G
+Rbl15 n30_OUT_L 0 1G
+Rbl16 n31_OUT_R 0 1G
+Rbl17 n32_PT_CLK 0 1G
+Rbl18 n36_SYNC_IN 0 1G
+Rbl19 n37_SYNC_OFF 0 1G
+Rbl20 n38_TAP 0 1G
+Rbl21 n39_TIME 0 1G
+Rbl22 n3_12V 0 1G
+Rbl23 n40_TIME_RTN 0 1G
+Rbl24 n42_VCO_ECHO 0 1G
+Rbl25 n46_Net_C10_Pad1 0 1G
+Rbl26 n47_Net_C10_Pad2 0 1G
+Rbl27 n48_Net_C12_Pad1 0 1G
+Rbl28 n49_Net_C13_Pad1 0 1G
+Rbl29 n50_Net_C15_Pad2 0 1G
+Rbl30 n51_Net_C22_Pad1 0 1G
+Rbl31 n52_Net_C23_Pad1 0 1G
+Rbl32 n53_Net_C23_Pad2 0 1G
+Rbl33 n54_Net_C25_Pad1 0 1G
+Rbl34 n55_Net_C31_Pad1 0 1G
+Rbl35 n56_Net_C32_Pad1 0 1G
+Rbl36 n57_Net_C33_Pad1 0 1G
+Rbl37 n58_Net_C34_Pad1 0 1G
+Rbl38 n59_Net_C34_Pad2 0 1G
+Rbl39 n61_Net_J3_Pin_2 0 1G
+Rbl40 n62_Net_J3_Pin_3 0 1G
+Rbl41 n63_Net_J4_Pin_2 0 1G
+Rbl42 n64_Net_JP1_A 0 1G
+Rbl43 n65_Net_Q1_B 0 1G
+Rbl44 n66_Net_Q1_C 0 1G
+Rbl45 n67_Net_Q1_E 0 1G
+Rbl46 n68_Net_Q2_D 0 1G
+Rbl47 n69_Net_Q4_D 0 1G
+Rbl48 n71_Net_R23_Pad2 0 1G
+Rbl49 n72_Net_R40_Pad1 0 1G
+Rbl50 n73_Net_U1_CC0 0 1G
+Rbl51 n74_Net_U1_CC1 0 1G
+Rbl52 n75_Net_U1_LPF1_IN 0 1G
+Rbl53 n76_Net_U1_LPF1_OUT 0 1G
+Rbl54 n77_Net_U1_LPF2_IN 0 1G
+Rbl55 n78_Net_U1_LPF2_OUT 0 1G
+Rbl56 n79_Net_U1_OP1_IN 0 1G
+Rbl57 n80_Net_U1_OP1_OUT 0 1G
+Rbl58 n81_Net_U1_OP2_IN 0 1G
+Rbl59 n82_Net_U1_OP2_OUT 0 1G
+Rbl60 n83_Net_U1_REF 0 1G
+Rbl61 n84_Net_U3A 0 1G
+Rbl62 n85_Net_U3B 0 1G
+Rbl63 n86_Net_U3B 0 1G
+Rbl64 n88_Net_U4_Reset 0 1G
+Rbl65 n89_Net_U6A 0 1G
+Rbl66 n90_Net_U6A 0 1G
+Rbl67 n91_Net_U6B 0 1G
+Rbl68 n92_Net_U6B 0 1G
+Rbl69 n93_Net_U7_VOUT 0 1G
+Rbl70 n94_VBIAS 0 1G
+.subckt OA inp inn out vcc vee params: en_r=1k gbw=3e6 sw=1.5
+Rn inp inx {en_r}
+Rin inx inn 1e12
+G1 0 n1 inx inn 1e-3
+R1 n1 0 1e8
+C1 n1 0 {1e-3/(6.2832*gbw)}
+Bo o 0 V = max(min(V(n1), V(vcc)-sw), V(vee)+sw)
+Ro o out 50
+.ends
+* PT2399, linear small-signal model: VREF divider, the two filter op-amps, and the delay line as a unity path
+* from LPF1-OUT (p15) to OP2-OUT (p12) around VREF. V(gctl) switches that path (1 = loop closed with zero
+* delay, 0 = open). V(inj) is added at the delay output, so the echo path can be driven on its own.
+.subckt PT2399 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 gctl inj
+Rref1 p1 p2 20k
+Rref2 p2 0 20k
+XL1 p2 p16 p15 p1 0 OA params: en_r=500 gbw=1e6 sw=0.3
+XL2 p2 p13 p14 p1 0 OA params: en_r=500 gbw=1e6 sw=0.3
+Bc c 0 V = V(p2) + V(gctl)*(V(p15) - V(p2)) + V(inj)
+Rc c p12 100
+Rb5 p5 p2 10Meg
+Rb6 p6 p2 10Meg
+Rb7 p7 p2 10Meg
+Rb8 p8 p2 10Meg
+Rb9 p9 p2 10Meg
+Rb10 p10 p2 10Meg
+Rb11 p11 p2 10Meg
+.ends
+
+.end
