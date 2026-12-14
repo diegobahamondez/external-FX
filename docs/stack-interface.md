@@ -30,7 +30,7 @@ The schematic was saved again on 13 Dec 19:52 with one more note (see 8): its co
 | 5V | not connected | the Arduino's own 5 V: delay pot only, small loads |
 | 3V3, IOREF, RESET, AREF | not connected | pass through |
 | A0 | DELAY_POT: DC control voltage 0-5 V (100 nF to D GND on the echo) | delay pot wiper, see 4 |
-| A1, A2, A3 | not connected | **free**: display, buttons, LED |
+| A1, A2, A3 | not connected | A3: BPM envelope in. A1, A2: spare, on the expansion connector (see 7) |
 | A4 / A5 | I2C, 4.7 k pull-ups to the echo's +5V. Address 0x62 = echo DAC, 0x63 reserved for the delay DAC | may share the bus, other addresses |
 | D0 / D1 | not connected | USB serial: leave alone |
 | D2 | TAP: 10 k pull-up to the echo's +5V, active low | tap button, see 4 |
@@ -39,7 +39,7 @@ The schematic was saved again on 13 Dec 19:52 with one more note (see 8): its co
 | D5 | delay clock count, open drain, shared by the effect boards | do not use |
 | D6 | CLK_OFF of the echo board | do not use |
 | D7 | reserved: CLK_OFF of the delay board | do not use |
-| D8 ... D13 | not connected | **free**: display, buttons, LED |
+| D8 ... D13 | not connected | D8 / D12: display (TM1637). D9: spare, on the expansion connector. D10, D11, D13: spare |
 
 Arduino pins carry power and digital control only. Never audio, never the audio pots.
 
@@ -115,6 +115,8 @@ For reference, the two connectors on the echo board (JST PH 2.0 mm, side entry, 
 - There is no audio on the headers, and pin 1 of the controls connector is only the pot feed.
 - **Decided:** the reverb on the control board is one more effect in the chain, with its own IN and OUT
   jacks and a patch cable from the previous board's OUT.
+- The control board also has BPM IN / THRU: two jacks wired in parallel, ahead of the echo, with a
+  high-impedance tap for tempo detection (see 7). It adds nothing to the audio.
 
 ## 6. Reverb module on the control board
 
@@ -131,15 +133,137 @@ For reference, the two connectors on the echo board (JST PH 2.0 mm, side entry, 
 
 ## 7. Control board contents
 
-**Decided:** four echo pots, four delay pots, reverb module with its controls and jacks, tap button, delay
-pot, 4-digit display (TM1637 module), note-division buttons, beat LED.
+All decided on 13 Dec 2026 unless marked **Open**. Concept panel plan: `docs\control-panel-plan.png`. It was drawn
+before the BPM detector was added: the BPM jacks, the AUTO button and LED are not in it yet.
 
-**Open:**
+### Panel
 
-1. Board size. The list above does not fit the echo's 99 x 54 mm outline.
-2. Which reverb controls.
-3. How the reverb's audio ground meets D GND, with the two pot islands kept separate.
-4. Pin assignment of display, buttons and LED on A1-A3 and D8-D13.
+| Kind | Count | Items |
+| --- | --- | --- |
+| Pots | 11 | 4 echo (J2 table), 4 delay (same table), REV LVL, REV TONE (damping), TEMPO (A0, the delay pot of section 4) |
+| Buttons | 7 | TAP (D2), SYNC, AUTO, ECHO DIV up, ECHO DIV down, DELAY DIV up, DELAY DIV down |
+| LEDs | 4 | BEAT, SYNC (on = Arduino sets the delay), AUTO (BPM detection on), POWER (no pin) |
+| Display | 1 | 0.56 in 4-digit common-anode 7-segment, driven by a TM1637 chip on the board (not the module). Shows BPM, and each effect's division for a moment after a DIV press |
+| Board edge | 9 | REV IN, REV OUT, BPM IN, BPM THRU (3.5 mm stereo), DC jack, expansion connector, 2 x PH-10 pot connectors, (UNO headers underneath) |
+
+- DIV up = next longer note division, DIV down = next shorter. Each effect keeps its own division.
+- SYNC toggles D4 for both boards together (D4 is common, see 8).
+- AUTO switches tempo detection on / off. TAP always overrides the detected tempo.
+- Reverb controls: level and tone only. No pre-delay: the BTDR-2H decay is fixed and pre-delay would need
+  another delay chip.
+
+### Arduino pins
+
+| Arduino pin | Use |
+| --- | --- |
+| A0 | TEMPO pot (section 4) |
+| A3 | BPM envelope in, 0-5 V |
+| A4 / A5 | I2C: MCP23017 at 0x20 (A0-A2 to D GND) |
+| D2 | TAP, direct (timing) |
+| D8 | TM1637 CLK |
+| D12 | TM1637 DIO |
+| A1, A2, D9 | **spare**, brought to the expansion connector |
+| D10, D11, D13 | **spare** (D13 = UNO's onboard LED) |
+
+- The display stays off D9-D11, the only PWM pins left. D9 / D10 lose hardware PWM if the firmware counts D5
+  with Timer1.
+
+| MCP23017 | Use |
+| --- | --- |
+| GPA0-GPA3 | ECHO DIV up, ECHO DIV down, DELAY DIV up, DELAY DIV down (internal pull-ups, active low) |
+| GPA4 | SYNC button |
+| GPA5 | AUTO button |
+| GPA6 | spare input |
+| GPA7 | SYNC LED (GPA7 / GPB7 are output-only in Microchip's current datasheet) |
+| GPB7 | BEAT LED |
+| GPB0 | AUTO LED |
+| GPB1-GPB6 | spare |
+
+- Buttons are polled over I2C every few ms; the INT pins stay unconnected.
+
+### Power
+
+- DC jack 12 V (same part as the echo's J1) -> SS14 reverse-polarity diode (as on the echo) -> bulk capacitor
+  -> VIN header pin, which feeds the whole stack.
+- Two L78M05 (LCSC C58069, as on the echo), each with copper under its tab for about 0.7 W:
+  - **5V_REV**: the BTDR-2H only, kept quiet.
+  - **5V_DIG**: TM1637 and display (multiplexed, pulsed current), MCP23017, LEDs, the BPM detector's 5 V op-amp,
+    expansion connector pin 1.
+- The Arduino's 5V pin feeds the TEMPO pot only (section 4).
+
+### Reverb section
+
+- BTDR-2H, REV IN and REV OUT jacks (PJ-307, LCSC C2939173, as on the echo).
+- About three OPA1678 (as on the echo): stereo dry pass at unity, L + R to a mono feed kept under the module's
+  1.5 V peak input, output 1 -> wet L and output 2 -> wet R, TONE low-pass, LEVEL, output mix at 470 ohm.
+  Mid-supply reference from 12 V. The dry + wet structure is taken from the echo.
+
+### BPM detection
+
+- Listens to the music before any effect: mixer's X:FX send -> **BPM IN**; **BPM THRU** -> echo IN. The two
+  jacks are wired in parallel (passive), so the chain's audio is untouched and no Y-cable is needed.
+  The Xone:43 user guide indicates the return is not fed back into the send (to confirm by ear).
+- Alternative by cable only: the mixer's REC OUT into BPM IN gives detection at all times, but it carries the
+  effects whenever they are turned up.
+- Limitation: with the Xone's Dry/Wet fully dry nothing reaches the send (user guide). The Arduino then holds the
+  last tempo and locks again within a few beats.
+- Circuit: L + R summed at high impedance (100 k or more, so the send is not loaded) -> low-pass about 150 Hz
+  (kick) -> precision rectifier and RC envelope -> rail-to-rail op-amp on 5V_DIG (cannot exceed 5 V) -> 1 k -> A3.
+  About two dual op-amps, diodes and passives, about 1-2 USD.
+- Firmware: adaptive threshold, averaging of beat intervals, no sensitivity pot.
+- Its ground is the control board's audio ground, like the reverb's (open item 2).
+
+### Other parts
+
+- 11 x PTV09A-4020F (20 mm flatted shaft) for every panel pot, including the 100 k log one: the echo's
+  PTV09A-4015U (15 mm, knurled) would not reach through the panel. Echo / delay values per section 3; reverb
+  and TEMPO values chosen with the schematic.
+- 2 x JST PH 10-pin pot connectors, pinout per section 3.
+- TM1637 (SOP-20) with CLK / DIO pull-ups and decoupling; MCP23017 (SOIC-28), RESET pulled high, 100 nF.
+- 7 tactile switches with printed caps and 4 LEDs with light guides or spacers, chosen with the panel height.
+- UNO male headers (1x10, 2 x 1x8, 1x6) on the underside, hand-soldered; the UNO's 4 M3 holes.
+
+### Expansion board and future effects
+
+- Only two more effects are planned: **distortion / bitcrusher** and **phaser / flanger with a synced sweep**.
+  No trans / gate.
+- Their control voltages come from their own MCP4725 DACs on I2C, never from PWM: MCP4725A0 (0x60 / 0x61)
+  or MCP4725A2 (0x64 / 0x65). 0x62 / 0x63 stay with echo / delay.
+- Their pots and buttons go on a separate **expansion board** beside the control board. Each future effect board
+  cables its pots straight to the expansion board (its own controls connector, as J2 does for the echo). No
+  audio and no pot signal passes through the control board or the expansion connector.
+- The expansion board reads its buttons through its own MCP23017 at 0x21 (A0 high).
+- Expansion connector, digital only: 2x5 shrouded IDC box header 2.54 mm (keyed), ribbon cable.
+
+| Pin | Signal | Pin | Signal |
+| --- | --- | --- | --- |
+| 1 | +5V (5V_DIG) | 2 | D GND |
+| 3 | SDA (A4) | 4 | D GND |
+| 5 | SCL (A5) | 6 | D GND |
+| 7 | A1 (spare, analog) | 8 | D9 (spare, PWM) |
+| 9 | +12V (VIN, for the expansion's own needs) | 10 | A2 (spare, analog) |
+
+- Ground between SDA and SCL. I2C at 100 kHz, ribbon 30 cm or less.
+- The I2C bus also sets the delay times: a fault on the expansion cable can stop tempo sync, never the audio.
+
+### Layout and build
+
+- Board about 134 x 100 mm. Left edge flush with the echo's left edge (the echo's jack plugs stay clear), UNO
+  holes and headers at the echo's positions, overhang 46 mm to the back and 35 mm past the UNO's USB end.
+- The bottom edge (TAP / SYNC row) faces the user.
+- Left edge: REV IN / OUT at the top, BPM IN / THRU below them (about y 36 and 50 in the plan's frame), clear
+  of the echo's jacks underneath (y 79.5 and 92.3). The MCP23017 moves elsewhere.
+- Enclosure: 3D printed, the control board directly under the printed top panel.
+- Built by JLCPCB with assembly, parts on the top side only. Hand-soldered: BTDR-2H (not sold by LCSC) and the
+  UNO header pins on the underside.
+
+### Open
+
+1. Final board size, once the footprints are placed.
+2. How the audio ground (reverb and BPM detector) meets D GND, with the two pot islands kept separate.
+3. BTDR-2H footprint (section 6).
+4. Panel height, pot shaft length against knob grip, button caps, LED light guides: with the enclosure.
+5. The PH-10 cable (section 3).
 
 ## 8. J4 delay pot: questions and answers (13 Dec 2026)
 

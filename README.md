@@ -14,7 +14,7 @@ Modular effects chain for the X:FX loop of an Allen & Heath Xone:43 mixer (stere
 | --- | --- | --- |
 | Echo (PT2399) | `kicad\echo` | Laid out, production files made on 11 Dec |
 | Delay (PT2399) | `kicad\delay` | Early draft, to be redone from the echo board |
-| Control + reverb (BTDR-2H) | `kicad\control` | Project created, schematic not started |
+| Control + reverb (BTDR-2H) | `kicad\control` | Panel, pins and parts decided (`docs\stack-interface.md` 7), schematic not started |
 
 How the boards connect is written in `docs\stack-interface.md`. Change that file first, then the boards.
 
