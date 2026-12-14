@@ -14,6 +14,8 @@ the item back at its original path.
 | `docs\bpm_autodetect_archive.md` | `bpm_autodetect_archive.md` | Archived by its own title. |
 | `docs\phase3_reverb_stage_wiring.md` | `phase3_reverb_stage_wiring.md` | Breadboard wiring of the BTDR-2H on +-12 V. Still useful as notes on the module. |
 | `docs\master_bom.csv` | `master_bom.csv` | Parts ordered in May for the through-hole build. Still the record of parts in stock. |
+| `firmware\bpm_engine\` | `firmware\bpm_engine\` | Moved on 14 Dec 2026. May sketch: PWM delay control on D3, TM1637 on D2 / D8. Its pin map does not match the stack; the firmware is to be written from scratch. |
+| `ordered_components.csv` | (new, 14 Dec 2026) | Parts ordered, with store, order number and prices. |
 
 The KiCad folders here are not in git (about 200 MB with their backups); the documents are.
 

@@ -25,7 +25,7 @@ How the boards connect is written in `docs\stack-interface.md`. Change that file
 | `docs` | The stack interface. `docs\reference` holds datasheets and saved pages and is not in git |
 | `kicad\lib` | Symbols and footprints shared by all boards |
 | `kicad\echo`, `kicad\delay`, `kicad\control` | One KiCad project per board |
-| `firmware` | Arduino code. Written for the May concept: its pin map does not match the echo shield yet |
+| `firmware` | Arduino code, to be written from scratch to `docs\stack-interface.md`. The May sketch is in `old\firmware` |
 | `old` | Superseded designs and documents, see `old\README.md` |
 
 ## Shared library
