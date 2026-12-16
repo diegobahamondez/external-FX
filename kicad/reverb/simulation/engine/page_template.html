@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reverb board (RP2040 + ES8388) — listening test</title>
+<style>
+  :root { --bg:#15171b; --panel:#1f2329; --line:#2e333b; --txt:#e6e8eb; --dim:#8b929c; --acc:#3fb6a8; --warn:#e8a33d; --bad:#e5534b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, Segoe UI, sans-serif; }
+  header { padding:18px 24px 6px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:var(--dim); max-width:1100px; }
+  .wrap { padding:12px 24px 24px; display:grid; grid-template-columns: 330px 1fr 360px; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:0 0 10px; }
+  .models { display:grid; grid-template-columns:1fr; gap:6px; }
+  .models button { text-align:left; background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; font-size:13px; }
+  .models button small { display:block; color:var(--dim); font-size:11px; }
+  .models button.on { border-color:var(--acc); background:#173a36; }
+  .models button:disabled { opacity:.35; cursor:default; }
+  .slider { margin:12px 0; }
+  .slider .name { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .slider .name b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .slider input { width:100%; accent-color:var(--acc); }
+  .slider.disabled { opacity:.35; pointer-events:none; }
+  select, input[type=file] { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px; font-size:12px; max-width:100%; }
+  label.chk { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--txt); margin:6px 0; }
+  audio { width:100%; margin-top:8px; }
+  .smallbtn { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  .bigbtn { background:#111317; color:var(--txt); border:1px solid var(--acc); border-radius:8px; padding:10px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  .bigbtn.on { background:var(--warn); color:#111; border-color:var(--warn); }
+  .meter { margin:10px 0; }
+  .meter .name { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .meter .name b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .bar { position:relative; height:12px; background:#111317; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .bar .fill { position:absolute; top:0; bottom:0; left:0; background:var(--acc); }
+  .bar .limit { position:absolute; top:0; bottom:0; width:2px; background:var(--bad); }
+  .note { font-size:12px; color:var(--dim); }
+  .note b { color:var(--txt); }
+  table.ro { border-collapse:collapse; width:100%; font-size:12px; margin-top:6px; }
+  table.ro td, table.ro th { padding:3px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  table.ro th { color:var(--dim); font-weight:500; }
+  table.ro td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .status { font-size:12px; color:var(--warn); margin-top:6px; min-height:16px; }
+  canvas#ir { width:100%; height:150px; background:#111317; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  kbd { background:#111317; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reverb board (RP2040 + ES8388) — listening test</h1>
+  <p>The reverb board decided on 16 Dec 2026: the dry signal passes at unity in analog, L + R feed the codec, the RP2040
+  runs the reverb and the wet signal is added to the dry. LEVEL, TONE, DECAY and PRE-DELAY are firmware settings read from
+  the control board's pots; the pre-delay can follow the tempo the Arduino sends. Two algorithms, both firmware on the same
+  hardware (keys <kbd>1</kbd> / <kbd>2</kbd>, <kbd>space</kbd> play / pause, <kbd>B</kbd> bypass). Both start at T60 2.5 s.</p>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <h2>Track</h2>
+    <input type="file" id="file" accept="audio/*">
+    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+      <button class="smallbtn" id="testLoop">Built-in test loop (124 BPM)</button>
+      <button class="smallbtn" id="testHits">Single hits with silence</button>
+    </div>
+    <audio id="player" controls loop></audio>
+    <div class="status" id="status"></div>
+    <h2 style="margin-top:14px">Algorithm</h2>
+    <div class="models" id="models"></div>
+    <div id="info" style="margin-top:10px"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Controls</h2>
+    <div class="slider"><div class="name"><span>REV LVL</span><b id="vLevel"></b></div><input type="range" id="level" min="0" max="1" step="0.005" value="0.6"></div>
+    <div class="slider"><div class="name"><span>REV TONE (wet low-pass)</span><b id="vTone"></b></div><input type="range" id="tone" min="0" max="1" step="0.005" value="0.75"></div>
+    <div class="slider"><div class="name"><span id="decayName">REV DECAY</span><b id="vDecay"></b></div><input type="range" id="decay" min="0" max="1" step="0.005" value="0.5"></div>
+    <div class="slider" id="sPre"><div class="name"><span>Pre-delay</span><b id="vPre"></b></div><input type="range" id="pre" min="0" max="250" step="1" value="0"></div>
+    <label class="chk"><input type="checkbox" id="sync"> Pre-delay follows the tempo:
+      <input type="number" id="bpm" value="124" min="60" max="200" style="width:60px; background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:3px"> BPM,
+      <select id="division"><option value="0.125">1/32</option><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.75">dotted 1/16 x 2 (3/16)</option></select></label>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px">
+      <button class="bigbtn" id="bypass">Bypass (B)</button>
+      <button class="smallbtn" id="resetDecay">Decay back to T60 2.5 s</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="noise" checked> Codec noise floor (-95 dBFS, assumed from the ES8388's ADC SNR)</label>
+    <label class="chk"><input type="checkbox" id="wetOnly"> Wet only (hear the tail alone)</label>
+    <div class="meter"><div class="name"><span>Mono feed into the codec (red line = full scale)</span><b id="mSend"></b></div><div class="bar"><div class="fill" id="fSend"></div><div class="limit" style="left:80%"></div></div></div>
+    <div class="meter"><div class="name"><span>Output</span><b id="mOut"></b></div><div class="bar"><div class="fill" id="fOut"></div><div class="limit" style="left:80%"></div></div></div>
+    <p class="note">Signal scale: digital full scale of the track = the codec's full scale at the mono feed. The board's input
+    divider will be set so a hot line level stays under it.</p>
+    <h2 style="margin-top:14px">Impulse response at the default setting (energy, dB)</h2>
+    <canvas id="ir" width="900" height="200"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2>Measured on the models (test_engine.js)</h2>
+    <table class="ro" id="metrics"></table>
+    <p class="note"><b>Echo density</b> 1.0 = smooth noise-like tail, low = separate repeats you can hear.
+    <b>L/R</b> correlation of the tail: 0 = wide stereo, 1 = mono. <b>Memory</b>: delay lines as 16-bit samples at 48 kHz,
+    including 0.6 s of pre-delay; the RP2040 has 264 kB of RAM.</p>
+  </div>
+</div>
+
+<script id="engine-src" type="text/plain">/*ENGINE*/</script>
+<script>
+const CALIBRATION = /*CALIBRATION*/;
+const RESULTS = /*RESULTS*/;
+const IRS = /*IRS*/;
+
+const ORDER = ["plate", "hall"];
+const NAMES = { plate: "Plate", hall: "Hall" };
+const SUB = { plate: "Dattorro's plate, modulated", hall: "8-line modulated FDN, early reflections" };
+const INFO = {
+  plate: "Bright, dense from the first milliseconds, smooth modulated tail. The classic studio plate algorithm (Dattorro, J. Audio Eng. Soc. 1997).",
+  hall: "Discrete early reflections, then a tail that darkens as it decays. Decay knob spans T60 0.8 to 8 s.",
+};
+const DECAY_DEFAULT = { plate: 0.53, hall: 0.55 };
+
+const params = { model: "plate", level: 0.6, tone: 0.75, decay: 0.53, preDelayMs: 0, noise: true, bypass: false, wetOnly: false };
+const decayByModel = Object.assign({}, DECAY_DEFAULT);
+let sendParams = () => {};
+let currentKey = "plate";
+
+// ---------- UI ----------
+const modelsEl = document.getElementById("models");
+ORDER.forEach((key, i) => {
+  const b = document.createElement("button");
+  b.dataset.m = key;
+  b.innerHTML = `${i + 1}. ${NAMES[key]}<small>${SUB[key]}</small>`;
+  b.onclick = () => selectModel(key);
+  modelsEl.appendChild(b);
+});
+function selectModel(key) {
+  currentKey = key;
+  params.model = key;
+  params.decay = decayByModel[key];
+  [...modelsEl.children].forEach((b) => b.classList.toggle("on", b.dataset.m === key));
+  document.getElementById("decay").value = decayByModel[key];
+  document.getElementById("info").innerHTML = `<p class="note">${INFO[key]}</p>`;
+  showValues();
+  drawIr(key);
+  sendParams();
+}
+function preDelayMs() {
+  if (!document.getElementById("sync").checked) return +document.getElementById("pre").value;
+  const bpm = Math.max(40, Math.min(240, +document.getElementById("bpm").value || 120));
+  const beats = +document.getElementById("division").value;
+  return Math.min(600, 60000 / bpm * beats);
+}
+function showValues() {
+  const lv = +document.getElementById("level").value;
+  const g = lv <= 0 ? 0 : (Math.pow(10, 2 * lv) - 1) / 99;
+  document.getElementById("vLevel").textContent = g > 0 ? (20 * Math.log10(g)).toFixed(1) + " dB" : "off";
+  const t = +document.getElementById("tone").value;
+  document.getElementById("vTone").textContent = (1500 * Math.pow(16000 / 1500, t) / 1000).toFixed(1) + " kHz";
+  const d = +document.getElementById("decay").value;
+  document.getElementById("vDecay").textContent = currentKey === "hall" ? "T60 " + (0.8 * Math.pow(10, d)).toFixed(1) + " s" : (d * 100).toFixed(0) + " %";
+  const sync = document.getElementById("sync").checked;
+  document.getElementById("sPre").classList.toggle("disabled", sync);
+  document.getElementById("vPre").textContent = preDelayMs().toFixed(0) + " ms" + (sync ? " (from tempo)" : "");
+}
+function readControls() {
+  params.level = +document.getElementById("level").value;
+  params.tone = +document.getElementById("tone").value;
+  decayByModel[currentKey] = +document.getElementById("decay").value;
+  params.decay = decayByModel[currentKey];
+  params.preDelayMs = preDelayMs();
+  showValues();
+  sendParams();
+}
+["level", "tone", "decay", "pre", "bpm"].forEach((id) => document.getElementById(id).addEventListener("input", readControls));
+["sync", "division"].forEach((id) => document.getElementById(id).addEventListener("change", readControls));
+document.getElementById("resetDecay").onclick = () => {
+  document.getElementById("decay").value = DECAY_DEFAULT[currentKey];
+  readControls();
+};
+document.getElementById("noise").onchange = (e) => { params.noise = e.target.checked; sendParams(); };
+document.getElementById("wetOnly").onchange = (e) => { params.wetOnly = e.target.checked; sendParams(); };
+const bypassBtn = document.getElementById("bypass");
+function toggleBypass() {
+  params.bypass = !params.bypass;
+  bypassBtn.classList.toggle("on", params.bypass);
+  sendParams();
+}
+bypassBtn.onclick = toggleBypass;
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type === "number") return;
+  if (e.key === "1" || e.key === "2") selectModel(ORDER[+e.key - 1]);
+  if (e.key === "b" || e.key === "B") toggleBypass();
+  if (e.key === " ") {
+    e.preventDefault();
+    if (player.src) { player.paused ? play() : player.pause(); }
+  }
+});
+function fillMetrics() {
+  const rows = ["<tr><th></th><th>Plate</th><th>Hall</th></tr>"];
+  const m = RESULTS.models;
+  const row = (label, f) => rows.push(`<tr><td>${label}</td><td class="num">${f(m.plate)}</td><td class="num">${f(m.hall)}</td></tr>`);
+  row("T60 250 Hz (s)", (x) => x.t60_bands_s["250 Hz"]);
+  row("T60 1 kHz (s)", (x) => x.t60_bands_s["1000 Hz"]);
+  row("T60 4 kHz (s)", (x) => x.t60_bands_s["4000 Hz"]);
+  row("Echo density 50 / 100 / 300 ms", (x) => Object.values(x.echo_density).join(" / "));
+  row("L/R correlation", (x) => x.lr_correlation_tail);
+  row("First arrival (ms)", (x) => x.first_arrival_ms);
+  row("Pre-delay 125 ms measured as (ms)", (x) => x.predelay_125ms_shift_ms);
+  row("Memory (kB)", (x) => x.delay_memory_kB_16bit_48k);
+  row("Stable at maximum decay", (x) => (x.stable ? "yes" : "NO"));
+  document.getElementById("metrics").innerHTML = rows.join("");
+}
+function drawIr(key) {
+  const cv = document.getElementById("ir");
+  const g = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#2e333b";
+  g.fillStyle = "#8b929c";
+  g.font = "11px system-ui";
+  for (let db = 0; db >= -80; db -= 20) {
+    const y = H * (-db / 80);
+    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+    g.fillText(db + " dB", 4, Math.max(11, y - 2));
+  }
+  for (let s = 1; s < 4; s++) {
+    const x = W * s / 4;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    g.fillText(s + " s", x + 3, H - 4);
+  }
+  const env = IRS[key];
+  g.strokeStyle = "#3fb6a8";
+  g.beginPath();
+  env.forEach((db, i) => {
+    const x = W * i / env.length;
+    const y = H * Math.min(1, -db / 80);
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  });
+  g.stroke();
+}
+
+// ---------- built-in test material ----------
+function renderTest(kind, rate) {
+  const bpm = 124;
+  const beat = 60 / bpm;
+  const bars = kind === "loop" ? 4 : 2;
+  const tail = kind === "loop" ? 0 : 4;
+  const n = Math.round((bars * 4 * beat + tail) * rate);
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+  let seed = 22222;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 * 2 - 1; };
+  const add = (t0, fn, dur, panL = 1, panR = 1) => {
+    const s0 = Math.round(t0 * rate);
+    const len = Math.round(dur * rate);
+    for (let i = 0; i < len && s0 + i < n; i++) {
+      const v = fn(i / rate);
+      L[s0 + i] += v * panL;
+      R[s0 + i] += v * panR;
+    }
+  };
+  const kick = (t) => Math.sin(2 * Math.PI * (45 * t + 90 * (1 - Math.exp(-t * 30)) / 30)) * Math.exp(-t * 7) * 0.9;
+  const clap = () => {
+    let lp = 0, hp = 0;
+    return (t) => {
+      const env = (t < 0.03 ? Math.exp(-((t * 1000) % 10) / 3) : Math.exp(-(t - 0.03) * 22));
+      const w = rnd();
+      lp += 0.35 * (w - lp);
+      hp = w - lp;
+      return (0.6 * lp + 0.4 * hp) * env * 0.55;
+    };
+  };
+  const hat = () => {
+    let lp = 0;
+    return (t) => { const w = rnd(); lp += 0.6 * (w - lp); return (w - lp) * Math.exp(-t * 60) * 0.25; };
+  };
+  const stab = (freqs) => {
+    let z = 0;
+    return (t) => {
+      let v = 0;
+      for (const f of freqs) for (const det of [0.997, 1.003]) v += ((f * det * t) % 1) * 2 - 1;
+      const cutoff = 400 + 5000 * Math.exp(-t * 14);
+      const a = 1 - Math.exp(-2 * Math.PI * cutoff / rate);
+      z += a * (v - z);
+      return z * Math.exp(-t * 7) * 0.09;
+    };
+  };
+  const chords = [[220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 349.2], [164.8, 207.7, 246.9, 329.6]];
+  if (kind === "loop") {
+    for (let bar = 0; bar < bars; bar++) {
+      for (let b = 0; b < 4; b++) {
+        const t = (bar * 4 + b) * beat;
+        add(t, kick, 0.5);
+        add(t + beat / 2, hat(), 0.1, 0.7, 1);
+        if (b === 1 || b === 3) add(t, clap(), 0.4, 1, 0.9);
+        if (b === 1 || b === 3) add(t + beat * 0.75, stab(chords[bar]), 0.6, 0.9, 1);
+      }
+    }
+  } else {
+    add(0, clap(), 0.4);
+    add(beat * 2, stab(chords[0]), 0.6);
+    add(beat * 4, kick, 0.5);
+    add(beat * 6, hat(), 0.1);
+    add(beat * 7, (t) => (t < 0.0005 ? 0.8 : 0), 0.01);
+  }
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+  const k = 0.5 / peak; // -6 dBFS peak
+  for (let i = 0; i < n; i++) { L[i] *= k; R[i] *= k; }
+  return encodeWav(L, R, rate);
+}
+function encodeWav(L, R, rate) {
+  const n = L.length;
+  const buf = new ArrayBuffer(44 + n * 4);
+  const v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) {
+    v.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true);
+    v.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+// ---------- audio ----------
+const statusEl = document.getElementById("status");
+const player = document.getElementById("player");
+let ctx = null;
+async function ensureAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaElementSource(player);
+  let node = null;
+  try {
+    const engineSrc = document.getElementById("engine-src").textContent;
+    const proc = engineSrc + `
+      class ReverbProcessor extends AudioWorkletProcessor {
+        constructor(o) {
+          super();
+          this.e = new ReverbEngine(sampleRate, o.processorOptions.calibration);
+          this.e.onMeter = (m) => this.port.postMessage(m);
+          this.port.onmessage = (ev) => this.e.set(ev.data);
+          this.zero = new Float32Array(128);
+        }
+        process(inputs, outputs) {
+          const i = inputs[0], o = outputs[0];
+          const n = o[0].length;
+          const L = i && i[0] ? i[0] : this.zero.subarray(0, n);
+          const R = i && i[1] ? i[1] : L;
+          this.e.process(L, R, o[0], o[1] || o[0], n);
+          return true;
+        }
+      }
+      registerProcessor("reverb-board", ReverbProcessor);`;
+    try {
+      const url = URL.createObjectURL(new Blob([proc], { type: "application/javascript" }));
+      await ctx.audioWorklet.addModule(url);
+    } catch (blobErr) {
+      const b64 = btoa(unescape(encodeURIComponent(proc)));
+      await ctx.audioWorklet.addModule("data:application/javascript;base64," + b64);
+    }
+    node = new AudioWorkletNode(ctx, "reverb-board", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+      channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: { calibration: CALIBRATION } });
+    node.port.onmessage = (ev) => onMeter(ev.data);
+    sendParams = () => node.port.postMessage(Object.assign({}, params));
+    statusEl.textContent = "";
+  } catch (err) {
+    console.warn("AudioWorklet unavailable, using ScriptProcessor:", err);
+    const eng = new ReverbEngine(ctx.sampleRate, CALIBRATION);
+    eng.onMeter = onMeter;
+    node = ctx.createScriptProcessor(2048, 2, 2);
+    node.channelCountMode = "explicit";
+    node.onaudioprocess = (ev) => {
+      const ib = ev.inputBuffer, ob = ev.outputBuffer;
+      const L = ib.getChannelData(0), R = ib.numberOfChannels > 1 ? ib.getChannelData(1) : L;
+      eng.process(L, R, ob.getChannelData(0), ob.getChannelData(1), ob.length);
+    };
+    sendParams = () => eng.set(Object.assign({}, params));
+    statusEl.textContent = "Running in compatibility mode (" + (err && err.name ? err.name : "no worklet") + ").";
+  }
+  src.connect(node).connect(ctx.destination);
+  sendParams();
+}
+function onMeter(m) {
+  const pct = (v) => Math.min(100, v / 1.25 * 100) + "%";
+  document.getElementById("fSend").style.width = pct(m.send);
+  document.getElementById("fOut").style.width = pct(m.out);
+  document.getElementById("fSend").style.background = m.send > 1 ? "var(--bad)" : "var(--acc)";
+  document.getElementById("mSend").textContent = m.send > 0 ? (20 * Math.log10(m.send)).toFixed(1) + " dBFS" : "-";
+  document.getElementById("mOut").textContent = m.out > 0 ? (20 * Math.log10(m.out)).toFixed(1) + " dBFS" : "-";
+}
+async function play() {
+  await ensureAudio();
+  if (ctx.state === "suspended") await ctx.resume();
+  player.play();
+}
+document.getElementById("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  player.src = URL.createObjectURL(f);
+  await play();
+});
+document.getElementById("testLoop").onclick = async () => {
+  player.src = URL.createObjectURL(renderTest("loop", 48000));
+  await play();
+};
+document.getElementById("testHits").onclick = async () => {
+  player.src = URL.createObjectURL(renderTest("hits", 48000));
+  await play();
+};
+
+fillMetrics();
+selectModel("plate");
+</script>
+</body>
+</html>

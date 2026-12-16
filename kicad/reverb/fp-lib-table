@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fx-parts")(type "KiCad")(uri "${KIPRJMOD}/../lib/fx-parts.pretty")(options "")(descr "Footprints shared by the external-FX boards, drawn from the parts' datasheets"))
+)

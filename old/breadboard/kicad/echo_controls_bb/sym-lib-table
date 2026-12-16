@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "echo_controls_bb")(type "KiCad")(uri "${KIPRJMOD}/echo_controls_bb.kicad_sym")(options "")(descr "Breadboard-only symbols"))
+)

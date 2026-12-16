@@ -1,0 +1,48 @@
+{
+  "rate": 48000,
+  "models": {
+    "plate": {
+      "name": "Plate (Dattorro)",
+      "predelay_125ms_shift_ms": 125,
+      "delay_memory_kB_16bit_48k": 164,
+      "normGain": 0.95049,
+      "t60_broadband_s": 2.29,
+      "t60_bands_s": {
+        "250 Hz": 2.62,
+        "1000 Hz": 2.55,
+        "4000 Hz": 2.23
+      },
+      "first_arrival_ms": 8.9,
+      "echo_density": {
+        "50 ms": 0.74,
+        "100 ms": 0.68,
+        "300 ms": 0.87
+      },
+      "lr_correlation_tail": -0.01,
+      "longest_decay_tail_28s_vs_1s_dB": -45.2,
+      "stable": true
+    },
+    "hall": {
+      "name": "Hall (8-line FDN)",
+      "predelay_125ms_shift_ms": 125,
+      "delay_memory_kB_16bit_48k": 134,
+      "normGain": 1.3888,
+      "t60_broadband_s": 2.4,
+      "t60_bands_s": {
+        "250 Hz": 2.77,
+        "1000 Hz": 2.63,
+        "4000 Hz": 2.02
+      },
+      "first_arrival_ms": 7.1,
+      "echo_density": {
+        "50 ms": 0.67,
+        "100 ms": 0.92,
+        "300 ms": 0.98
+      },
+      "lr_correlation_tail": -0.04,
+      "longest_decay_tail_28s_vs_1s_dB": -213.2,
+      "stable": true
+    }
+  },
+  "engine_smoke_test": "pass"
+}

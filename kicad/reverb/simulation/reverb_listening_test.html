@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reverb board (RP2040 + ES8388) — listening test</title>
+<style>
+  :root { --bg:#15171b; --panel:#1f2329; --line:#2e333b; --txt:#e6e8eb; --dim:#8b929c; --acc:#3fb6a8; --warn:#e8a33d; --bad:#e5534b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, Segoe UI, sans-serif; }
+  header { padding:18px 24px 6px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:var(--dim); max-width:1100px; }
+  .wrap { padding:12px 24px 24px; display:grid; grid-template-columns: 330px 1fr 360px; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:0 0 10px; }
+  .models { display:grid; grid-template-columns:1fr; gap:6px; }
+  .models button { text-align:left; background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; font-size:13px; }
+  .models button small { display:block; color:var(--dim); font-size:11px; }
+  .models button.on { border-color:var(--acc); background:#173a36; }
+  .models button:disabled { opacity:.35; cursor:default; }
+  .slider { margin:12px 0; }
+  .slider .name { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .slider .name b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .slider input { width:100%; accent-color:var(--acc); }
+  .slider.disabled { opacity:.35; pointer-events:none; }
+  select, input[type=file] { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px; font-size:12px; max-width:100%; }
+  label.chk { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--txt); margin:6px 0; }
+  audio { width:100%; margin-top:8px; }
+  .smallbtn { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  .bigbtn { background:#111317; color:var(--txt); border:1px solid var(--acc); border-radius:8px; padding:10px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  .bigbtn.on { background:var(--warn); color:#111; border-color:var(--warn); }
+  .meter { margin:10px 0; }
+  .meter .name { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .meter .name b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .bar { position:relative; height:12px; background:#111317; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .bar .fill { position:absolute; top:0; bottom:0; left:0; background:var(--acc); }
+  .bar .limit { position:absolute; top:0; bottom:0; width:2px; background:var(--bad); }
+  .note { font-size:12px; color:var(--dim); }
+  .note b { color:var(--txt); }
+  table.ro { border-collapse:collapse; width:100%; font-size:12px; margin-top:6px; }
+  table.ro td, table.ro th { padding:3px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  table.ro th { color:var(--dim); font-weight:500; }
+  table.ro td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .status { font-size:12px; color:var(--warn); margin-top:6px; min-height:16px; }
+  canvas#ir { width:100%; height:150px; background:#111317; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  kbd { background:#111317; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reverb board (RP2040 + ES8388) — listening test</h1>
+  <p>The reverb board decided on 16 Dec 2026: the dry signal passes at unity in analog, L + R feed the codec, the RP2040
+  runs the reverb and the wet signal is added to the dry. LEVEL, TONE, DECAY and PRE-DELAY are firmware settings read from
+  the control board's pots; the pre-delay can follow the tempo the Arduino sends. Two algorithms, both firmware on the same
+  hardware (keys <kbd>1</kbd> / <kbd>2</kbd>, <kbd>space</kbd> play / pause, <kbd>B</kbd> bypass). Both start at T60 2.5 s.</p>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <h2>Track</h2>
+    <input type="file" id="file" accept="audio/*">
+    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+      <button class="smallbtn" id="testLoop">Built-in test loop (124 BPM)</button>
+      <button class="smallbtn" id="testHits">Single hits with silence</button>
+    </div>
+    <audio id="player" controls loop></audio>
+    <div class="status" id="status"></div>
+    <h2 style="margin-top:14px">Algorithm</h2>
+    <div class="models" id="models"></div>
+    <div id="info" style="margin-top:10px"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Controls</h2>
+    <div class="slider"><div class="name"><span>REV LVL</span><b id="vLevel"></b></div><input type="range" id="level" min="0" max="1" step="0.005" value="0.6"></div>
+    <div class="slider"><div class="name"><span>REV TONE (wet low-pass)</span><b id="vTone"></b></div><input type="range" id="tone" min="0" max="1" step="0.005" value="0.75"></div>
+    <div class="slider"><div class="name"><span id="decayName">REV DECAY</span><b id="vDecay"></b></div><input type="range" id="decay" min="0" max="1" step="0.005" value="0.5"></div>
+    <div class="slider" id="sPre"><div class="name"><span>Pre-delay</span><b id="vPre"></b></div><input type="range" id="pre" min="0" max="250" step="1" value="0"></div>
+    <label class="chk"><input type="checkbox" id="sync"> Pre-delay follows the tempo:
+      <input type="number" id="bpm" value="124" min="60" max="200" style="width:60px; background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:3px"> BPM,
+      <select id="division"><option value="0.125">1/32</option><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.75">dotted 1/16 x 2 (3/16)</option></select></label>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px">
+      <button class="bigbtn" id="bypass">Bypass (B)</button>
+      <button class="smallbtn" id="resetDecay">Decay back to T60 2.5 s</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="noise" checked> Codec noise floor (-95 dBFS, assumed from the ES8388's ADC SNR)</label>
+    <label class="chk"><input type="checkbox" id="wetOnly"> Wet only (hear the tail alone)</label>
+    <div class="meter"><div class="name"><span>Mono feed into the codec (red line = full scale)</span><b id="mSend"></b></div><div class="bar"><div class="fill" id="fSend"></div><div class="limit" style="left:80%"></div></div></div>
+    <div class="meter"><div class="name"><span>Output</span><b id="mOut"></b></div><div class="bar"><div class="fill" id="fOut"></div><div class="limit" style="left:80%"></div></div></div>
+    <p class="note">Signal scale: digital full scale of the track = the codec's full scale at the mono feed. The board's input
+    divider will be set so a hot line level stays under it.</p>
+    <h2 style="margin-top:14px">Impulse response at the default setting (energy, dB)</h2>
+    <canvas id="ir" width="900" height="200"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2>Measured on the models (test_engine.js)</h2>
+    <table class="ro" id="metrics"></table>
+    <p class="note"><b>Echo density</b> 1.0 = smooth noise-like tail, low = separate repeats you can hear.
+    <b>L/R</b> correlation of the tail: 0 = wide stereo, 1 = mono. <b>Memory</b>: delay lines as 16-bit samples at 48 kHz,
+    including 0.6 s of pre-delay; the RP2040 has 264 kB of RAM.</p>
+  </div>
+</div>
+
+<script id="engine-src" type="text/plain">// Reverb board (RP2040 + ES8388 codec) — audio engine of the listening test.
+// Runs in an AudioWorklet, a ScriptProcessor, or Node (tests).
+//
+// The board as decided on 16 Dec 2026 (docs/stack-interface.md 6):
+//   stereo dry passes at unity in analog; L + R -> mono feed -> codec ADC -> firmware reverb -> codec DAC -> wet L / R,
+//   added to the dry. TONE (wet low-pass), LEVEL, DECAY and PRE-DELAY are firmware parameters read from the
+//   control board's pots; the pre-delay can follow the tempo sent by the Arduino.
+// Signal scale: 1.0 = the codec's full scale at the mono feed. Codec noise floor -95 dBFS (ES8388 ADC 95 dB SNR,
+// assumed for the whole conversion).
+//
+// The two algorithms are the ones the firmware would run:
+//   plate   Dattorro's plate (J. Audio Eng. Soc. 1997), modulated tank, pre-delay.
+//   hall    8-line modulated feedback delay network, early reflections, pre-delay.
+
+const TWO_PI = 2 * Math.PI;
+const MAX_PREDELAY_S = 0.6;
+
+class DelayLine {
+  constructor(maxSamples) {
+    let size = 1;
+    while (size < maxSamples + 4) size <<= 1;
+    this.buf = new Float32Array(size);
+    this.mask = size - 1;
+    this.w = 0;
+  }
+  // sample written d samples ago (d >= 1)
+  tap(d) {
+    return this.buf[(this.w - d) & this.mask];
+  }
+  tapFrac(d) {
+    const i = Math.floor(d);
+    const f = d - i;
+    const a = this.buf[(this.w - i) & this.mask];
+    const b = this.buf[(this.w - i - 1) & this.mask];
+    return a + (b - a) * f;
+  }
+  write(x) {
+    this.buf[this.w] = x;
+    this.w = (this.w + 1) & this.mask;
+  }
+}
+
+// Schroeder all-pass: H = (z^-n - g) / (1 - g z^-n)
+class Allpass {
+  constructor(n, g, modDepth = 0) {
+    this.n = n;
+    this.g = g;
+    this.modDepth = modDepth;
+    this.line = new DelayLine(Math.ceil(n + modDepth) + 2);
+  }
+  process(x, mod = 0) {
+    const d = this.modDepth ? this.line.tapFrac(this.n + mod * this.modDepth) : this.line.tap(this.n);
+    const w = x + this.g * d;
+    this.line.write(w);
+    return d - this.g * w;
+  }
+}
+
+class OnePole {
+  constructor() {
+    this.a = 1;
+    this.y = 0;
+  }
+  setLowpass(fc, fs) {
+    this.a = 1 - Math.exp(-TWO_PI * Math.min(fc, 0.45 * fs) / fs);
+    return this;
+  }
+  lp(x) {
+    this.y += this.a * (x - this.y);
+    return this.y;
+  }
+  hp(x) {
+    return x - this.lp(x);
+  }
+}
+
+// RBJ biquad low-pass, direct form I
+class Biquad {
+  constructor() {
+    this.b0 = 1; this.b1 = 0; this.b2 = 0; this.a1 = 0; this.a2 = 0;
+    this.x1 = 0; this.x2 = 0; this.y1 = 0; this.y2 = 0;
+  }
+  lowpass(f0, q, fs) {
+    const w = TWO_PI * Math.min(f0, 0.45 * fs) / fs;
+    const alpha = Math.sin(w) / (2 * q);
+    const cw = Math.cos(w);
+    const a0 = 1 + alpha;
+    this.b0 = (1 - cw) / 2 / a0;
+    this.b1 = (1 - cw) / a0;
+    this.b2 = this.b0;
+    this.a1 = -2 * cw / a0;
+    this.a2 = (1 - alpha) / a0;
+    return this;
+  }
+  process(x) {
+    const y = this.b0 * x + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
+    this.x2 = this.x1; this.x1 = x;
+    this.y2 = this.y1; this.y1 = y;
+    return y;
+  }
+}
+
+// noise from a cheap PRNG (sum of uniforms), unit RMS
+class Noise {
+  constructor(seed) {
+    this.s = seed >>> 0 || 1;
+  }
+  uniform() {
+    this.s ^= this.s << 13; this.s >>>= 0;
+    this.s ^= this.s >>> 17;
+    this.s ^= this.s << 5; this.s >>>= 0;
+    return this.s / 4294967296 - 0.5;
+  }
+  next() {
+    return (this.uniform() + this.uniform() + this.uniform() + this.uniform()) * 1.732;
+  }
+}
+
+const t60Gain = (delaySamples, t60, fs) => Math.pow(10, -3 * delaySamples / (t60 * fs));
+
+// in-place fast Walsh-Hadamard transform of 8 values, orthonormal
+function hadamard8(v) {
+  for (let h = 1; h < 8; h <<= 1) {
+    for (let i = 0; i < 8; i += h << 1) {
+      for (let j = i; j < i + h; j++) {
+        const a = v[j];
+        const b = v[j + h];
+        v[j] = a + b;
+        v[j + h] = a - b;
+      }
+    }
+  }
+  const k = 1 / Math.sqrt(8);
+  for (let i = 0; i < 8; i++) v[i] *= k;
+}
+
+// ---------------------------------------------------------------- hall: 8-line modulated FDN
+class HallReverb {
+  constructor(fs) {
+    this.fs = fs;
+    this.lengths = [29.1, 34.7, 40.3, 45.9, 51.1, 57.7, 63.1, 69.7].map((ms) => Math.round(ms * 0.001 * fs));
+    this.modDepth = 0.35e-3 * fs;
+    this.lines = this.lengths.map((n) => new DelayLine(n + this.modDepth * 2 + 4));
+    this.damp = this.lengths.map(() => new OnePole().setLowpass(12000, fs));
+    this.gains = new Float64Array(8);
+    this.v = new Float64Array(8);
+    this.diffusers = [5.3, 3.7, 2.3, 1.3].map((ms) => new Allpass(Math.round(ms * 0.001 * fs), 0.6));
+    this.inputHp = new OnePole().setLowpass(30, fs);
+    this.outLp = [new Biquad().lowpass(19000, 0.707, fs), new Biquad().lowpass(19000, 0.707, fs)];
+    this.preDelay = new DelayLine(Math.round(MAX_PREDELAY_S * fs) + 4);
+    this.preSamples = 1;
+    this.early = new DelayLine(Math.round(0.09 * fs) + 4);
+    this.earlyTaps = [[7.1, 0.62, 0.3], [11.3, -0.5, 0.7], [17.9, 0.42, -0.4], [23.3, -0.36, 0.55], [31.7, 0.3, -0.6],
+      [41.1, -0.25, 0.2], [53.9, 0.2, -0.3], [67.3, -0.16, 0.45], [79.1, 0.12, -0.2]]
+      .map(([ms, a, pan]) => [ms * 0.001 * fs, a * 0.3, pan]);
+    this.modPhase = new Float64Array(8).map((_, i) => i * 0.7853);
+    this.modRate = [0.31, 0.37, 0.43, 0.47, 0.53, 0.59, 0.61, 0.67].map((hz) => TWO_PI * hz / fs);
+    this.signsL = [1, -1, 1, -1, 1, 1, -1, -1];
+    this.signsR = [1, 1, -1, -1, 1, -1, -1, 1];
+    this.setT60(2.5);
+  }
+  // T60 set at low frequency; the one-pole low-pass in each line makes the highs die sooner
+  setT60(t60) {
+    for (let i = 0; i < 8; i++) this.gains[i] = t60Gain(this.lengths[i], t60, this.fs);
+  }
+  // decay knob 0..1 -> T60 0.8..8 s (log)
+  setDecay(k) {
+    this.setT60(hallT60(k));
+  }
+  setPreDelay(ms) {
+    this.preSamples = Math.max(1, Math.min(Math.round(ms * 0.001 * this.fs), Math.round(MAX_PREDELAY_S * this.fs)));
+  }
+  process(x, out) {
+    this.preDelay.write(this.inputHp.hp(x));
+    const s = this.preDelay.tap(this.preSamples);
+    let earlyL = 0;
+    let earlyR = 0;
+    this.early.write(s);
+    for (const [d, a, pan] of this.earlyTaps) {
+      const e = this.early.tapFrac(d) * a;
+      earlyL += e * (1 - pan) * 0.5;
+      earlyR += e * (1 + pan) * 0.5;
+    }
+    let d = s;
+    for (const ap of this.diffusers) d = ap.process(d);
+    const v = this.v;
+    for (let i = 0; i < 8; i++) {
+      this.modPhase[i] += this.modRate[i];
+      if (this.modPhase[i] > TWO_PI) this.modPhase[i] -= TWO_PI;
+      const read = this.lines[i].tapFrac(this.lengths[i] - this.modDepth * (1 + Math.sin(this.modPhase[i])));
+      v[i] = this.damp[i].lp(read) * this.gains[i];
+    }
+    let wetL = 0;
+    let wetR = 0;
+    for (let i = 0; i < 8; i++) {
+      wetL += v[i] * this.signsL[i];
+      wetR += v[i] * this.signsR[i];
+    }
+    hadamard8(v);
+    for (let i = 0; i < 8; i++) this.lines[i].write(v[i] + d * (i & 1 ? -0.5 : 0.5));
+    out[0] = this.outLp[0].process(wetL * 0.35 + earlyL);
+    out[1] = this.outLp[1].process(wetR * 0.35 + earlyR);
+  }
+}
+
+const hallT60 = (k) => 0.8 * Math.pow(10, k);
+
+// ---------------------------------------------------------------- plate: Dattorro
+class PlateReverb {
+  constructor(fs) {
+    this.fs = fs;
+    const k = fs / 29761;
+    const s = (n) => Math.max(1, Math.round(n * k));
+    this.s = s;
+    this.preDelay = new DelayLine(Math.round(MAX_PREDELAY_S * fs) + 4);
+    this.preSamples = 1;
+    this.bandwidth = new OnePole().setLowpass(9500, fs);
+    this.inputHp = new OnePole().setLowpass(30, fs);
+    this.diff = [new Allpass(s(142), 0.75), new Allpass(s(107), 0.75), new Allpass(s(379), 0.625), new Allpass(s(277), 0.625)];
+    const excursion = 16 * k;
+    this.apL1 = new Allpass(s(672), -0.7, excursion);
+    this.dL1 = new DelayLine(s(4453) + 4);
+    this.dampL = new OnePole().setLowpass(6000, fs);
+    this.apL2 = new Allpass(s(1800), 0.5);
+    this.dL2 = new DelayLine(s(3720) + 4);
+    this.apR1 = new Allpass(s(908), -0.7, excursion);
+    this.dR1 = new DelayLine(s(4217) + 4);
+    this.dampR = new OnePole().setLowpass(6000, fs);
+    this.apR2 = new Allpass(s(2656), 0.5);
+    this.dR2 = new DelayLine(s(3163) + 4);
+    this.n = { dL1: s(4453), dL2: s(3720), dR1: s(4217), dR2: s(3163) };
+    this.lfo = 0;
+    this.lfoRate = TWO_PI * 1.0 / fs;
+    this.decay = 0.6;
+  }
+  // decay knob 0..1 -> tank gain 0.2..0.97
+  setDecay(k) {
+    this.decay = 0.2 + 0.77 * k;
+  }
+  setPreDelay(ms) {
+    this.preSamples = Math.max(1, Math.min(Math.round(ms * 0.001 * this.fs), Math.round(MAX_PREDELAY_S * this.fs)));
+  }
+  process(x, out) {
+    const s = this.s;
+    this.preDelay.write(this.inputHp.hp(x));
+    let v = this.bandwidth.lp(this.preDelay.tap(this.preSamples));
+    for (const ap of this.diff) v = ap.process(v);
+    this.lfo += this.lfoRate;
+    if (this.lfo > TWO_PI) this.lfo -= TWO_PI;
+    const mod = Math.sin(this.lfo);
+    const fromR = this.dR2.tap(this.n.dR2) * this.decay;
+    const fromL = this.dL2.tap(this.n.dL2) * this.decay;
+    // left half of the tank
+    let l = this.apL1.process(v + fromR, mod);
+    this.dL1.write(l);
+    l = this.dampL.lp(this.dL1.tap(this.n.dL1)) * this.decay;
+    l = this.apL2.process(l);
+    this.dL2.write(l);
+    // right half
+    let r = this.apR1.process(v + fromL, -mod);
+    this.dR1.write(r);
+    r = this.dampR.lp(this.dR1.tap(this.n.dR1)) * this.decay;
+    r = this.apR2.process(r);
+    this.dR2.write(r);
+    // Dattorro's output taps
+    const yl = this.dR1.tap(s(266)) + this.dR1.tap(s(2974)) - this.apR2.line.tap(s(1913)) + this.dR2.tap(s(1996))
+      - this.dL1.tap(s(1990)) - this.apL2.line.tap(s(187)) - this.dL2.tap(s(1066));
+    const yr = this.dL1.tap(s(353)) + this.dL1.tap(s(3627)) - this.apL2.line.tap(s(1228)) + this.dL2.tap(s(2673))
+      - this.dR1.tap(s(2111)) - this.apR2.line.tap(s(335)) - this.dR2.tap(s(121));
+    out[0] = yl * 0.6;
+    out[1] = yr * 0.6;
+  }
+}
+
+// ---------------------------------------------------------------- model table
+// normGain: raw algorithm -> wet at the same RMS as the mono feed (pink noise, default decay).
+// Filled in from test_engine.js (calibration.json).
+const REVERB_MODELS = {
+  plate: {
+    name: "Plate (Dattorro)",
+    decay: { label: "Decay", def: 0.53 },
+    normGain: 1,
+    make: (fs) => new PlateReverb(fs),
+  },
+  hall: {
+    name: "Hall (8-line FDN)",
+    decay: { label: "Decay (T60 0.8 - 8 s)", def: 0.55 },
+    normGain: 1,
+    make: (fs) => new HallReverb(fs),
+  },
+};
+
+const CODEC_NOISE_DBFS = -95;
+
+// ---------------------------------------------------------------- the reverb board
+class ReverbEngine {
+  constructor(fs, calibration) {
+    this.fs = fs;
+    if (calibration) {
+      for (const key of Object.keys(calibration)) {
+        if (REVERB_MODELS[key]) REVERB_MODELS[key].normGain = calibration[key];
+      }
+    }
+    this.params = {
+      model: "plate",
+      level: 0.6, // REV LVL pot, 0..1
+      tone: 0.75, // REV TONE pot, 0..1 -> wet low-pass 1.5 .. 16 kHz
+      decay: null, // REV DECAY pot, 0..1; model default when null
+      preDelayMs: 0,
+      noise: true,
+      bypass: false,
+      wetOnly: false,
+    };
+    this.tone = [new OnePole(), new OnePole()];
+    this.out = new Float64Array(2);
+    this.noise = [new Noise(99), new Noise(12345)];
+    this.levelSmooth = 0;
+    this.meterCount = 0;
+    this.peak = { out: 0, wet: 0, send: 0 };
+    this.onMeter = null;
+    this.selectModel("plate");
+    this.set({});
+  }
+  selectModel(key) {
+    this.modelKey = key;
+    this.model = REVERB_MODELS[key];
+    this.reverb = this.model.make(this.fs);
+  }
+  set(p) {
+    Object.assign(this.params, p);
+    if (this.params.model !== this.modelKey) this.selectModel(this.params.model);
+    const toneHz = 1500 * Math.pow(16000 / 1500, this.params.tone);
+    this.tone[0].setLowpass(toneHz, this.fs);
+    this.tone[1].setLowpass(toneHz, this.fs);
+    const k = this.params.decay === null || this.params.decay === undefined ? this.model.decay.def : this.params.decay;
+    this.reverb.setDecay(k);
+    this.reverb.setPreDelay(this.params.preDelayMs);
+  }
+  // REV LVL: audio-taper law in firmware, 0 at CCW, 0 dB at CW
+  levelGain() {
+    const x = this.params.level;
+    return x <= 0 ? 0 : (Math.pow(10, 2 * x) - 1) / 99;
+  }
+  process(inL, inR, outL, outR, n) {
+    const p = this.params;
+    const target = p.bypass ? 0 : this.levelGain();
+    const dryGain = p.wetOnly ? 0 : 1;
+    const norm = this.model.normGain;
+    const noiseRms = p.noise ? Math.pow(10, CODEC_NOISE_DBFS / 20) : 0;
+    for (let i = 0; i < n; i++) {
+      const l = inL[i];
+      const r = inR[i];
+      const send = 0.5 * (l + r);
+      this.reverb.process(send, this.out);
+      let wl = this.out[0] * norm + this.noise[0].next() * noiseRms;
+      let wr = this.out[1] * norm + this.noise[1].next() * noiseRms;
+      wl = this.tone[0].lp(wl);
+      wr = this.tone[1].lp(wr);
+      this.levelSmooth += (target - this.levelSmooth) * 0.002;
+      const g = this.levelSmooth;
+      outL[i] = l * dryGain + wl * g;
+      outR[i] = r * dryGain + wr * g;
+      const a = Math.abs(send);
+      if (a > this.peak.send) this.peak.send = a;
+      const w = Math.max(Math.abs(wl * g), Math.abs(wr * g));
+      if (w > this.peak.wet) this.peak.wet = w;
+      const o = Math.max(Math.abs(outL[i]), Math.abs(outR[i]));
+      if (o > this.peak.out) this.peak.out = o;
+    }
+    this.meterCount += n;
+    if (this.onMeter && this.meterCount > this.fs / 20) {
+      this.meterCount = 0;
+      this.onMeter(Object.assign({}, this.peak));
+      this.peak = { out: 0, wet: 0, send: 0 };
+    }
+  }
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { ReverbEngine, REVERB_MODELS, hallT60, Noise, DelayLine, MAX_PREDELAY_S };
+}
+</script>
+<script>
+const CALIBRATION = {
+  "plate": 0.95049,
+  "hall": 1.3888
+};
+const RESULTS = {
+  "rate": 48000,
+  "models": {
+    "plate": {
+      "name": "Plate (Dattorro)",
+      "predelay_125ms_shift_ms": 125,
+      "delay_memory_kB_16bit_48k": 164,
+      "normGain": 0.95049,
+      "t60_broadband_s": 2.29,
+      "t60_bands_s": {
+        "250 Hz": 2.62,
+        "1000 Hz": 2.55,
+        "4000 Hz": 2.23
+      },
+      "first_arrival_ms": 8.9,
+      "echo_density": {
+        "50 ms": 0.74,
+        "100 ms": 0.68,
+        "300 ms": 0.87
+      },
+      "lr_correlation_tail": -0.01,
+      "longest_decay_tail_28s_vs_1s_dB": -45.2,
+      "stable": true
+    },
+    "hall": {
+      "name": "Hall (8-line FDN)",
+      "predelay_125ms_shift_ms": 125,
+      "delay_memory_kB_16bit_48k": 134,
+      "normGain": 1.3888,
+      "t60_broadband_s": 2.4,
+      "t60_bands_s": {
+        "250 Hz": 2.77,
+        "1000 Hz": 2.63,
+        "4000 Hz": 2.02
+      },
+      "first_arrival_ms": 7.1,
+      "echo_density": {
+        "50 ms": 0.67,
+        "100 ms": 0.92,
+        "300 ms": 0.98
+      },
+      "lr_correlation_tail": -0.04,
+      "longest_decay_tail_28s_vs_1s_dB": -213.2,
+      "stable": true
+    }
+  },
+  "engine_smoke_test": "pass"
+};
+const IRS = {"plate":[-12.0,-5.9,-2.8,-1.8,-2.2,-3.0,-3.0,-1.3,-0.8,-0.9,-0.6,-0.8,-0.5,0.0,-0.5,-0.8,-1.7,-2.3,-3.0,-3.6,-3.9,-4.3,-4.7,-5.4,-5.5,-5.8,-5.6,-6.9,-6.8,-7.5,-7.9,-7.6,-7.7,-7.7,-8.7,-9.2,-9.6,-9.6,-10.2,-10.4,-10.6,-11.2,-11.7,-11.2,-11.6,-11.8,-12.0,-11.8,-12.4,-12.8,-13.0,-12.9,-12.4,-14.0,-14.2,-14.3,-13.9,-15.0,-14.8,-15.7,-15.2,-15.7,-16.9,-16.6,-16.7,-16.7,-16.8,-16.9,-18.3,-18.2,-17.7,-18.7,-18.8,-19.1,-19.0,-19.9,-19.5,-19.6,-20.6,-20.7,-20.3,-20.8,-21.7,-21.9,-22.3,-21.9,-22.6,-22.3,-22.5,-23.3,-23.5,-23.8,-24.0,-24.7,-24.2,-24.9,-25.5,-25.8,-25.9,-25.4,-25.5,-26.7,-26.5,-26.6,-26.4,-26.2,-28.0,-27.7,-29.0,-28.3,-28.2,-28.6,-29.2,-29.4,-29.5,-29.8,-29.8,-30.8,-30.9,-30.3,-30.8,-31.1,-31.8,-31.8,-31.8,-32.7,-32.7,-32.2,-33.5,-33.0,-34.0,-33.7,-34.4,-34.1,-33.5,-34.5,-34.9,-35.5,-35.3,-35.3,-35.6,-36.3,-36.6,-36.7,-36.3,-37.6,-37.8,-37.2,-37.4,-38.2,-37.8,-39.2,-38.6,-40.2,-38.6,-38.4,-39.5,-39.9,-40.2,-41.0,-40.0,-41.4,-40.6,-41.9,-42.0,-41.4,-41.3,-42.5,-42.5,-43.2,-43.5,-43.0,-43.0,-44.2,-43.7,-44.6,-44.9,-44.2,-43.8,-44.8,-45.3,-45.5,-46.3,-46.2,-45.8,-45.8,-47.5,-46.5,-47.9,-47.2,-47.8,-47.1,-48.9,-47.3,-48.4,-48.6,-49.6,-49.3,-50.5,-50.2,-49.4,-50.5,-50.5,-50.3,-51.5,-51.4,-51.7,-52.3,-51.4,-52.0,-52.2,-52.0,-53.9,-53.5,-53.8,-54.6,-53.6,-53.4,-54.9,-54.6,-54.5,-56.5,-55.6,-56.0,-56.6,-56.3,-57.0,-56.7,-57.4,-56.7,-57.5,-57.4,-57.6,-59.3,-57.8,-57.7,-57.8,-59.3,-58.8,-58.1,-59.2,-59.7,-60.3,-60.3,-60.3,-60.5,-61.1,-60.6,-61.5,-62.1,-61.5,-61.8,-62.2,-61.8,-63.1,-63.2,-63.1,-63.3,-64.6,-63.7,-64.5,-63.4,-64.4,-64.8,-65.0,-65.0,-65.8,-65.2,-65.4,-66.1,-65.7,-66.5,-66.5,-67.3,-67.8,-67.1,-67.5,-67.4,-67.1,-67.9,-68.7,-68.0,-69.3,-68.9,-69.6,-68.2,-69.4,-69.4,-70.2,-70.6,-71.4,-71.7,-71.6,-71.6,-71.7,-71.3,-72.1,-73.3,-72.1,-72.1,-72.5,-73.4,-72.9,-73.4,-73.5,-74.0,-75.1,-74.6,-74.9,-74.0,-76.4,-75.2,-76.7,-75.6,-76.5,-77.3,-76.9,-76.7,-76.8,-78.3,-76.5,-78.0,-77.2,-78.8,-78.3,-79.5,-78.9,-78.5,-79.1,-80.1,-80.4,-80.6,-79.6,-80.2,-80.1,-80.7,-80.8,-81.9,-81.7,-80.9,-82.4,-83.1,-81.8,-83.6,-82.9,-82.8,-83.1,-83.9,-85.0,-86.0,-82.9,-85.2,-84.4,-85.1,-85.2,-85.3,-85.1,-86.7,-86.5,-86.0,-86.9,-84.5,-85.8,-87.9,-87.5,-87.7,-88.0,-87.0,-87.7,-89.1,-88.1,-87.9,-88.3,-90.1,-88.0,-90.1,-89.0,-89.5,-90.6,-89.1,-89.1,-90.5,-90.9,-89.9,-91.7,-90.8,-90.3,-92.0,-91.5,-92.1,-92.7,-94.0,-92.9,-93.3,-94.1,-93.3,-94.0,-94.0,-94.6,-95.5],"hall":[-5.3,-4.4,-9.6,-3.1,-0.2,-0.1,-0.5,0.0,-1.4,-3.4,-3.3,-2.6,-3.4,-3.4,-3.7,-4.5,-6.3,-5.9,-5.5,-6.5,-6.4,-6.7,-6.8,-7.8,-7.9,-8.3,-9.1,-9.1,-8.9,-9.3,-10.1,-9.8,-9.7,-10.6,-10.9,-10.5,-11.5,-12.1,-12.4,-12.6,-12.3,-12.9,-13.8,-13.1,-13.3,-14.5,-14.4,-13.6,-14.4,-15.0,-15.6,-15.5,-15.9,-15.9,-16.1,-16.8,-16.5,-16.2,-18.0,-17.5,-17.2,-17.3,-18.6,-18.3,-18.2,-18.4,-19.0,-18.3,-20.1,-20.4,-19.4,-20.1,-21.6,-21.4,-22.2,-21.4,-20.8,-22.5,-22.7,-22.3,-23.0,-22.8,-23.2,-23.0,-24.4,-24.9,-24.1,-25.4,-24.5,-25.5,-24.7,-25.7,-25.4,-26.3,-24.6,-26.5,-26.1,-27.4,-26.9,-26.0,-27.2,-27.7,-27.6,-27.9,-27.6,-28.4,-29.3,-29.6,-29.9,-30.5,-29.8,-29.9,-30.1,-30.3,-31.1,-31.0,-31.5,-31.4,-31.6,-32.1,-32.9,-32.4,-32.2,-33.9,-34.2,-32.8,-34.2,-33.4,-33.5,-34.7,-35.0,-34.5,-34.8,-36.0,-34.9,-36.0,-36.2,-36.1,-36.0,-37.0,-36.5,-37.5,-37.5,-37.8,-38.5,-38.0,-37.4,-39.3,-39.2,-39.3,-38.9,-39.4,-39.1,-39.8,-39.7,-41.2,-39.8,-41.5,-40.2,-41.8,-42.4,-41.2,-42.1,-42.0,-43.5,-41.6,-42.7,-42.5,-43.5,-43.6,-43.9,-44.5,-44.2,-44.5,-45.5,-46.3,-45.4,-45.1,-45.6,-45.3,-46.6,-45.4,-46.2,-46.6,-45.9,-47.0,-47.0,-47.8,-46.6,-47.2,-47.5,-49.3,-48.2,-49.0,-49.2,-49.6,-48.5,-50.9,-49.4,-50.5,-50.9,-51.1,-49.7,-52.5,-51.6,-51.4,-51.0,-51.4,-51.6,-51.7,-52.7,-54.2,-53.6,-53.5,-54.6,-54.5,-53.3,-54.4,-55.5,-54.9,-54.5,-55.0,-56.7,-54.1,-56.5,-55.7,-56.9,-55.6,-56.9,-57.3,-57.0,-58.4,-56.5,-57.7,-57.9,-57.5,-58.1,-59.2,-58.6,-59.5,-59.7,-59.4,-59.5,-60.6,-59.5,-60.7,-60.6,-61.1,-61.0,-61.3,-62.7,-62.4,-61.8,-61.9,-63.2,-61.6,-63.2,-63.4,-62.7,-64.9,-63.9,-64.1,-64.3,-63.0,-64.5,-65.4,-65.4,-64.9,-65.6,-65.3,-65.6,-67.2,-66.9,-67.7,-67.1,-67.4,-67.8,-68.0,-68.5,-68.0,-69.1,-69.6,-68.3,-69.3,-68.3,-69.1,-68.4,-70.1,-70.1,-70.7,-70.7,-72.0,-70.7,-70.9,-71.4,-73.3,-71.4,-73.5,-71.9,-71.9,-71.7,-72.7,-71.8,-71.5,-73.6,-74.1,-74.2,-74.3,-74.3,-74.6,-74.6,-73.9,-75.5,-75.6,-75.3,-75.9,-75.5,-75.5,-75.9,-76.7,-75.5,-77.3,-79.2,-77.0,-77.7,-78.3,-78.5,-79.0,-77.9,-80.7,-78.7,-79.2,-79.6,-79.7,-78.6,-82.0,-79.5,-81.0,-81.6,-80.6,-80.1,-82.7,-81.9,-80.7,-82.1,-82.3,-83.0,-81.4,-82.0,-83.2,-83.9,-84.5,-84.0,-83.3,-83.9,-84.9,-83.4,-84.5,-84.2,-85.9,-86.0,-86.5,-86.1,-85.8,-86.0,-86.8,-86.5,-87.6,-87.1,-87.7,-88.1,-88.6,-89.1,-89.3,-89.0,-88.5,-89.5,-90.7,-89.6,-89.3,-90.0,-91.3,-90.7,-91.7,-90.6,-91.1,-91.6,-91.9,-91.3,-93.1,-92.6,-92.3,-92.9,-92.3,-94.7,-92.3,-93.8,-93.8,-94.5,-94.0]};
+
+const ORDER = ["plate", "hall"];
+const NAMES = { plate: "Plate", hall: "Hall" };
+const SUB = { plate: "Dattorro's plate, modulated", hall: "8-line modulated FDN, early reflections" };
+const INFO = {
+  plate: "Bright, dense from the first milliseconds, smooth modulated tail. The classic studio plate algorithm (Dattorro, J. Audio Eng. Soc. 1997).",
+  hall: "Discrete early reflections, then a tail that darkens as it decays. Decay knob spans T60 0.8 to 8 s.",
+};
+const DECAY_DEFAULT = { plate: 0.53, hall: 0.55 };
+
+const params = { model: "plate", level: 0.6, tone: 0.75, decay: 0.53, preDelayMs: 0, noise: true, bypass: false, wetOnly: false };
+const decayByModel = Object.assign({}, DECAY_DEFAULT);
+let sendParams = () => {};
+let currentKey = "plate";
+
+// ---------- UI ----------
+const modelsEl = document.getElementById("models");
+ORDER.forEach((key, i) => {
+  const b = document.createElement("button");
+  b.dataset.m = key;
+  b.innerHTML = `${i + 1}. ${NAMES[key]}<small>${SUB[key]}</small>`;
+  b.onclick = () => selectModel(key);
+  modelsEl.appendChild(b);
+});
+function selectModel(key) {
+  currentKey = key;
+  params.model = key;
+  params.decay = decayByModel[key];
+  [...modelsEl.children].forEach((b) => b.classList.toggle("on", b.dataset.m === key));
+  document.getElementById("decay").value = decayByModel[key];
+  document.getElementById("info").innerHTML = `<p class="note">${INFO[key]}</p>`;
+  showValues();
+  drawIr(key);
+  sendParams();
+}
+function preDelayMs() {
+  if (!document.getElementById("sync").checked) return +document.getElementById("pre").value;
+  const bpm = Math.max(40, Math.min(240, +document.getElementById("bpm").value || 120));
+  const beats = +document.getElementById("division").value;
+  return Math.min(600, 60000 / bpm * beats);
+}
+function showValues() {
+  const lv = +document.getElementById("level").value;
+  const g = lv <= 0 ? 0 : (Math.pow(10, 2 * lv) - 1) / 99;
+  document.getElementById("vLevel").textContent = g > 0 ? (20 * Math.log10(g)).toFixed(1) + " dB" : "off";
+  const t = +document.getElementById("tone").value;
+  document.getElementById("vTone").textContent = (1500 * Math.pow(16000 / 1500, t) / 1000).toFixed(1) + " kHz";
+  const d = +document.getElementById("decay").value;
+  document.getElementById("vDecay").textContent = currentKey === "hall" ? "T60 " + (0.8 * Math.pow(10, d)).toFixed(1) + " s" : (d * 100).toFixed(0) + " %";
+  const sync = document.getElementById("sync").checked;
+  document.getElementById("sPre").classList.toggle("disabled", sync);
+  document.getElementById("vPre").textContent = preDelayMs().toFixed(0) + " ms" + (sync ? " (from tempo)" : "");
+}
+function readControls() {
+  params.level = +document.getElementById("level").value;
+  params.tone = +document.getElementById("tone").value;
+  decayByModel[currentKey] = +document.getElementById("decay").value;
+  params.decay = decayByModel[currentKey];
+  params.preDelayMs = preDelayMs();
+  showValues();
+  sendParams();
+}
+["level", "tone", "decay", "pre", "bpm"].forEach((id) => document.getElementById(id).addEventListener("input", readControls));
+["sync", "division"].forEach((id) => document.getElementById(id).addEventListener("change", readControls));
+document.getElementById("resetDecay").onclick = () => {
+  document.getElementById("decay").value = DECAY_DEFAULT[currentKey];
+  readControls();
+};
+document.getElementById("noise").onchange = (e) => { params.noise = e.target.checked; sendParams(); };
+document.getElementById("wetOnly").onchange = (e) => { params.wetOnly = e.target.checked; sendParams(); };
+const bypassBtn = document.getElementById("bypass");
+function toggleBypass() {
+  params.bypass = !params.bypass;
+  bypassBtn.classList.toggle("on", params.bypass);
+  sendParams();
+}
+bypassBtn.onclick = toggleBypass;
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type === "number") return;
+  if (e.key === "1" || e.key === "2") selectModel(ORDER[+e.key - 1]);
+  if (e.key === "b" || e.key === "B") toggleBypass();
+  if (e.key === " ") {
+    e.preventDefault();
+    if (player.src) { player.paused ? play() : player.pause(); }
+  }
+});
+function fillMetrics() {
+  const rows = ["<tr><th></th><th>Plate</th><th>Hall</th></tr>"];
+  const m = RESULTS.models;
+  const row = (label, f) => rows.push(`<tr><td>${label}</td><td class="num">${f(m.plate)}</td><td class="num">${f(m.hall)}</td></tr>`);
+  row("T60 250 Hz (s)", (x) => x.t60_bands_s["250 Hz"]);
+  row("T60 1 kHz (s)", (x) => x.t60_bands_s["1000 Hz"]);
+  row("T60 4 kHz (s)", (x) => x.t60_bands_s["4000 Hz"]);
+  row("Echo density 50 / 100 / 300 ms", (x) => Object.values(x.echo_density).join(" / "));
+  row("L/R correlation", (x) => x.lr_correlation_tail);
+  row("First arrival (ms)", (x) => x.first_arrival_ms);
+  row("Pre-delay 125 ms measured as (ms)", (x) => x.predelay_125ms_shift_ms);
+  row("Memory (kB)", (x) => x.delay_memory_kB_16bit_48k);
+  row("Stable at maximum decay", (x) => (x.stable ? "yes" : "NO"));
+  document.getElementById("metrics").innerHTML = rows.join("");
+}
+function drawIr(key) {
+  const cv = document.getElementById("ir");
+  const g = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#2e333b";
+  g.fillStyle = "#8b929c";
+  g.font = "11px system-ui";
+  for (let db = 0; db >= -80; db -= 20) {
+    const y = H * (-db / 80);
+    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+    g.fillText(db + " dB", 4, Math.max(11, y - 2));
+  }
+  for (let s = 1; s < 4; s++) {
+    const x = W * s / 4;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    g.fillText(s + " s", x + 3, H - 4);
+  }
+  const env = IRS[key];
+  g.strokeStyle = "#3fb6a8";
+  g.beginPath();
+  env.forEach((db, i) => {
+    const x = W * i / env.length;
+    const y = H * Math.min(1, -db / 80);
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  });
+  g.stroke();
+}
+
+// ---------- built-in test material ----------
+function renderTest(kind, rate) {
+  const bpm = 124;
+  const beat = 60 / bpm;
+  const bars = kind === "loop" ? 4 : 2;
+  const tail = kind === "loop" ? 0 : 4;
+  const n = Math.round((bars * 4 * beat + tail) * rate);
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+  let seed = 22222;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 * 2 - 1; };
+  const add = (t0, fn, dur, panL = 1, panR = 1) => {
+    const s0 = Math.round(t0 * rate);
+    const len = Math.round(dur * rate);
+    for (let i = 0; i < len && s0 + i < n; i++) {
+      const v = fn(i / rate);
+      L[s0 + i] += v * panL;
+      R[s0 + i] += v * panR;
+    }
+  };
+  const kick = (t) => Math.sin(2 * Math.PI * (45 * t + 90 * (1 - Math.exp(-t * 30)) / 30)) * Math.exp(-t * 7) * 0.9;
+  const clap = () => {
+    let lp = 0, hp = 0;
+    return (t) => {
+      const env = (t < 0.03 ? Math.exp(-((t * 1000) % 10) / 3) : Math.exp(-(t - 0.03) * 22));
+      const w = rnd();
+      lp += 0.35 * (w - lp);
+      hp = w - lp;
+      return (0.6 * lp + 0.4 * hp) * env * 0.55;
+    };
+  };
+  const hat = () => {
+    let lp = 0;
+    return (t) => { const w = rnd(); lp += 0.6 * (w - lp); return (w - lp) * Math.exp(-t * 60) * 0.25; };
+  };
+  const stab = (freqs) => {
+    let z = 0;
+    return (t) => {
+      let v = 0;
+      for (const f of freqs) for (const det of [0.997, 1.003]) v += ((f * det * t) % 1) * 2 - 1;
+      const cutoff = 400 + 5000 * Math.exp(-t * 14);
+      const a = 1 - Math.exp(-2 * Math.PI * cutoff / rate);
+      z += a * (v - z);
+      return z * Math.exp(-t * 7) * 0.09;
+    };
+  };
+  const chords = [[220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 349.2], [164.8, 207.7, 246.9, 329.6]];
+  if (kind === "loop") {
+    for (let bar = 0; bar < bars; bar++) {
+      for (let b = 0; b < 4; b++) {
+        const t = (bar * 4 + b) * beat;
+        add(t, kick, 0.5);
+        add(t + beat / 2, hat(), 0.1, 0.7, 1);
+        if (b === 1 || b === 3) add(t, clap(), 0.4, 1, 0.9);
+        if (b === 1 || b === 3) add(t + beat * 0.75, stab(chords[bar]), 0.6, 0.9, 1);
+      }
+    }
+  } else {
+    add(0, clap(), 0.4);
+    add(beat * 2, stab(chords[0]), 0.6);
+    add(beat * 4, kick, 0.5);
+    add(beat * 6, hat(), 0.1);
+    add(beat * 7, (t) => (t < 0.0005 ? 0.8 : 0), 0.01);
+  }
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+  const k = 0.5 / peak; // -6 dBFS peak
+  for (let i = 0; i < n; i++) { L[i] *= k; R[i] *= k; }
+  return encodeWav(L, R, rate);
+}
+function encodeWav(L, R, rate) {
+  const n = L.length;
+  const buf = new ArrayBuffer(44 + n * 4);
+  const v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) {
+    v.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true);
+    v.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+// ---------- audio ----------
+const statusEl = document.getElementById("status");
+const player = document.getElementById("player");
+let ctx = null;
+async function ensureAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaElementSource(player);
+  let node = null;
+  try {
+    const engineSrc = document.getElementById("engine-src").textContent;
+    const proc = engineSrc + `
+      class ReverbProcessor extends AudioWorkletProcessor {
+        constructor(o) {
+          super();
+          this.e = new ReverbEngine(sampleRate, o.processorOptions.calibration);
+          this.e.onMeter = (m) => this.port.postMessage(m);
+          this.port.onmessage = (ev) => this.e.set(ev.data);
+          this.zero = new Float32Array(128);
+        }
+        process(inputs, outputs) {
+          const i = inputs[0], o = outputs[0];
+          const n = o[0].length;
+          const L = i && i[0] ? i[0] : this.zero.subarray(0, n);
+          const R = i && i[1] ? i[1] : L;
+          this.e.process(L, R, o[0], o[1] || o[0], n);
+          return true;
+        }
+      }
+      registerProcessor("reverb-board", ReverbProcessor);`;
+    try {
+      const url = URL.createObjectURL(new Blob([proc], { type: "application/javascript" }));
+      await ctx.audioWorklet.addModule(url);
+    } catch (blobErr) {
+      const b64 = btoa(unescape(encodeURIComponent(proc)));
+      await ctx.audioWorklet.addModule("data:application/javascript;base64," + b64);
+    }
+    node = new AudioWorkletNode(ctx, "reverb-board", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+      channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: { calibration: CALIBRATION } });
+    node.port.onmessage = (ev) => onMeter(ev.data);
+    sendParams = () => node.port.postMessage(Object.assign({}, params));
+    statusEl.textContent = "";
+  } catch (err) {
+    console.warn("AudioWorklet unavailable, using ScriptProcessor:", err);
+    const eng = new ReverbEngine(ctx.sampleRate, CALIBRATION);
+    eng.onMeter = onMeter;
+    node = ctx.createScriptProcessor(2048, 2, 2);
+    node.channelCountMode = "explicit";
+    node.onaudioprocess = (ev) => {
+      const ib = ev.inputBuffer, ob = ev.outputBuffer;
+      const L = ib.getChannelData(0), R = ib.numberOfChannels > 1 ? ib.getChannelData(1) : L;
+      eng.process(L, R, ob.getChannelData(0), ob.getChannelData(1), ob.length);
+    };
+    sendParams = () => eng.set(Object.assign({}, params));
+    statusEl.textContent = "Running in compatibility mode (" + (err && err.name ? err.name : "no worklet") + ").";
+  }
+  src.connect(node).connect(ctx.destination);
+  sendParams();
+}
+function onMeter(m) {
+  const pct = (v) => Math.min(100, v / 1.25 * 100) + "%";
+  document.getElementById("fSend").style.width = pct(m.send);
+  document.getElementById("fOut").style.width = pct(m.out);
+  document.getElementById("fSend").style.background = m.send > 1 ? "var(--bad)" : "var(--acc)";
+  document.getElementById("mSend").textContent = m.send > 0 ? (20 * Math.log10(m.send)).toFixed(1) + " dBFS" : "-";
+  document.getElementById("mOut").textContent = m.out > 0 ? (20 * Math.log10(m.out)).toFixed(1) + " dBFS" : "-";
+}
+async function play() {
+  await ensureAudio();
+  if (ctx.state === "suspended") await ctx.resume();
+  player.play();
+}
+document.getElementById("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  player.src = URL.createObjectURL(f);
+  await play();
+});
+document.getElementById("testLoop").onclick = async () => {
+  player.src = URL.createObjectURL(renderTest("loop", 48000));
+  await play();
+};
+document.getElementById("testHits").onclick = async () => {
+  player.src = URL.createObjectURL(renderTest("hits", 48000));
+  await play();
+};
+
+fillMetrics();
+selectModel("plate");
+</script>
+</body>
+</html>

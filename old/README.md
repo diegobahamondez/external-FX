@@ -16,6 +16,7 @@ the item back at its original path.
 | `docs\master_bom.csv` | `master_bom.csv` | Parts ordered in May for the through-hole build. Still the record of parts in stock. |
 | `firmware\bpm_engine\` | `firmware\bpm_engine\` | Moved on 14 Dec 2026. May sketch: PWM delay control on D3, TM1637 on D2 / D8. Its pin map does not match the stack; the firmware is to be written from scratch. |
 | `ordered_components.csv` | (new, 14 Dec 2026) | Parts ordered, with store, order number and prices. |
+| `breadboard\` | (new, 14 Dec 2026) | Mega 2560 breadboard of the echo controls and tap tempo with parts on hand: KiCad schematic and firmware. See `breadboard\README.md`. |
 
 The KiCad folders here are not in git (about 200 MB with their backups); the documents are.
 

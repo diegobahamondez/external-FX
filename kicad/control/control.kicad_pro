@@ -37,19 +37,19 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GNDA"
+      },
+      {
+        "netclass": "Power",
         "pattern": "+12V"
       },
       {
         "netclass": "Power",
         "pattern": "+5V"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "A GND"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "D GND"
       }
     ]
   }
