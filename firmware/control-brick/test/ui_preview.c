@@ -50,7 +50,7 @@ void app_toggle_engaged(void) {
 }
 void app_toggle_sync(void) {}
 void app_toggle_auto(void) {}
-void app_nudge(float d) {
+void app_nudge(float d) {  // TAP held + encoder
     app.tempo.bpm += d;
 }
 void app_rescan(void) {}
@@ -158,6 +158,14 @@ int main(int argc, char **argv) {
     key(false, 14600);  // edit
     frame(14700);
     dump("ui_menu_master");
+    key(true, 14800);
+    key(false, 14900);  // leave the value
+
+    // 20 s later the menu has closed: a turn of the encoder on the home screen changes the echo's division
+    frame(36000);
+    turn(1, 36100);
+    frame(36150);
+    dump("ui_division");
     printf("ok\n");
     return 0;
 }

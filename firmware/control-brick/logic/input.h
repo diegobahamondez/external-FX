@@ -1,4 +1,4 @@
-// Control brick: encoder and button decoding (portable, host-tested).
+// Control brick: encoder, button and knob decoding (portable, host-tested).
 //
 // The 2 kHz sampler feeds raw pin levels here. Encoder SW4 (Alps EC11E15244G1): 15 pulses and 30 detents per
 // turn, so one detent is half a quadrature cycle and the encoder rests with A = B (00 or 11). A / B have
@@ -55,5 +55,19 @@ push_event_t push_gesture_edge(push_gesture_t *g, bool pressed, uint32_t now_ms)
 push_event_t push_gesture_poll(push_gesture_t *g, uint32_t now_ms);
 // call for every detent; returns true when the detent belongs to a push-turn
 bool push_gesture_turn(push_gesture_t *g);
+
+// ---------------------------------------------------------------- knobs
+// A pot from +3V3 (the ADC reference) to GND (RV1-RV3, 50 k linear): 12-bit averages in, about 40 per second;
+// percent 0-100 out. Smoothing with a time constant of about 0.1 s and a 0.75 % hysteresis, so a knob at rest does
+// not flicker between two values; the last 1 % of the track at each end reads as 0 and 100.
+typedef struct {
+    float y;       // smoothed ADC value
+    uint8_t out;   // percent
+    bool started;
+} knob_filter_t;
+
+void knob_filter_init(knob_filter_t *k);
+// returns true when the percent changed, and for the first sample
+bool knob_filter_feed(knob_filter_t *k, uint16_t adc12);
 
 #endif

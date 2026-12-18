@@ -14,6 +14,7 @@
 #define BPM_RING 1024        // 0.5 s
 #define LADDER_RING 128
 #define EVENT_RING 64
+#define KNOB_AVERAGE 16
 
 static repeating_timer_t timer;
 
@@ -28,6 +29,13 @@ static volatile uint32_t ladder_head;
 static uint32_t ladder_tail;
 static uint16_t ladder_pending;  // LADDER read on the previous tick, waiting for its BTN
 static bool odd_tick;
+
+static uint32_t knob_sum[PANEL_KNOBS];
+static uint8_t knob_n;     // samples in knob_sum of the last knob (all three advance together)
+static uint8_t knob_next;  // knob read on this tick
+static volatile uint16_t knob_avg[PANEL_KNOBS];
+static volatile uint32_t knob_seq;
+static uint32_t knob_seen;
 
 static input_event_t events[EVENT_RING];
 static volatile uint32_t ev_head;
@@ -88,6 +96,20 @@ static bool tick(repeating_timer_t *rt) {
     }
     odd_tick = !odd_tick;
 
+    // one knob per tick; a set of averages after KNOB_AVERAGE rounds
+    knob_sum[knob_next] += read_adc(ADC_IN_KNOB0 + knob_next);
+    if (++knob_next == PANEL_KNOBS) {
+        knob_next = 0;
+        if (++knob_n == KNOB_AVERAGE) {
+            for (int i = 0; i < PANEL_KNOBS; i++) {
+                knob_avg[i] = (uint16_t)(knob_sum[i] / KNOB_AVERAGE);
+                knob_sum[i] = 0;
+            }
+            knob_n = 0;
+            knob_seq++;
+        }
+    }
+
     // encoder
     uint64_t all = gpio_get_all64();
     bool a = (all >> PIN_ENC_A) & 1u;
@@ -119,6 +141,9 @@ void sampler_start(void) {
     adc_gpio_init(PIN_LADDER);
     adc_gpio_init(PIN_BTN);
     adc_gpio_init(PIN_BPM_ENV);
+    adc_gpio_init(PIN_KNOB_LEVEL);
+    adc_gpio_init(PIN_KNOB_FEEDBACK);
+    adc_gpio_init(PIN_KNOB_TONE);
 
     // TAP and the encoder have external pull-ups; SYNC and AUTO use the internal ones
     const uint8_t ext_pullup[] = {PIN_TAP, PIN_ENC_A, PIN_ENC_B, PIN_ENC_SW};
@@ -183,6 +208,20 @@ bool sampler_next_ladder(uint16_t *ladder, uint16_t *btn) {
     ladder_tail++;
     *ladder = (uint16_t)(v >> 16);
     *btn = (uint16_t)(v & 0xFFFFu);
+    return true;
+}
+
+bool sampler_knobs(uint16_t adc[3]) {
+    uint32_t irq = save_and_disable_interrupts();
+    uint32_t seq = knob_seq;
+    for (int i = 0; i < PANEL_KNOBS; i++) {
+        adc[i] = knob_avg[i];
+    }
+    restore_interrupts(irq);
+    if (seq == knob_seen) {
+        return false;
+    }
+    knob_seen = seq;
     return true;
 }
 

@@ -1,4 +1,4 @@
-# Control brick firmware (RP2350B, kicad/control rev 0.5), Raspberry Pi Pico SDK 2.1.1 or later.
+# Control brick firmware (RP2350B, kicad/control rev 0.6), Raspberry Pi Pico SDK 2.1.1 or later.
 #
 #   build.ps1 in this folder builds it with the portable tools in .tools (Arm GNU 14.2, CMake, Ninja, the SDK,
 #   pioasm built with zig) and writes control_brick.uf2.

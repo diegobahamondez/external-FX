@@ -1,6 +1,6 @@
 # Control brick firmware (RP2350B)
 
-Firmware for the control brick, `kicad/control` (schematic rev 0.5). Design: `docs/design/control-firmware.md`.
+Firmware for the control brick, `kicad/control` (schematic rev 0.6). Design: `docs/design/control-firmware.md`.
 C, Raspberry Pi Pico SDK 2.1.1 or later.
 
 State on 18 Dec 2026: version 0.1. Builds for the RP2350B with no warnings; the portable parts (tempo detection,
@@ -13,7 +13,7 @@ firmware's own drawing code. Not run on hardware yet.
 | --- | --- |
 | `boards/fx_control_brick.h` | SDK board file: RP2350B, 16 MB flash, UART1 TX on GPIO36, slow crystal start-up |
 | `src/board.h` | pins, from the netlist |
-| `src/main.c` | start-up, main loop, actions (TAP, SYNC, AUTO, nudge, rescan) |
+| `src/main.c` | start-up, main loop, knobs, actions (TAP, SYNC, AUTO, nudge, rescan) |
 | `src/audio.c` | core 1: I2S (the DSP brick's PIO program), input gate, engine; audio clock for core 0 |
 | `src/master.c` | master effect from core 0: settings -> engine, engage, beat clock to core 1 |
 | `src/sampler.c` | 2 kHz interrupt: ADC (BPM, LADDER, BTN), encoder, buttons |

@@ -2,9 +2,9 @@
 
 | Doc | Firmware | Status | Date |
 | --- | --- | --- | --- |
-| DES-CTL-FW | `firmware/control-brick` 0.1 for schematic rev 0.5 | Draft: builds for the RP2350B, portable parts host-tested; not run on hardware | 18 Dec 2026 |
+| DES-CTL-FW | `firmware/control-brick` 0.1 for schematic rev 0.6 | Draft: builds for the RP2350B, portable parts host-tested; not run on hardware | 18 Dec 2026 |
 
-How the control brick's firmware meets CTL-001 to CTL-013, BUS-004 / BUS-005 and AUD-007
+How the control brick's firmware meets CTL-001 to CTL-014, BUS-004 / BUS-005 and AUD-007
 ([requirements](../requirements.md)). Hardware: [control brick](control-brick.md) (pins in section 2, the schematic
 is the master). Interfaces: [ICD-1](../interfaces/ICD-1-brick-connector.md) (bus lines),
 [ICD-3](../interfaces/ICD-3-dsp-brick-i2c.md) (DSP bricks), [PT2399 bricks](pt2399-bricks.md#4-tempo-sync). Code
@@ -15,7 +15,7 @@ and how to build it: `firmware/control-brick/README.md`.
 | Core | Runs | Timing |
 | --- | --- | --- |
 | 1 | The master effect only: I2S DMA interrupt (32-frame blocks, 0.67 ms) -> input gate -> the DSP brick's engine with the master-effect table. Everything in RAM | hard real time |
-| 0, interrupt | Sampler, 2 kHz hardware alarm: BPM_ENV ADC every tick, LADDER / BTN on alternate ticks, encoder and the four buttons (with edge times) into rings | 500 us |
+| 0, interrupt | Sampler, 2 kHz hardware alarm: BPM_ENV ADC every tick, LADDER / BTN on alternate ticks, one knob per tick (averages of 16, about 42 per second), encoder and the four buttons (with edge times) into rings | 500 us |
 | 0, main loop | BPM detector -> tempo; ladder -> bus; inputs -> tempo / UI; bus poll (one I2C transaction per step); beat clock -> core 1; LEDs; display; settings | cooperative, no blocking waits |
 
 ![Home screen](../../firmware/control-brick/test/ui_home.png)
@@ -55,9 +55,9 @@ octave. CTL-004's 80-180 BPM is covered by the ranges, not by one range (see sec
 | AUTO | follows the locked detector smoothly (time constant about 1 s, phase too); jumps when 3 results agree on a new tempo (8 at about twice or half: octave errors) |
 | HOLD | AUTO on, no signal (mixer at Dry, a break): the last tempo and phase keep running (CTL-005) |
 | TAP | 2 or more taps within 2 s of each other: a line fitted through up to 8 taps (finger jitter averages out); beat 1 = the first tap. **Tapping switches AUTO off** so detection cannot override it (CTL-002); AUTO switches it back on. A single tap after a pause only moves the beat to the tap |
-| MANUAL | encoder nudge, 0.1 BPM per detent (1 BPM turned fast), phase kept continuous; also switches AUTO off. The power-up tempo is the last one the user set |
+| MANUAL | TAP held + encoder: nudge, 0.1 BPM per detent (1 BPM turned fast), phase kept continuous; also switches AUTO off. The TAP press that starts a nudge is undone (it does not move the beat or switch AUTO off by itself). The power-up tempo is the last one the user set |
 
-The tempo is saved only when the user sets it (TAP, encoder), not while AUTO tracks it (flash wear).
+The tempo is saved only when the user sets it (TAP, nudge), not while AUTO tracks it (flash wear).
 
 **Host results** (`firmware/control-brick/test/run_tests.py`, synthetic music through a model of the BPM filter and
 the 12-bit ADC):
@@ -118,7 +118,13 @@ stage) with the control brick's table (`fx/master_table.c`):
 | 4 | REVERB (the DSP brick's) | plate, hall | tone, decay, pre-delay (free) | pre-delay | 105-130 kB |
 
 - **Engage** (encoder click) opens a 5 ms input gate in front of the effect; disengage closes it, so echo and
-  reverb tails ring out (echo-out) and the repeat fades in 5 ms. Level by push-and-turn.
+  reverb tails ring out (echo-out) and the repeat fades in 5 ms.
+- **Panel knobs** (CTL-014, [ADR-015](../decisions/ADR-015-control-panel-knobs.md)): LEVEL -> knob 1, FEEDBACK /
+  DECAY -> knob 3 (feedback, decay, resonance), TONE -> knob 2 (tone, centre). The knobs are the truth: their
+  positions are copied into the selected effect whenever it changes, so switching effects keeps what the panel
+  shows; read again at power-up, not saved. Knob 4 (free time, depth, pre-delay) stays in the menu. Filtering
+  (`logic/input.c`): averages of 16 ADC samples, smoothing (about 0.07 s), 0.75 % hysteresis, 1 % end zones;
+  host test: no change at rest with noise, 0 and 100 reached, a jump settles in about 0.2 s.
 - The wet is always **added** to the analog dry (ADR-005): the filter is a moving resonant peak, the repeat a
   stutter over the music. Removing the dry is not possible in this circuit.
 - **Beat clock to core 1** (`fx/transport.c`): core 0 converts the tempo's beat time to an audio frame index (the
@@ -130,8 +136,10 @@ stage) with the control brick's table (`fx/master_table.c`):
 
 | Control | Home screen | Menu |
 | --- | --- | --- |
-| Encoder turn | tempo nudge | move / change |
-| Push + turn | master level | - |
+| Knobs LEVEL / FEEDBACK-DECAY / TONE | master effect, live (pop-up with the value) | same |
+| Encoder turn | master beat division (filter: sweep; repeat: slice; FREE at the bottom) | move / change |
+| Push + turn | master effect: OFF, ECHO, FILTER, REPEAT, REVERB | - |
+| TAP held + turn | tempo nudge | - |
 | Click | master effect on / off | enter, edit, confirm |
 | Hold 0.6 s | menu | back (20 s idle closes) |
 | TAP | tap tempo (AUTO off) | same |
@@ -147,12 +155,13 @@ Display (`src/ui.c`, ST7789 landscape, 37.5 MHz SPI with DMA): status bar, BPM (
 flicker), master effect, the stack. Each region is redrawn only when its content changes. "NO END CAP" appears in
 the status bar and over the stack within about 0.1 s of LADDER floating (CTL-007).
 
-Menus: **Master effect** (effect, variant, division, the four knobs), **Bricks** (per position: DSP effect /
+Menus: **Master effect** (effect, variant, division, knob 4; the panel knobs' values shown), **Bricks** (per position: DSP effect /
 variant / division written over I2C; PT2399 division and measured delay; rescan), **Tempo** (tempo, detect
 range, AUTO, SYNC), **Display** (brightness, rotate 180), **Info** (firmware, codec, core 1 load, overruns,
 ladder and BTN readings, I2C errors, detector).
 
 ![Menus](../../firmware/control-brick/test/ui_menu_master.png)
+![Encoder turn on the home screen](../../firmware/control-brick/test/ui_division.png)
 
 ## 6. Settings
 
@@ -166,7 +175,7 @@ SYNC on, 78-155.
 | --- | --- | --- |
 | Builds for the RP2350B | `firmware/control-brick/build.ps1` (Arm GNU 14.2, SDK 2.1.1) | 0 warnings, `control_brick.uf2` |
 | Core 1 in RAM | `tools/check_ram.py` on the ELF | 15 functions, all in RAM |
-| Ladder, encoder, tap, nudge, PT servo, BPM, master effects | `test/run_tests.py` | all pass |
+| Ladder, encoder, knobs, tap, nudge, PT servo, BPM, master effects | `test/run_tests.py` | all pass |
 | Screens | `test/ui_preview.py` | `test/ui_*.png` |
 | DSP brick and benchmark still build after the shared-code changes | their CMake builds | pass (the DSP brick's first Arm build) |
 
@@ -177,8 +186,8 @@ On hardware: test plan sections 1 and 3 (Pico 2 / RP2350B board first).
 | Point | Proposal |
 | --- | --- |
 | CTL-004 says 80-180 BPM; one range cannot cover more than an octave without octave errors | reword: "80-180 BPM, in the selected one-octave detect range" (requirement is Proposed) |
-| TAP and the encoder switch AUTO off | as designed for CTL-002; confirm on the panel with real use |
+| TAP and the nudge switch AUTO off | as designed for CTL-002; confirm on the panel with real use |
 | ICD-3 has no effect count: the menu steps the DSP brick's effect number up to 16 and the brick ignores numbers it does not have | add register 0x0B = number of effects (ICD-3 0.3) |
-| CLK_COUNT edges at the shortest PT2399 delays (1.4 MHz): R13 is 2.2 k (schematic rev 0.5) | OI-31: scope it with a PT2399 brick |
+| CLK_COUNT edges at the shortest PT2399 delays (1.4 MHz): R13 is 2.2 k (schematic rev 0.5 on) | OI-31: scope it with a PT2399 brick |
 | PT2399 v2: the /16 divider and 683 ms x MHz come from the echo v1 | confirm in the PT2399 brick design |
 | Panel: encoder direction (`ENC_REVERSE`), display MADCTL / colour order / inversion | bring-up (test plan 3.6) |

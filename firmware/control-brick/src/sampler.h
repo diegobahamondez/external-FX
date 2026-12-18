@@ -1,7 +1,7 @@
 // Control brick: the 2 kHz sampler on core 0 (a hardware alarm interrupt).
 //
-// Every 500 us: the BPM_ENV ADC (2 kHz), then LADDER or BTN in turn (1 kHz each), the encoder and the four
-// buttons. ADC samples go into rings the main loop drains; encoder detents and debounced button edges become
+// Every 500 us: the BPM_ENV ADC (2 kHz), then LADDER or BTN in turn (1 kHz each), one of the three knobs in turn
+// (667 Hz each, averaged over 16: about 42 averages per second), the encoder and the four buttons. ADC samples go into rings the main loop drains; encoder detents and debounced button edges become
 // events with their time. In the interrupt, so a main loop held up by the display or an I2C clock stretch
 // (up to 50 ms, ICD-3) loses neither BPM samples nor encoder steps.
 
@@ -45,6 +45,9 @@ void sampler_bpm_clock(uint32_t *index, int64_t *t_us);
 
 // LADDER and BTN at 1 kHz, as pairs
 bool sampler_next_ladder(uint16_t *ladder, uint16_t *btn);
+
+// the knobs' latest 12-bit averages (LEVEL, FEEDBACK, TONE); true when a new set arrived since the last call
+bool sampler_knobs(uint16_t adc[3]);
 
 // raw level of a key (for start-up gestures)
 bool sampler_key_down(key_id_t k);

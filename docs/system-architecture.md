@@ -60,7 +60,7 @@ near its codec or clock logic ([ADR-006](decisions/ADR-006-grounds.md)).
 ## 6. Control and tempo
 
 - **Detection:** the control brick listens to FX IN (before any effect) through a 120 Hz low-pass into its ADC; the
-  RP2350B finds the beats in firmware. TAP overrides; the encoder nudges; AUTO switches detection off.
+  RP2350B finds the beats in firmware. TAP overrides; TAP held + encoder nudges; AUTO switches detection off.
 - **Distribution:** DSP bricks get the tempo and divisions over I2C ([ICD-3](interfaces/ICD-3-dsp-brick-i2c.md)).
   PT2399 bricks get a delay set through their I2C DAC and measured on CLK_COUNT. SYNC_OFF (the SYNC button) lets every
   brick run free from its own knobs.

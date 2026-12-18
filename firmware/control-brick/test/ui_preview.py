@@ -17,7 +17,7 @@ FW = HERE.parent
 REPO = FW.parent.parent
 DSP = FW.parent / "dsp-brick" / "dsp"
 OUT = FW / "build-host" / "ui"
-NAMES = ["ui_home", "ui_popup", "ui_no_end_cap", "ui_menu", "ui_menu_master"]
+NAMES = ["ui_home", "ui_popup", "ui_no_end_cap", "ui_menu", "ui_menu_master", "ui_division"]
 
 
 def main():

@@ -1,4 +1,4 @@
-// Control brick (kicad/control, schematic rev 0.5): pins and fixed hardware facts.
+// Control brick (kicad/control, schematic rev 0.6): pins and fixed hardware facts.
 // Source: kicad/control/control.net (checked 18 Dec 2026 against U8's pins) and docs/design/control-brick.md
 // section 2. Change the schematic first, then this file.
 
@@ -58,7 +58,7 @@
 #define PIN_ENC_SW 33    // 10 k pull-up
 #define ENC_REVERSE 0    // 1 if clockwise counts down on the first board (A / B order of the EC11E footprint)
 
-// ---- reserved: GPIO37 MIDI / sync in (not connected in rev 0.5)
+// ---- reserved: GPIO37 MIDI / sync in (not connected in rev 0.6)
 
 // ---- ADC (GPIO40-47 = ADC0-7, not 5 V tolerant)
 #define PIN_LADDER 40  // ADC0: R15 4.7 k from +3V3, C7 100 nF
@@ -67,6 +67,13 @@
 #define ADC_IN_LADDER 0
 #define ADC_IN_BTN 1
 #define ADC_IN_BPM 2
+
+// ---- knobs (ADR-015): RV1-RV3 50 k linear from +3V3 (clockwise) to GND, wiper with 100 nF (C72-C74)
+#define PIN_KNOB_LEVEL 43     // ADC3, RV1 LEVEL
+#define PIN_KNOB_FEEDBACK 44  // ADC4, RV2 FEEDBACK / DECAY
+#define PIN_KNOB_TONE 45      // ADC5, RV3 TONE
+#define ADC_IN_KNOB0 3        // knob i on ADC3 + i, in the order above
+#define PANEL_KNOBS 3
 
 // ---- audio format (ES8388 USB mode: MCLK 12 MHz, fs = MCLK / 250)
 #define AUDIO_FS 48000

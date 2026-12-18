@@ -221,6 +221,40 @@ static void test_input(void) {
     CHECK(clicks == 1 && longs == 1 && pt, "push gestures");
     item("\"push\": {\"clicks\": %d, \"longs\": %d, \"push_turn\": %s}", clicks, longs, pt ? "true" : "false");
 
+    // knob: at rest with ADC noise (8 LSB rms on 16-sample averages is pessimistic), no flicker
+    knob_filter_t k;
+    knob_filter_init(&k);
+    int rest_changes = -1;  // the first sample always reports
+    for (int i = 0; i < 2000; i++) {
+        double v = 2047.0 + 8.0 * nrand();
+        rest_changes += knob_filter_feed(&k, (uint16_t)v);
+    }
+    // a full turn in 1 s (42 averages) each way: reaches both ends, every step reported
+    int lo = 100, hi = 0, steps = 0;
+    for (int dir = 0; dir < 2; dir++) {
+        for (int i = 0; i <= 42 + 15; i++) {
+            double frac = i > 42 ? 1.0 : (double)i / 42.0;
+            double v = (dir == 0 ? frac : 1.0 - frac) * 4095.0 + 4.0 * nrand();
+            v = v < 0.0 ? 0.0 : (v > 4095.0 ? 4095.0 : v);
+            steps += knob_filter_feed(&k, (uint16_t)v);
+            lo = k.out < lo ? k.out : lo;
+            hi = k.out > hi ? k.out : hi;
+        }
+    }
+    // a jump from 0 to 60 %: within 1 % after how many averages
+    knob_filter_init(&k);
+    knob_filter_feed(&k, 40);
+    int settle = 0;
+    uint16_t target = (uint16_t)(40.0 + 0.6 * (4055.0 - 40.0));
+    while (settle < 100 && (k.out < 59 || k.out > 61)) {
+        knob_filter_feed(&k, target);
+        settle++;
+    }
+    CHECK(rest_changes == 0, "knob at rest does not flicker");
+    CHECK(lo == 0 && hi == 100, "knob reaches 0 and 100");
+    CHECK(settle <= 10, "knob settles within 0.25 s");
+    item("\"knob\": {\"rest_changes\": %d, \"min\": %d, \"max\": %d, \"steps\": %d, \"settle_averages\": %d}",
+         rest_changes, lo, hi, steps, settle);
 }
 
 // ================================================================ tap tempo

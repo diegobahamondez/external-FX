@@ -17,7 +17,7 @@
 #define POPUP_MS 1200
 #define MENU_IDLE_MS 20000
 #define LONG_PRESS_MS 600
-#define FAST_TURN_MS 25  // detents closer than this nudge by 1 BPM
+#define FAST_TURN_MS 25  // detents closer than this nudge by 1 BPM (TAP held)
 
 // ---- colours
 #define C_BG RGB565(0, 0, 0)
@@ -151,8 +151,12 @@ static int build(page_t page, int arg, item_t *it) {
                 x = add(it, &n, K_VALUE, V_MDIV, 0, t == 2 ? "Sweep" : (t == 3 ? "Slice" : "Division"));
                 master_division_text(t, f->division, x->value, sizeof(x->value));
                 for (int k = 0; k < MASTER_KNOBS; k++) {
-                    x = add(it, &n, K_VALUE, V_MKNOB, k, master_knob_name(t, k));
-                    snprintf(x->value, sizeof(x->value), "%u %%", f->knob[k]);
+                    bool on_panel = k == master_panel_knob[0] || k == master_panel_knob[1] ||
+                                    k == master_panel_knob[2];
+                    // LEVEL, FEEDBACK / DECAY and TONE belong to the panel knobs: shown, not edited
+                    x = add(it, &n, on_panel ? K_INFO : K_VALUE, on_panel ? V_NONE : V_MKNOB, k,
+                            master_knob_name(t, k));
+                    snprintf(x->value, sizeof(x->value), on_panel ? "%u %% knob" : "%u %%", f->knob[k]);
                 }
             }
             add(it, &n, K_ACTION, A_BACK, 0, "Back");
@@ -429,7 +433,7 @@ void ui_input(const input_event_t *e) {
             } else {
                 app_toggle_engaged();
                 if (app.set.master_type == 0) {
-                    ui_popup("MASTER", "OFF: hold for menu", C_DIM);
+                    ui_popup("MASTER OFF", "push + turn: effect", C_DIM);
                 }
             }
         }
@@ -446,19 +450,42 @@ void ui_input(const input_event_t *e) {
         menu_step(e->delta);
         return;
     }
-    if (push_turn) {
-        int t = app.set.master_type;
-        if (t > 0) {
-            master_fx_settings_t *f = &app.set.fx[t - 1];
-            f->knob[0] = (uint8_t)clampi(f->knob[0] + 2 * e->delta, 0, 100);
-            app_settings_changed();
-            char txt[24];
-            snprintf(txt, sizeof(txt), "%u %%", f->knob[0]);
-            ui_popup("MASTER LEVEL", txt, C_ORANGE);
-        }
+    if (app.tap_held) {
+        app_nudge((dt < FAST_TURN_MS ? 1.0f : 0.1f) * (float)e->delta);
         return;
     }
-    app_nudge((dt < FAST_TURN_MS ? 1.0f : 0.1f) * (float)e->delta);
+    char txt[24];
+    int t = app.set.master_type;
+    if (push_turn) {
+        // push + turn: the master effect (OFF, ECHO, FILTER, REPEAT, REVERB)
+        t = clampi(t + e->delta, 0, MASTER_FX_COUNT);
+        if (t != app.set.master_type) {
+            app.set.master_type = (uint8_t)t;
+            app_settings_changed();
+        }
+        if (t == 0) {
+            snprintf(txt, sizeof(txt), "OFF");
+        } else {
+            snprintf(txt, sizeof(txt), "%s  %s", master_name(t), master_variant_name(t, app.set.fx[t - 1].variant));
+        }
+        ui_popup("MASTER EFFECT", txt, C_ORANGE);
+        return;
+    }
+    if (t == 0) {
+        ui_popup("MASTER OFF", "push + turn: effect", C_DIM);
+        return;
+    }
+    // turn: the beat division (for the filter the sweep, for the repeat the slice)
+    master_fx_settings_t *f = &app.set.fx[t - 1];
+    int d = clampi(f->division + e->delta, 0, fx_division_count - 1);
+    if (d != f->division) {
+        f->division = (uint8_t)d;
+        app_settings_changed();
+    }
+    char title[24];
+    snprintf(title, sizeof(title), "%s  %s", master_name(t), t == 2 ? "SWEEP" : (t == 3 ? "SLICE" : "DIVISION"));
+    master_division_text(t, f->division, txt, sizeof(txt));
+    ui_popup(title, txt, C_ORANGE);
 }
 
 void ui_popup(const char *title, const char *text, uint16_t colour) {
@@ -597,6 +624,8 @@ static void draw_master(canvas_t *c, void *arg) {
     master_division_text(t, f->division, div, sizeof(div));
     snprintf(line, sizeof(line), "%s  %s", master_name(t), div);
     gfx_text(c, &font_medium, 12, MASTER_Y + 4, ALIGN_LEFT, line, C_FG, C_PANEL);
+    int vx = 12 + gfx_text_width(&font_medium, line) + 10;
+    gfx_text(c, &font_small, vx, MASTER_Y + 8, ALIGN_LEFT, master_variant_name(t, f->variant), C_DIM, C_PANEL);
     bool on = master_engaged();
     int pw = 48;
     if (on) {
@@ -606,13 +635,16 @@ static void draw_master(canvas_t *c, void *arg) {
         gfx_frame(c, DISP_W - pw - 8, MASTER_Y + 6, pw, 22, 2, C_DIM);
         gfx_text(c, &font_small, DISP_W - pw / 2 - 8, MASTER_Y + 8, ALIGN_CENTRE, "OFF", C_DIM, C_PANEL);
     }
-    // level bar and variant
-    gfx_text(c, &font_small, 12, MASTER_Y + 32, ALIGN_LEFT, "LEVEL", C_DIM, C_PANEL);
-    int bx = 62, bw = 140;
-    gfx_frame(c, bx, MASTER_Y + 35, bw, 12, 1, C_DIM);
-    gfx_fill(c, bx + 2, MASTER_Y + 37, (bw - 4) * f->knob[0] / 100, 8, on ? C_ORANGE : C_FG);
-    gfx_text(c, &font_small, DISP_W - 10, MASTER_Y + 32, ALIGN_RIGHT, master_variant_name(t, f->variant), C_DIM,
-             C_PANEL);
+    // the three panel knobs, in panel order (LEVEL, FEEDBACK / DECAY, TONE)
+    for (int i = 0; i < 3; i++) {
+        int k = master_panel_knob[i];
+        int x0 = 12 + i * 104;
+        const char *name = master_knob_short(t, k);
+        gfx_text(c, &font_small, x0, MASTER_Y + 32, ALIGN_LEFT, name, C_DIM, C_PANEL);
+        int bx = x0 + 44, bw = 50;
+        gfx_frame(c, bx, MASTER_Y + 35, bw, 12, 1, C_DIM);
+        gfx_fill(c, bx + 2, MASTER_Y + 37, (bw - 4) * f->knob[k] / 100, 8, on ? C_ORANGE : C_FG);
+    }
 }
 
 static void brick_sub(const brick_t *b, char *out, size_t n) {
@@ -702,8 +734,8 @@ static void draw_home(void) {
 
     int t = app.set.master_type;
     const master_fx_settings_t *f = &app.set.fx[t > 0 ? t - 1 : 0];
-    snprintf(s, sizeof(s), "%d|%d|%d|%d|%d|%d|%s|%s", t, f->division, f->knob[0], f->variant, master_engaged(),
-             popup.active, popup.title, popup.text);
+    snprintf(s, sizeof(s), "%d|%d|%d,%d,%d|%d|%d|%d|%s|%s", t, f->division, f->knob[0], f->knob[1], f->knob[2],
+             f->variant, master_engaged(), popup.active, popup.title, popup.text);
     if (changed(sig_master, sizeof(sig_master), s)) {
         gfx_region(0, MASTER_Y, DISP_W, MASTER_BOX_H, C_BG, draw_master, NULL);
     }

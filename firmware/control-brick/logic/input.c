@@ -1,4 +1,4 @@
-// Control brick: encoder and button decoding. See input.h.
+// Control brick: encoder, button and knob decoding. See input.h.
 
 #include "input.h"
 
@@ -95,4 +95,43 @@ bool push_gesture_turn(push_gesture_t *g) {
     }
     g->turned = true;
     return true;
+}
+
+#define KNOB_ADC_LO 40.0f    // about 1 % of the track at each end reads as the end value
+#define KNOB_ADC_HI 4055.0f
+#define KNOB_ALPHA 0.35f     // at about 40 averages per second: time constant about 0.07 s
+#define KNOB_HYST 0.75f      // percent
+
+void knob_filter_init(knob_filter_t *k) {
+    k->y = 0.0f;
+    k->out = 0;
+    k->started = false;
+}
+
+bool knob_filter_feed(knob_filter_t *k, uint16_t adc12) {
+    float x = (float)adc12;
+    if (!k->started) {
+        k->y = x;
+    } else {
+        k->y += KNOB_ALPHA * (x - k->y);
+    }
+    float pct = (k->y - KNOB_ADC_LO) * 100.0f / (KNOB_ADC_HI - KNOB_ADC_LO);
+    if (pct < 0.0f) {
+        pct = 0.0f;
+    }
+    if (pct > 100.0f) {
+        pct = 100.0f;
+    }
+    int rounded = (int)(pct + 0.5f);
+    if (!k->started) {
+        k->started = true;
+        k->out = (uint8_t)rounded;
+        return true;
+    }
+    float d = pct - (float)k->out;
+    if ((d >= KNOB_HYST || d <= -KNOB_HYST) && rounded != k->out) {
+        k->out = (uint8_t)rounded;
+        return true;
+    }
+    return false;
 }

@@ -3,14 +3,16 @@
 // Home screen (landscape 320 x 240):
 //   status bar   AUTO / SYNC state, four beat dots, warnings (NO END CAP, codec)
 //   BPM          the tempo, 0.1 BPM, and where it comes from (AUTO, HOLD, TAP, MANUAL)
-//   master       effect, division, level, ON when engaged; pop-ups (brick events, values) take this place
+//   master       effect, division, variant, ON when engaged, the three knobs' values; pop-ups (brick events,
+//                knob and encoder values) take this place
 //   stack        one box per brick position: what is there and its division; "NO END CAP" when LADDER floats
 //
-// Encoder on the home screen:
-//   turn         nudge the tempo, 0.1 BPM per detent (1 BPM when turned fast); switches AUTO off
-//   push + turn  master level
+// Encoder on the home screen (ADR-015; the knobs are read in main.c):
+//   turn         the master effect's beat division (filter: sweep length; repeat: slice), FREE at the bottom
+//   push + turn  the master effect: OFF, ECHO, FILTER, REPEAT, REVERB
 //   click        engage / disengage the master effect (disengaged: echo and reverb tails ring out)
 //   hold 0.6 s   menu
+//   TAP held     turn nudges the tempo, 0.1 BPM per detent (1 BPM when turned fast); switches AUTO off
 // In the menu: turn moves or changes, click enters / edits / confirms, hold goes back; 20 s idle closes it.
 
 #ifndef UI_H

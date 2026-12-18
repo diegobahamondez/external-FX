@@ -1,9 +1,10 @@
-// Control brick firmware: RP2350B (kicad/control, schematic rev 0.5). Design: docs/design/control-firmware.md.
+// Control brick firmware: RP2350B (kicad/control, schematic rev 0.6). Design: docs/design/control-firmware.md.
 //
 // Core 1: the master effect only (audio.c: I2S DMA interrupt -> fx_engine_process), everything in RAM.
 // Core 0: this file. A cooperative loop without blocking waits, fed by the 2 kHz sampler interrupt:
 //   BPM_ENV samples -> detector -> tempo         LADDER / BTN -> bus (stack size, DIV buttons)
-//   TAP / SYNC / AUTO -> tempo and bus           encoder -> ui (nudge, master effect, menu)
+//   TAP / SYNC / AUTO -> tempo and bus           encoder -> ui (division, on / off, menu; nudge with TAP held)
+//   knobs -> master effect level, feedback / decay, tone (ADR-015)
 //   bus_poll: tempo to the bricks, DSP-brick events, PT2399 delay servo
 //   beat clock -> core 1 (transport)             LEDs, display, settings
 //
@@ -23,6 +24,7 @@
 #include "fx.h"
 #include "hardware/clocks.h"
 #include "hardware/gpio.h"
+#include "input.h"
 #include "master.h"
 #include "pico/multicore.h"
 #include "pico/stdlib.h"
@@ -44,6 +46,10 @@ static bpm_detect_t det;
 static uint32_t det_base;      // sampler index of the detector's sample 0
 static uint32_t bpm_consumed;  // samples taken from the sampler so far
 static volatile bool core1_ready;
+
+static knob_filter_t knob_filter[PANEL_KNOBS];
+static tempo_t tempo_before_tap;  // TAP pressed: the tempo as it was, in case the press starts a nudge
+static bool tap_turned;
 
 static uint8_t applied_range = 0xFF;
 static uint8_t applied_rotate = 0xFF;
@@ -82,7 +88,20 @@ static void save_tempo_if_user_set(void) {
     }
 }
 
+// The panel knobs are the truth for the effect's LEVEL, FEEDBACK / DECAY and TONE: they are copied into the
+// selected effect's settings whenever anything changes, so switching effects keeps what the knobs show.
+static void apply_panel_knobs(void) {
+    int t = app.set.master_type;
+    if (!app.knobs_valid || t == 0) {
+        return;
+    }
+    for (int i = 0; i < PANEL_KNOBS; i++) {
+        app.set.fx[t - 1].knob[master_panel_knob[i]] = app.knob[i];
+    }
+}
+
 void app_settings_changed(void) {
+    apply_panel_knobs();
     master_apply(&app.set, app.tempo.bpm);
     applied_bpm = app.tempo.bpm;
     display_backlight(app.set.brightness);
@@ -121,6 +140,13 @@ void app_toggle_auto(void) {
 }
 
 void app_nudge(float delta_bpm) {
+    if (app.tap_held && !tap_turned) {
+        // the press that started this nudge was not a tap: undo it (phase, tap sequence, AUTO)
+        tap_turned = true;
+        uint32_t changes = app.tempo.changes;
+        app.tempo = tempo_before_tap;
+        app.tempo.changes = changes + 1u;
+    }
     tempo_nudge(&app.tempo, delta_bpm, app.now_us);
 }
 
@@ -150,6 +176,9 @@ static void handle_input(const input_event_t *e) {
     if (e->kind == IN_KEY_DOWN) {
         switch (e->key) {
             case KEY_TAP:
+                tempo_before_tap = app.tempo;
+                app.tap_held = true;
+                tap_turned = false;
                 tempo_tap(&app.tempo, e->t_us);
                 return;
             case KEY_SYNC:
@@ -161,8 +190,43 @@ static void handle_input(const input_event_t *e) {
             default:
                 break;
         }
+    } else if (e->kind == IN_KEY_UP && e->key == KEY_TAP) {
+        app.tap_held = false;
+        return;
     }
     ui_input(e);
+}
+
+static void read_knobs(void) {
+    uint16_t adc[PANEL_KNOBS];
+    if (!sampler_knobs(adc)) {
+        return;
+    }
+    int moved = -1;
+    for (int i = 0; i < PANEL_KNOBS; i++) {
+        bool first = !knob_filter[i].started;
+        if (knob_filter_feed(&knob_filter[i], adc[i])) {
+            app.knob[i] = knob_filter[i].out;
+            if (!first) {
+                moved = i;
+            }
+        }
+    }
+    bool first_set = !app.knobs_valid;
+    app.knobs_valid = true;
+    if (moved < 0 && !first_set) {
+        return;
+    }
+    // not saved to flash: the knobs are read again at power-up
+    apply_panel_knobs();
+    master_apply(&app.set, app.tempo.bpm);
+    if (moved >= 0) {
+        int t = app.set.master_type;
+        char txt[24];
+        snprintf(txt, sizeof(txt), "%s %u %%", master_knob_name(t > 0 ? t : 1, master_panel_knob[moved]),
+                 app.knob[moved]);
+        ui_popup(t > 0 ? master_name(t) : "MASTER OFF", txt, RGB565(255, 140, 20));
+    }
 }
 
 static void run_detector(void) {
@@ -248,6 +312,10 @@ int main(void) {
     }
     ui_boot_message(line);
 
+    for (int i = 0; i < PANEL_KNOBS; i++) {
+        knob_filter_init(&knob_filter[i]);
+    }
+
     applied_range = app.set.bpm_range;
     bpm_init(&det, &bpm_ranges[app.set.bpm_range]);
     det_base = bpm_consumed;
@@ -274,6 +342,7 @@ int main(void) {
         while (sampler_next_event(&e)) {
             handle_input(&e);
         }
+        read_knobs();
         bus_event_t be;
         while (bus_next_event(&be)) {
             ui_bus_event(&be);

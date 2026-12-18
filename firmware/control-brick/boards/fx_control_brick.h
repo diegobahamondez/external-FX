@@ -1,4 +1,4 @@
-// Pico SDK board header: control brick (kicad/control, schematic rev 0.5). RP2350B (QFN-80, 48 GPIO), 12 MHz
+// Pico SDK board header: control brick (kicad/control, schematic rev 0.6). RP2350B (QFN-80, 48 GPIO), 12 MHz
 // crystal X322512MSB4SI with 33 pF, W25Q128JV 16 MB flash, UART TX on GPIO36 (J7).
 
 // pico_cmake_set PICO_PLATFORM=rp2350-arm-s

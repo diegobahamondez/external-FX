@@ -25,9 +25,13 @@ bool master_engaged(void);
 // every few milliseconds: converts the tempo's beat clock to audio frames for core 1
 void master_publish_transport(const tempo_t *t, int64_t now_us);
 
+// panel knob (LEVEL, FEEDBACK / DECAY, TONE; ADR-015) -> the effect's knob index (0 LEVEL, 1 tone, 2 feedback)
+extern const uint8_t master_panel_knob[3];
+
 // names for the display
 const char *master_name(int type);  // 0 = "OFF"
 const char *master_knob_name(int type, int knob);
+const char *master_knob_short(int type, int knob);  // "LVL", "FB", "TONE", ...
 const char *master_variant_name(int type, int variant);
 int master_variant_count(int type);
 // the division as the user reads it: "1/8", "1/8T", "1/8.", "FREE"; for the filter the sweep length ("2 BAR")

@@ -24,6 +24,16 @@ static const char *const knob_names[MASTER_FX_COUNT + 1][MASTER_KNOBS] = {
     {"Level", "Tone", "Decay", "Pre-delay (free)"},
 };
 
+static const char *const knob_short[MASTER_FX_COUNT + 1][MASTER_KNOBS] = {
+    {"LVL", "-", "-", "-"},
+    {"LVL", "TONE", "FB", "TIME"},
+    {"LVL", "FREQ", "RES", "DEPTH"},
+    {"LVL", "TONE", "DECAY", "TIME"},
+    {"LVL", "TONE", "DECAY", "PRE"},
+};
+
+const uint8_t master_panel_knob[3] = {0, 2, 1};
+
 static void wait_1ms(void) {
     sleep_ms(1);
 }
@@ -106,6 +116,13 @@ const char *master_knob_name(int type, int knob) {
         return "?";
     }
     return knob_names[type][knob];
+}
+
+const char *master_knob_short(int type, int knob) {
+    if (type < 0 || type > MASTER_FX_COUNT || knob < 0 || knob >= MASTER_KNOBS) {
+        return "?";
+    }
+    return knob_short[type][knob];
 }
 
 int master_variant_count(int type) {
