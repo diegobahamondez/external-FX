@@ -141,15 +141,19 @@ def effect_brick(ax):
 def control_brick(ax):
     width, height = 95, 95
     draw_pcb(ax, width, height)
-    ax.add_patch(Rectangle((9, 52), 18, 43, facecolor="#a9c8e0", alpha=0.7))
-    ax.text(18, 76, "Nano\n(under the\nPCB)\nUSB at\nthe rear", fontsize=6, ha="center")
+    ax.add_patch(Rectangle((9, 50), 18, 45, facecolor="#a9c8e0", alpha=0.7))
+    ax.text(18, 74, "Nano\n(under the\nPCB)\nUSB-C at\nthe rear", fontsize=6, ha="center")
     ax.add_patch(Rectangle((53 - 25.2, 66 - 9.5), 50.4, 19, facecolor="#944", edgecolor="#622"))
     ax.text(53, 66, "display 0.56 in (53, 66)", fontsize=6.5, ha="center", color="white")
-    for x, name in [(38, "FX IN"), (54, "FX OUT")]:
-        ax.add_patch(Rectangle((x - 3, 83), 6, 12, facecolor="#ccc", edgecolor="#333"))
-        ax.text(x, 96, name, fontsize=6, ha="center")
-    ax.add_patch(Rectangle((72 - 4.5, 81), 9, 14, facecolor="#ddd", edgecolor="#333", linestyle="--"))
-    ax.text(72, 96, "DC (under)", fontsize=6, ha="center")
+    # four RCA jacks under the PCB at the rear wall (17 Dec 2026): body 11 x 7 behind the leg row at y 92.5
+    for x, name, colour in [(35, "IN L", "#eee"), (49, "IN R", "#e88"), (64, "OUT L", "#eee"), (78, "OUT R", "#e88")]:
+        ax.add_patch(Rectangle((x - 5.5, 85.5), 11, 7, facecolor=colour, edgecolor="#333", linestyle="--"))
+        ax.add_patch(Rectangle((x - 4.15, 92.5), 8.3, 7.5, facecolor="#bbb", edgecolor="#333", linestyle="--"))
+        ax.text(x, 88.2, name, fontsize=5.5, ha="center")
+    ax.text(56.5, 80.5, "RCA FX IN / FX OUT (under), x 35 / 49 / 64 / 78", fontsize=5.5, ha="center")
+    # DC jack under the PCB at the LEFT wall (17 Dec 2026)
+    ax.add_patch(Rectangle((-2, 25.5), 16, 9, facecolor="#ddd", edgecolor="#333", linestyle="--"))
+    ax.text(6, 36, "DC (under,\nleft wall)", fontsize=5.5, ha="center")
     knob(ax, 85, 50, "TEMPO")
     ax.add_patch(Rectangle((18 - 6, 16 - 6), 12, 12, facecolor="#ddd", edgecolor="#333"))
     ax.add_patch(Circle((18, 16), 6, fill=False))
