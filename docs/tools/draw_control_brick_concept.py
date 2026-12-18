@@ -16,16 +16,16 @@ OUT = Path(__file__).resolve().parents[1] / "control-brick-layout-concept.png"
 PCB = 95.0
 
 # --- fixed by section 1a (brick standard) --------------------------------------------------------------------------
-MOUNT_HOLES = [(4, 91), (91, 91), (47.5, 5)]          # M3, 7 mm keep-out
-SOCKET = (83.0, 2.0, 14.2, 33.4)                       # J2 body incl. 2.2 mm overhang into the wall, keep right 12 mm clear
+MOUNT_HOLES = [(4, 4), (91, 4), (4, 91), (91, 91)]     # M3, 7 mm keep-out, one per corner (ICD-2 1.2)
+SOCKET = (83.0, 8.53, 14.2, 33.4)                      # J2 body incl. 2.2 mm overhang into the wall, keep right 12 mm clear
 PEG_BOSSES = (88.0, 55.0, 7.0, 35.0)                   # under the PCB, right wall
-TAP, SYNC_SW, AUTO_SW = (18, 16), (42, 16), (60, 16)
-LEDS = {"BEAT": (18, 28), "SYNC": (42, 25), "AUTO": (60, 25), "POWER": (76, 25)}
+TAP, SYNC_SW, AUTO_SW = (16, 15), (32, 15), (46, 15)  # one row under the display
+LEDS = {"POWER": (6, 25), "BEAT": (16, 25), "SYNC": (32, 25), "AUTO": (46, 25)}   # each above its button
 DISPLAY_MODULE = (14.5, 48.0, 63.2, 36.2)              # HS20S010B module PCB: left x, front y, width, depth (ICD-2 5)
 DISPLAY_VISIBLE = (22.54, 50.5, 40.86, 30.6)           # its visible area: left x, front y, width, depth
 DISPLAY_HEADER_X, DISPLAY_PIN1_Y = 16.5, 54.67          # J8 1 x 10 at 2.54 mm, pin 1 at the front
 DISPLAY_STANDOFFS = [(17.5, 51.0), (74.7, 51.0), (17.5, 81.2), (74.7, 81.2)]   # H4-H7, M2.5 x 7 mm
-TEMPO = (86, 46)                                       # encoder EC11E with push (replaces the TEMPO pot)
+TEMPO = (70, 20)                                       # encoder EC11E with push, front-right (ICD-2 1.2)
 
 # --- proposed here ---------------------------------------------------------------------------------------------------
 RCA_X = [35, 49, 64, 78]                               # FX IN L, FX IN R, FX OUT L, FX OUT R (pairs 14 apart, 15 between)
@@ -33,14 +33,14 @@ RCA_NAMES = ["IN L", "IN R", "OUT L", "OUT R"]
 RCA_COLOURS = ["#f2f2f2", "#d9534f", "#f2f2f2", "#d9534f"]
 RCA_LEG_Y = 92.5                                       # leg row 2.5 mm inside the rear edge (pad + edge clearance)
 NANO = None                                            # no Nano since 17 Dec 2026 (RP2350B on the board)
-DC_JACK = (-2.0, 25.5, 16.0, 9.0)                      # under the PCB, LEFT wall, barrel through the wall
+DC_JACK = (-2.0, 30.5, 16.0, 9.0)                      # under the PCB, LEFT wall, barrel through the wall (centre y = 35)
 
 TOP_BLOCKS = [
     # x, y, w, h, label, colour
     (3, 33, 23, 16, "POWER\nD1 SS14, U1 L78M05 (tab copper),\nU2 AMS1117-3.3, caps", "#f0ad4e"),
     (3, 51, 20, 38, "", "#9fd5a3"),
     (26, 50, 50, 34, "", "#8ecae6"),
-    (66, 3, 16, 18, "BUS\nSEL/SYNC 1k,\nI2C 4.7k, CLK 10k,\nladder R14/R15,\nC7/C8, R16", "#cdb4db"),
+    (60, 30, 22, 16, "BUS\nSEL/SYNC 1k, I2C 4.7k,\nCLK 10k, ladder\nR14/R15, C7/C8, R16", "#cdb4db"),
 ]
 
 
@@ -121,9 +121,9 @@ def bottom_view(ax):
     x, y, w, h = PEG_BOSSES
     ax.add_patch(Rectangle((x, y), w, h, fc="#fff", ec="k", ls="--"))
     ax.text(x + w / 2, y + h / 2, "peg\nhole\nbosses", ha="center", va="center", fontsize=6)
-    # audio route, bottom layer, from the jacks to J2 pins 1-8 (x 84.5 / 87.0, y 3.5 - 13)
-    path_x = [78, 77, 77, 85.5]
-    path_y = [RCA_LEG_Y - 7, 80, 14, 9]
+    # audio route, bottom layer, from the jacks to J2 pins 1-8 (x 84.5 / 87.0, y 10 - 19), right of the encoder pins
+    path_x = [78, 80, 80, 85.5]
+    path_y = [RCA_LEG_Y - 7, 80, 22, 16]
     ax.plot(path_x, path_y, color="#1f77b4", lw=4, alpha=0.5)
     ax.plot([35, 35, 77], [RCA_LEG_Y - 7, 80, 80], color="#1f77b4", lw=4, alpha=0.5)
     for cx in RCA_X[1:3]:
@@ -137,7 +137,7 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(17, 9))
     top_view(axes[0])
     bottom_view(axes[1])
-    fig.suptitle("Control brick PCB 95 x 95: placement CONCEPT (RP2350B version, 17 Dec 2026). PCB coordinates of stack-interface.md 1a, "
+    fig.suptitle("Control brick PCB 95 x 95: placement CONCEPT (RP2350B version, 18 Dec 2026, ICD-2 1.2). PCB coordinates of stack-interface.md 1a, "
                  "origin front-left, y to the rear", fontsize=11)
     fig.text(0.5, 0.012,
              "Rear wall: 4 RCA (FX IN L/R, FX OUT L/R) + SWD slot. Left wall: DC jack. Right wall: J2. "

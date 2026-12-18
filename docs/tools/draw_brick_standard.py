@@ -14,10 +14,10 @@ from matplotlib.patches import Circle, Rectangle
 OUT = Path(__file__).resolve().parents[1] / "brick-standard.png"
 
 # Shared standard (section 1a)
-PIN_Y0 = 3.47
+PIN_Y0 = 10.00                                         # ICD-2 1.2 (was 3.47): room for the control brick's front-right hole
 PITCH = 2.54
 POSITIONS = 13
-CONN_Y = (2.0, 35.4)
+CONN_Y = (8.53, 41.93)
 HEADER_ROWS = (2.16, 4.70)          # from the LEFT edge, odd row first (nearer the edge)
 SOCKET_ROWS = (7.96, 10.50)         # from the RIGHT edge, odd row first (nearer the edge)
 WALL_GAP = 0.5
@@ -152,18 +152,18 @@ def control_brick(ax):
         ax.text(x, 88.2, name, fontsize=5.5, ha="center")
     ax.text(56.5, 80.5, "RCA FX IN / FX OUT (under), x 35 / 49 / 64 / 78", fontsize=5.5, ha="center")
     # DC jack under the PCB at the LEFT wall (17 Dec 2026)
-    ax.add_patch(Rectangle((-2, 25.5), 16, 9, facecolor="#ddd", edgecolor="#333", linestyle="--"))
-    ax.text(6, 36, "DC (under,\nleft wall)", fontsize=5.5, ha="center")
-    knob(ax, 85, 50, "TEMPO")
-    ax.add_patch(Rectangle((18 - 6, 16 - 6), 12, 12, facecolor="#ddd", edgecolor="#333"))
-    ax.add_patch(Circle((18, 16), 6, fill=False))
-    ax.text(18, 7.5, "TAP\n(18, 16)", fontsize=6, ha="center")
-    button(ax, 42, 16, "SYNC")
-    button(ax, 60, 16, "AUTO")
-    for (x, y), name in [((18, 28), "BEAT"), ((42, 25), "SYNC"), ((60, 25), "AUTO"), ((76, 25), "POWER")]:
+    ax.add_patch(Rectangle((-2, 30.5), 16, 9, facecolor="#ddd", edgecolor="#333", linestyle="--"))
+    ax.text(6, 41, "DC (under,\nleft wall)", fontsize=5.5, ha="center")
+    knob(ax, 70, 20, "ENC")
+    ax.add_patch(Rectangle((16 - 6, 15 - 6), 12, 12, facecolor="#ddd", edgecolor="#333"))
+    ax.add_patch(Circle((16, 15), 6, fill=False))
+    ax.text(16, 5.5, "TAP\n(16, 15)", fontsize=6, ha="center")
+    button(ax, 32, 15, "SYNC")
+    button(ax, 46, 15, "AUTO")
+    for (x, y), name in [((6, 25), "POWER"), ((16, 25), "BEAT"), ((32, 25), "SYNC"), ((46, 25), "AUTO")]:
         ax.add_patch(Circle((x, y), 1.2, color="#e33"))
         ax.text(x, y + 2.2, f"{name} ({x}, {y})", fontsize=5.5, ha="center")
-    for x, y in [(4, 91), (91, 91), (47.5, 5)]:
+    for x, y in [(4, 4), (91, 4), (4, 91), (91, 91)]:
         hole(ax, x, y)
     draw_socket_right(ax, width)
     draw_peg_holes_right(ax, width)
@@ -174,15 +174,15 @@ def control_brick(ax):
 
 
 def end_cap(ax):
-    width, height = 13, 40
+    width, height = 13, 46
     ax.add_patch(Rectangle((0, 0), width, height, facecolor=PCB_COLOR, edgecolor="#2a6a2a", linewidth=1.5))
     draw_header_left(ax, label=False)
-    ax.text(6.5, 42, "pin header C2894993\nrows x = 2.16 / 4.70", fontsize=6.5, ha="center")
+    ax.text(6.5, 48, "pin header C2894993\nrows x = 2.16 / 4.70", fontsize=6.5, ha="center")
     ax.text(6.5, -6, "links CHAIN -> RET, LADDER -> D GND\npegs at y 60 / 85 on its 100 mm deep body",
             fontsize=6, ha="center")
     ax.set_xlim(-12, 22)
-    ax.set_ylim(-9, 47)
-    ax.set_title("END CAP PCB 13 x 40\n(body 18 x 100 x 28)", fontsize=9)
+    ax.set_ylim(-9, 53)
+    ax.set_title("END CAP PCB 13 x 46\n(body 18 x 100 x 28)", fontsize=9)
 
 
 def section(ax):
@@ -220,7 +220,7 @@ def section(ax):
 
 NOTES = """Same in every brick (changed 16 Dec 2026: header LEFT, socket RIGHT):
 - PCB bottom z = 14.9, top z = 16.5 (connectors line up)
-- brick connector y = 2.0 ... 35.4, pin 1 centre y = 3.47
+- brick connector y = 8.5 ... 41.9, pin 1 centre y = 10.00 (ICD-2 1.2)
 - pin HEADER on the LEFT edge, SOCKET on the RIGHT edge:
   the open end of a stack is a socket, header pins are
   only live once mated (power flows left to right)

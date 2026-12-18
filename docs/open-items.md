@@ -17,6 +17,7 @@ first boards; *Later* = after v1.
 | --- | --- | --- | --- | --- |
 | OI-2 | all, case | Test print: two empty bricks with pegs, clip and the HCTL pair on scrap boards, twenty matings; a panel with one pot; the standalone left-wall cover and rear openings | Order | MECH-002, [test plan 2](verification/test-plan.md#2-test-print-before-ordering-boards) |
 | OI-4 | end cap | Draw the end cap with its mounting; read the small-board charge in the JLCPCB calculator | Order | [design](design/end-cap.md) |
+| OI-33 | effect bricks | Brick connector moved back (ICD-2 1.2, pin 1 at y = 10.00): check the front-right knob (43, 45.5) pot body and pins against the socket's inner pin row (x = 48.5, up to y = 40.48) on the first effect-brick layout | Layout | [ICD-2 4](interfaces/ICD-2-brick-mechanics.md#4-effect-brick-pcb-59-x-95) |
 | OI-9 | all | Footprints drawn from datasheets (CTR R0902, both HCTL connectors, PJ-307, RCJ-01, AOTA inductor) load in KiCad but have not been through a board DRC; the brick board outlines with their keep-outs are still to draw | Layout | [ICD-2](interfaces/ICD-2-brick-mechanics.md) |
 | OI-10 | control, DSP | Layouts of the control and DSP bricks; control-brick firmware (RP2350B) | Layout | [control](design/control-brick.md), [DSP](design/dsp-brick.md) |
 | OI-12 | DSP | Standalone jacks at x = 18 / 31 behind the rear pots: clearance to the pot bodies (about 2 mm on paper); DC jack at x = 44 against the peg bosses | Layout | [DSP design 9](design/dsp-brick.md#9-layout-constraints) |

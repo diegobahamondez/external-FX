@@ -2,7 +2,11 @@
 
 | Doc | Revision | Status | Date |
 | --- | --- | --- | --- |
-| ICD-2 | 1.1 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+| ICD-2 | 1.2 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+
+1.2: brick connector 6.53 mm further back on every brick (pin 1 at y = 10.00) so the control brick gets an M3 hole
+in its front-right corner; end cap PCB 13 x 46; control-brick holes in all four corners, encoder and buttons / LEDs
+moved; DC jack 5 mm back (centre y = 35).
 
 Sizes, heights and positions every board and every printed body must respect. Drawing: `docs/brick-standard.png`,
 drawn by `docs/tools/draw_brick_standard.py` from these numbers. Derived from the CTR R0902 pot drawing
@@ -25,7 +29,7 @@ Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../dec
 | --- | --- | --- |
 | Effect brick | 64 x 100 x 28 mm | 59 x 95 mm |
 | Control brick | 100 x 100 x 28 mm | 95 x 95 mm |
-| End cap | 18 x 100 x 28 mm | 13 x 40 mm |
+| End cap | 18 x 100 x 28 mm | 13 x 46 mm |
 
 - Full stack with 5 bricks: 100 + 5 x 64 + 18 = 438 mm wide.
 - Knobs and buttons on the top face, like the mixer's. No cables between bricks; no jack on an effect brick in a
@@ -58,7 +62,7 @@ Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../dec
 | DIV- / DIV+ | (16, 15.5) / (43, 15.5) | TS-1187A-B-A-B (C318884, Basic, SMD 5.1 x 5.1 mm) under a printed cap |
 | LED | (29.5, 15.5) | 0805 SMD (Basic) under a clear printed light pipe |
 | Mounting holes | (29.5, 5), (4, 91), (55, 91) | M3, 3.2 mm, keep 7 mm diameter clear; printed bosses with heat-set inserts |
-| Brick connector, left | header, rows at x = 2.16 / 4.70, y = 3.47 + 2.54 n | body overhangs the PCB edge by 2.2 mm into the wall, pins stand 5.7 mm out of the wall |
+| Brick connector, left | header, rows at x = 2.16 / 4.70, y = 10.00 + 2.54 n | body overhangs the PCB edge by 2.2 mm into the wall, pins stand 5.7 mm out of the wall |
 | Brick connector, right | socket, rows at x = 59 - 7.96 / 59 - 10.50, same y | body overhangs by 2.2 mm into the wall |
 | Alignment pegs | left wall (header side): 2 pegs, 3 mm diameter, standing **7.5 mm** out of the wall with a 1 mm chamfer; right wall: 2 holes 3.3 mm, 9 mm deep in a printed boss; rear half (y about 60 and 85), **z = 8** (under the PCB) | printed |
 
@@ -66,8 +70,11 @@ Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../dec
   and protect the pins when a brick is set down. Keep x 52-59 under the PCB free at y 55-90 for the hole bosses
   (control brick: x 88-95).
 - Connector faces sit 0.3 mm behind the outer wall surface: the walls touch first, the pins engage 5.4 mm.
-- The connector occupies y 2.0-35.4 on both edges. Keep the left 6 mm and the right 12 mm of the PCB clear of other
+- The connector occupies y 8.5-41.9 on both edges. Keep the left 6 mm and the right 12 mm of the PCB clear of other
   parts along that span.
+- Since 1.2 the connector reaches the front knob row: knob 4's pins (y about 38.5, x up to about 45.5) and body sit
+  next to the socket's inner pin row (x = 48.5, pins up to y = 40.48). Check pot body and pads against the socket on
+  the first effect-brick layout; move the front knob row back or 1-2 mm left if it does not fit (OI-33).
 - Knob pitch 27 mm across, 28 mm between rows, 15 mm knobs. Unused knob positions stay empty (panel without a hole).
 - **At most 4 pots, 2 DIV buttons and 1 LED** per effect brick. An effect needing more gets a shift function on its
   DIV buttons, not a wider brick.
@@ -81,17 +88,17 @@ a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
 
 | Item | Position (x, y) |
 | --- | --- |
-| TAP (12 mm cap) / SYNC / AUTO | (18, 16) / (42, 16) / (60, 16) |
-| LEDs BEAT / SYNC / AUTO / POWER | (18, 28) / (42, 25) / (60, 25) / (76, 25) |
+| TAP (12 mm cap) / SYNC / AUTO | (16, 15) / (32, 15) / (46, 15) |
+| LEDs BEAT / SYNC / AUTO / POWER | (16, 25) / (32, 25) / (46, 25) / (6, 25) |
 | Display module HS20S010B (PCB 63.2 x 36.2, 2.5 mm thick at most), header edge to the left | module x 14.5-77.7, y 48.0-84.2; visible area x 22.5-63.4, y 50.5-81.1 (centre (43.0, 65.8)) |
 | Display header J8, 1 x 10 at 2.54 mm | x = 16.5, pin 1 at the front: y = 54.67 + 2.54 (n - 1), pin 10 at y = 77.53 |
 | Display standoff holes H4-H7, M2.5 (2.7 mm) | (17.5, 51.0), (74.7, 51.0), (17.5, 81.2), (74.7, 81.2): 57.2 x 30.2 apart, keep 6 mm diameter clear on both sides |
-| Encoder (EC11E, push) | (86, 46) |
+| Encoder (EC11E, push) | (70, 20) |
 | FX IN L / FX IN R / FX OUT L / FX OUT R: RCA jacks under the PCB, rear wall | x = 35 / 49 / 64 / 78, leg row at y = 92.5, bodies y 85.5-92.5, barrels 5 mm past the PCB edge |
 | SWD header J7 (right angle), rear wall behind a slot | about x 16, y 92 |
-| DC jack (DC-005, about 9 x 11 x 14 mm, to confirm), under the PCB, left wall | centre y = 30 (body x 0-14, y 25.5-34.5) |
-| Mounting holes | (4, 91), (91, 91), (47.5, 5) |
-| Brick connector (socket only) | right edge, as on the effect brick |
+| DC jack (DC-005, about 9 x 11 x 14 mm, to confirm), under the PCB, left wall | centre y = 35 (body x 0-14, y 30.5-39.5) |
+| Mounting holes, M3 | (4, 4), (91, 4), (4, 91), (91, 91): one in each corner, 7 mm diameter clear |
+| Brick connector (socket only) | right edge, as on the effect brick (pin 1 at y = 10.00); its body starts 1 mm behind the front-right hole's keep-out |
 
 - RCA jacks: body 11.0 W x 12.0 H x 14.5 D, jack centre 6.6 mm from the board: too tall for the 9.5 mm above the
   PCB, so they hang under it (footprint on the B side); jack centre at z = 8.3 mm. The rear wall needs a recess
@@ -104,10 +111,11 @@ a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
   under the PCB (M2.5 pan head 4.5 mm, y up to 83.5), clear of the RCA bodies from y 85.5.
 - Encoder bushing stands higher above the PCB than the pot's 11.5 mm: check against the panel (OI-20).
 
-## 6. End cap (PCB 13 x 40)
+
+## 6. End cap (PCB 13 x 46)
 
 - J1 brick connector header on the left edge, as on an effect brick, with the 2 alignment pegs on the body's left
-  wall.
+  wall. The PCB is 46 mm deep so the header (y 8.5-41.9) fits on it.
 - The strip x 6-13 beside the connector keep-out is free for mounting. Proposal: two M2.5 holes at about
   (9.5, 10) and (9.5, 28), or printed posts and a clip (to settle on its layout).
 - Silkscreen "END CAP", the revision and the order-number location.

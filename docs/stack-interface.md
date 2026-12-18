@@ -9,7 +9,7 @@ that date is kept unchanged in `old/docs/stack-interface_2026-12-18.md`. Code co
 | Intro, 1 The brick system | [system-architecture.md](system-architecture.md), [ICD-2 section 2](interfaces/ICD-2-brick-mechanics.md#2-the-stack), [ADR-001](decisions/ADR-001-bricks-enclosure.md) |
 | 1a Brick geometry: heights, effect brick | [ICD-2 sections 1-4](interfaces/ICD-2-brick-mechanics.md) |
 | 1a Control brick zones | [ICD-2 section 5](interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95), [control brick design 10](design/control-brick.md#10-layout-constraints) |
-| 1a End cap | [end cap design](design/end-cap.md), [ICD-2 section 6](interfaces/ICD-2-brick-mechanics.md#6-end-cap-pcb-13-x-40), [ADR-011](decisions/ADR-011-end-cap-pcb.md) |
+| 1a End cap | [end cap design](design/end-cap.md), [ICD-2 section 6](interfaces/ICD-2-brick-mechanics.md#6-end-cap-pcb-13-x-46), [ADR-011](decisions/ADR-011-end-cap-pcb.md) |
 | 1b Every board works standalone | [ADR-003](decisions/ADR-003-standalone.md), [ICD-1 section 8](interfaces/ICD-1-brick-connector.md#8-safe-defaults-with-no-bus-standalone-rule), [ICD-2 section 7](interfaces/ICD-2-brick-mechanics.md#7-standalone-case-variant) |
 | 2 Brick connector (pinout, SEL, ladder, I2C, power, grounds) | [ICD-1](interfaces/ICD-1-brick-connector.md); stack-size limits in [analyses 2](verification/analyses.md#2-ladder-and-stack-size) |
 | 3 Knobs on each brick | [ICD-2 section 4](interfaces/ICD-2-brick-mechanics.md#4-effect-brick-pcb-59-x-95), knob functions in each board's design |

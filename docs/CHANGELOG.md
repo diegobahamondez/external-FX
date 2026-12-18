@@ -5,6 +5,13 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
 
 ## 18 Dec 2026
 
+- **ICD-2 1.2, brick connector 6.53 mm further back on every brick** (pin 1 at y = 10.00, connector y 8.5-41.9) so
+  the control brick has an M3 hole in each corner, the front-right one at (91, 4); end cap PCB 13 x 46. Control
+  brick: TAP / SYNC / AUTO in one row at y = 15 under the display with each LED above its button, POWER LED at
+  (6, 25), encoder at (70, 20) (front-right, clear of H5), bus parts to x 60-82, y 30-46. Control schematic: H8 (M3)
+  added. Control PCB started (`kicad/control/control.kicad_pcb`): outline, all footprints, the fixed parts placed.
+  OI-33 opened (effect-brick front knob against the socket). DC jack 5 mm back (centre y = 35): its pins 7 mm from
+  the LED row instead of 2 mm.
 - Shared DSP code: `dsp/fx_engine.c` takes its core lock with the SDK's `spin_*_unsafe()` calls (works with the
   RP2350's software spinlocks); the note divisions moved from `dsp/fx_table.c` to `dsp/fx_common.c` so each
   firmware lists its own effects. The DSP brick firmware now builds with the Arm toolchain too.

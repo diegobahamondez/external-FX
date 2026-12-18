@@ -202,19 +202,20 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 
 | Block | Zone (x, y) | Contents |
 | --- | --- | --- |
-| POWER | x 3-26, y 33-49, front-left near the DC jack | SS14, L78M05 with tab copper, AMS1117-3.3, input caps |
+| POWER | x 3-26, y 33-49, front-left around the DC jack's pins (x 6-15, y 33-41) | SS14 next to the jack's centre pin J1.1 (x 13.6, y 35), L78M05 with tab copper, AMS1117-3.3, input caps; a few mm clear around the jack pins for hand soldering |
 | MCU | x 3-24, y 50-90, left-rear | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM, J8 (x = 16.5) and H4 / H6 |
 | AUDIO | x 26-76, y 50-84, under the display, next to the RCA jacks | ES8388, 2 x NE5532, MCP6002 and their R / C, all SMD under 2 mm |
-| Bus parts | x 66-82, y 3-21, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 10 k, ladder R14 / R15, C7 / C8, R16 |
+| Bus parts | x 60-82, y 30-46, between the encoder and the display, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 10 k, ladder R14 / R15, C7 / C8, R16 |
+| UI (ICD-2 1.2) | front strip, y 0-30 | TAP / SYNC / AUTO at (16 / 32 / 46, 15), each LED above its button at y = 25 (POWER at (6, 25)), encoder at (70, 20); M3 holes in all four corners; socket pin 1 at y = 10.00 |
 
 - Analog on the rear and right, digital on the left and front. CHAIN / RET / FXOUT run on the bottom layer with a
-  GNDA guard from the jacks to the audio block and to socket pins 1-8, along x about 80 (clear of the encoder pins).
+  GNDA guard from the jacks to the audio block and to socket pins 1-8 (now y 10-19), along x about 80 (encoder switch
+  pins at x = 77, y 17.5-22.5: pass them on the right).
   NT1 and a GNDA area sit at the jacks.
 - **Copy the Pico 2 core-regulator layout exactly** (Raspberry Pi insists); L1 stays on the MCU side, as far from
   the codec as the board allows.
-- The display module covers x 14.5-77.7, y 48.0-84.2 on 7 mm standoffs: parts under it 6 mm high at most. Its
-  front-right standoff H5 at (74.7, 51.0) leaves only about 0.3-0.6 mm between its 5 mm hex and the encoder's
-  nearest pin pad: check in the layout, or turn the hex.
+- The display module covers x 14.5-77.7, y 48.0-84.2 on 7 mm standoffs: parts under it 6 mm high at most. With the
+  encoder at the front (ICD-2 1.2) the standoff H5 no longer crowds it.
 
 ## 11. Firmware notes
 

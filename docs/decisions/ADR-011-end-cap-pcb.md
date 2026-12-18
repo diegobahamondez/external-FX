@@ -17,7 +17,8 @@ The end cap needs only a header and three traces.
 
 ## Decision
 
-Its own 13 x 40 mm bare PCB, no SMD parts, no assembly, ordered with the bricks.
+Its own 13 x 40 mm bare PCB, no SMD parts, no assembly, ordered with the bricks. (13 x 46 mm since ICD-2 1.2, 18 Dec
+2026: the brick connector moved 6.53 mm back.)
 
 ## Consequences
 

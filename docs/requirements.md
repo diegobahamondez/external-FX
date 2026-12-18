@@ -63,7 +63,7 @@ What the system and each board must do, as testable statements. The product need
 
 | ID | Requirement | Ver. | Status | Source |
 | --- | --- | --- | --- | --- |
-| MECH-001 | Bodies and PCBs shall follow ICD-2: effect brick 64 x 100 x 28 mm (PCB 59 x 95), control brick 100 x 100 x 28 (95 x 95), end cap 18 x 100 x 28 (13 x 40). | I | Agreed | [ICD-2](interfaces/ICD-2-brick-mechanics.md) |
+| MECH-001 | Bodies and PCBs shall follow ICD-2: effect brick 64 x 100 x 28 mm (PCB 59 x 95), control brick 100 x 100 x 28 (95 x 95), end cap 18 x 100 x 28 (13 x 46). | I | Agreed | [ICD-2](interfaces/ICD-2-brick-mechanics.md) |
 | MECH-002 | The alignment pegs shall centre a brick before any connector pin touches. | T | Agreed, test OI-2 | ICD-2 4 |
 | MECH-003 | Top-side parts shall be 8.5 mm high at most; below the PCB only 2 mm leads, except the control brick's jacks (12 mm). | I | Agreed | ICD-2 3 |
 | MECH-004 | An effect brick shall have at most 4 pots, 2 DIV buttons and 1 LED, at the ICD-2 positions, controls on the top face. | I | Agreed | ICD-2 4 |

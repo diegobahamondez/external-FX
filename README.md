@@ -18,7 +18,7 @@ Modular effects chain for the X:FX loop of an Allen & Heath Xone:43 mixer (stere
 | --- | --- | --- | --- |
 | Control brick (RP2350B) | `kicad/control` | [design](docs/design/control-brick.md) | Schematic rev 0.4, ERC clean; display as a screwed-down module (ADR-014). Master effect emulated (fits on one core, confirm on a Pico 2). Layout next |
 | Reverb / DSP brick (RP2040 + ES8388) | `kicad/reverb` | [design](docs/design/dsp-brick.md) | Schematic rev 0.2 with the standalone option, ERC clean, design-review fixes applied. Firmware started (`firmware/dsp-brick`, PC-tested). Layout next |
-| End cap | - | [design](docs/design/end-cap.md) | Decided: its own bare through-hole PCB (13 x 40). To draw |
+| End cap | - | [design](docs/design/end-cap.md) | Decided: its own bare through-hole PCB (13 x 46). To draw |
 | Echo / delay bricks (PT2399) | - | [design](docs/design/pt2399-bricks.md) | To redesign from the echo v1 |
 | Echo v1 (PT2399, UNO shield) | `kicad/echo` | `old/docs/echo-v1-uno-stack.md` | Ordered 11 Dec 2026. Bench use, not a brick |
 

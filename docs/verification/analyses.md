@@ -125,9 +125,9 @@ the holes, their diameter (drawn 3.2 mm) and the thickness with a module in hand
   (ICD-2 section 3). Parts under the module 6 mm at most.
 - **Header:** plastic on the control PCB (2.5 mm), short pins through it (1.4 mm below, within the 2 mm rule); the
   module's PCB spans 7.0-8.2 mm, so the pins need more than 6.7 mm above the plastic: a long-pin header, trimmed.
-- **Encoder** at (86, 46): bushing (7 mm) from x = 82.5 and body from x = 80, the module ends at x = 77.7. The
-  front-right standoff H5 at (74.7, 51.0) with a 5 mm hex (2.9 mm to its corners) leaves about 0.3-0.6 mm to the
-  encoder's nearest 2 x 2 mm pin pad (2.5 mm off the shaft): tight, check in the layout.
+- **Encoder** at (70, 20) since ICD-2 1.2 (was (86, 46), where H5's hex came within 0.3-0.6 mm of a pin pad): its
+  footprint courtyard ends at y = 27, well in front of the module (y = 48.0); its switch pads (x = 77, 2 x 2 mm) are
+  5.6 mm from the socket's inner pin pads (x = 84.5).
 - **RCA jacks** (bodies under the PCB from y = 85.5): the rear standoff screws (M2.5 pan head 4.5 mm) reach y = 83.5.
 - **Backlight:** the module feeds its 4 LEDs from VCC through 10 ohm and an S8050. From +3V3, about
   (3.3 V - 0.15 V - 2.85 V) / 10 ohm = 30 mA (20-40 mA with the LEDs' and transistor's spread), against 80 mA typical
