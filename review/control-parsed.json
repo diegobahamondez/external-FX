@@ -1,0 +1,1164 @@
+{
+ "erc": [],
+ "parts": {
+  "A1": {
+   "value": "Arduino Nano (clone, USB-C)",
+   "footprint": "Module:Arduino_Nano",
+   "lib": "MCU_Module:Arduino_Nano_v3.x",
+   "fields": {
+    "MPN": "Arduino Nano v3 compatible (ATmega328P, CH340, USB-C)",
+    "Manufacturer": "generic"
+   },
+   "dnp": false
+  },
+  "C1": {
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C13585",
+    "MPN": "CL31A106KBHNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C2": {
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C13585",
+    "MPN": "CL31A106KBHNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C3": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C4": {
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C15850",
+    "MPN": "CL21A106KAYNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C5": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C6": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C7": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C8": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C9": {
+   "value": "100p",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14858",
+    "MPN": "CL10C101JB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C10": {
+   "value": "100p",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14858",
+    "MPN": "CL10C101JB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C11": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C12": {
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C15850",
+    "MPN": "CL21A106KAYNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C13": {
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C15849",
+    "MPN": "CL10A105KB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C14": {
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C15849",
+    "MPN": "CL10A105KB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C15": {
+   "value": "22n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C21122",
+    "MPN": "CL10B223KB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C16": {
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C15850",
+    "MPN": "CL21A106KAYNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C17": {
+   "value": "33n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C21117",
+    "MPN": "CL10B333KB8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "dnp": false
+  },
+  "C18": {
+   "value": "15n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C1596",
+    "MPN": "0603B153K500NT",
+    "Manufacturer": "FH"
+   },
+   "dnp": false
+  },
+  "C19": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "C20": {
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lib": "Device:C",
+   "fields": {
+    "LCSC": "C14663",
+    "MPN": "CC0603KRX7R9BB104",
+    "Manufacturer": "YAGEO"
+   },
+   "dnp": false
+  },
+  "D1": {
+   "value": "SS14",
+   "footprint": "Diode_SMD:D_SMA",
+   "lib": "Device:D_Schottky",
+   "fields": {
+    "LCSC": "C2480",
+    "MPN": "SS14",
+    "Manufacturer": "MDD"
+   },
+   "dnp": false
+  },
+  "D2": {
+   "value": "POWER",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "lib": "Device:LED",
+   "fields": {
+    "LCSC": "C2297",
+    "MPN": "KT-0805G",
+    "Manufacturer": "KENTO",
+    "Sim.Pins": "1=K 2=A"
+   },
+   "dnp": false
+  },
+  "D3": {
+   "value": "BEAT",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "lib": "Device:LED",
+   "fields": {
+    "LCSC": "C84256",
+    "MPN": "NCD0805R1",
+    "Manufacturer": "Foshan NationStar",
+    "Sim.Pins": "1=K 2=A"
+   },
+   "dnp": false
+  },
+  "D4": {
+   "value": "SYNC",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "lib": "Device:LED",
+   "fields": {
+    "LCSC": "C2296",
+    "MPN": "KT-0805Y",
+    "Manufacturer": "KENTO",
+    "Sim.Pins": "1=K 2=A"
+   },
+   "dnp": false
+  },
+  "D5": {
+   "value": "AUTO",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "lib": "Device:LED",
+   "fields": {
+    "LCSC": "C2297",
+    "MPN": "KT-0805G",
+    "Manufacturer": "KENTO",
+    "Sim.Pins": "1=K 2=A"
+   },
+   "dnp": false
+  },
+  "DS1": {
+   "value": "FJ5461BH",
+   "footprint": "Display_7Segment:CA56-12EWA",
+   "lib": "Display_Character:CA56-12EWA",
+   "fields": {
+    "LCSC": "C38183",
+    "MPN": "FJ5461BH",
+    "Manufacturer": "ZHIHAO"
+   },
+   "dnp": false
+  },
+  "H1": {
+   "value": "M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "lib": "Mechanical:MountingHole",
+   "fields": {},
+   "dnp": false
+  },
+  "H2": {
+   "value": "M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "lib": "Mechanical:MountingHole",
+   "fields": {},
+   "dnp": false
+  },
+  "H3": {
+   "value": "M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "lib": "Mechanical:MountingHole",
+   "fields": {},
+   "dnp": false
+  },
+  "J1": {
+   "value": "DC 12V",
+   "footprint": "fx-parts:BarrelJack_XKB_DC-005-5A-2.0_Horizontal",
+   "lib": "Connector:Barrel_Jack_Switch",
+   "fields": {
+    "LCSC": "C381116",
+    "MPN": "DC-005-5A-2.0",
+    "Manufacturer": "XKB Connectivity"
+   },
+   "dnp": false
+  },
+  "J2": {
+   "value": "BRICK OUT (right, socket)",
+   "footprint": "fx-parts:BrickConn_HCTL_2x13_RA_Socket_RightEdge",
+   "lib": "Connector_Generic:Conn_02x13_Odd_Even",
+   "fields": {
+    "Alt": "Hong Cheng HC-PM254-8.5H-2x13PW (C22373937)",
+    "LCSC": "C2897433",
+    "MPN": "PM254-2-13-W-8.5",
+    "Manufacturer": "HCTL"
+   },
+   "dnp": false
+  },
+  "J3": {
+   "value": "FX IN (mixer send)",
+   "footprint": "fx-parts:Jack_3.5mm_PJ-307_Horizontal",
+   "lib": "fx-parts:PJ-307",
+   "fields": {
+    "MPN": "PJ-307",
+    "Manufacturer": "HOOYA",
+    "LCSC": "C2939173"
+   },
+   "dnp": false
+  },
+  "J4": {
+   "value": "FX OUT (mixer return)",
+   "footprint": "fx-parts:Jack_3.5mm_PJ-307_Horizontal",
+   "lib": "fx-parts:PJ-307",
+   "fields": {
+    "MPN": "PJ-307",
+    "Manufacturer": "HOOYA",
+    "LCSC": "C2939173"
+   },
+   "dnp": false
+  },
+  "NT1": {
+   "value": "GND-GNDA",
+   "footprint": "NetTie:NetTie-2_SMD_Pad2.0mm",
+   "lib": "Device:NetTie_2",
+   "fields": {},
+   "dnp": false
+  },
+  "R1": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R2": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R3": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R4": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R5": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R6": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R7": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R8": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R9": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R10": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R11": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23162",
+    "MPN": "0603WAF4701T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R12": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23162",
+    "MPN": "0603WAF4701T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R13": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R14": {
+   "value": "10",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C22859",
+    "MPN": "0603WAF100JT5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R15": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23162",
+    "MPN": "0603WAF4701T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R16": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C22935",
+    "MPN": "0603WAF1004T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R17": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R18": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R19": {
+   "value": "330",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23138",
+    "MPN": "0603WAF3300T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R20": {
+   "value": "330",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23138",
+    "MPN": "0603WAF3300T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R21": {
+   "value": "330",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C23138",
+    "MPN": "0603WAF3300T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R22": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25803",
+    "MPN": "0603WAF1003T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R23": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25803",
+    "MPN": "0603WAF1003T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R24": {
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25819",
+    "MPN": "0603WAF4702T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R25": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R26": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25804",
+    "MPN": "0603WAF1002T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R27": {
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25819",
+    "MPN": "0603WAF4702T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R28": {
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C25819",
+    "MPN": "0603WAF4702T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "R29": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lib": "Device:R",
+   "fields": {
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "dnp": false
+  },
+  "RV1": {
+   "value": "50k B",
+   "footprint": "fx-parts:Potentiometer_CTR_R0902_Vertical",
+   "lib": "Device:R_Potentiometer",
+   "fields": {
+    "LCSC": "C18213417",
+    "MPN": "R09022N0-FB20B7.0-B503-000",
+    "Manufacturer": "CTR",
+    "Sim.Device": "R",
+    "Sim.Type": "POT",
+    "Sim.Pins": "1=r0 2=wiper 3=r1"
+   },
+   "dnp": false
+  },
+  "SW1": {
+   "value": "TAP",
+   "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+   "lib": "Switch:SW_Push",
+   "fields": {
+    "LCSC": "C318884",
+    "MPN": "TS-1187A-B-A-B",
+    "Manufacturer": "XKB Connectivity"
+   },
+   "dnp": false
+  },
+  "SW2": {
+   "value": "SYNC",
+   "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+   "lib": "Switch:SW_Push",
+   "fields": {
+    "LCSC": "C318884",
+    "MPN": "TS-1187A-B-A-B",
+    "Manufacturer": "XKB Connectivity"
+   },
+   "dnp": false
+  },
+  "SW3": {
+   "value": "AUTO",
+   "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+   "lib": "Switch:SW_Push",
+   "fields": {
+    "LCSC": "C318884",
+    "MPN": "TS-1187A-B-A-B",
+    "Manufacturer": "XKB Connectivity"
+   },
+   "dnp": false
+  },
+  "U1": {
+   "value": "L78M05",
+   "footprint": "Package_TO_SOT_SMD:TO-252-2",
+   "lib": "Regulator_Linear:LM78M05_TO252",
+   "fields": {
+    "LCSC": "C58069",
+    "MPN": "L78M05ABDT-TR",
+    "Manufacturer": "STMicroelectronics"
+   },
+   "dnp": false
+  },
+  "U2": {
+   "value": "TM1637",
+   "footprint": "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm",
+   "lib": "fx-parts:TM1637",
+   "fields": {
+    "MPN": "TM1637(TA2007)",
+    "Manufacturer": "Titan Micro",
+    "LCSC": "C5337160"
+   },
+   "dnp": false
+  },
+  "U3": {
+   "value": "MCP6002",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "lib": "Amplifier_Operational:MCP6002-xSN",
+   "fields": {
+    "LCSC": "C7377",
+    "MPN": "MCP6002T-I/SN",
+    "Manufacturer": "Microchip"
+   },
+   "dnp": false
+  }
+ },
+ "nets": {
+  "+5V": [
+   "C11.1",
+   "C12.1",
+   "C20.1",
+   "C4.1",
+   "C5.1",
+   "R1.1",
+   "R10.1",
+   "R11.1",
+   "R12.1",
+   "R13.1",
+   "R14.1",
+   "R17.1",
+   "R18.2",
+   "R25.1",
+   "RV1.3(3_3)",
+   "U1.3(VO_3)",
+   "U2.16(VDD_16)",
+   "U3.8(V+_8)"
+  ],
+  "+12V": [
+   "A1.30(VIN_30)",
+   "C1.1",
+   "C2.1",
+   "C3.1",
+   "D1.1(K_1)",
+   "J2.11(Pin_11_11)",
+   "J2.12(Pin_12_12)",
+   "U1.1(VI_1)"
+  ],
+  "/+5V_REF": [
+   "J2.14(Pin_14_14)",
+   "R14.2",
+   "R15.1"
+  ],
+  "/BPM_ENV": [
+   "A1.22(A3_22)",
+   "C19.1",
+   "R29.2"
+  ],
+  "/BTN": [
+   "A1.25(A6_25)",
+   "C8.1",
+   "J2.20(Pin_20_20)",
+   "R16.1"
+  ],
+  "/CHAIN_L": [
+   "C13.1",
+   "J2.1(Pin_1_1)",
+   "J3.5(TIP_5)"
+  ],
+  "/CHAIN_R": [
+   "C14.1",
+   "J2.3(Pin_3_3)",
+   "J3.2(RING_2)"
+  ],
+  "/CLK_COUNT": [
+   "A1.8(D5_8)",
+   "J2.19(Pin_19_19)",
+   "R13.2"
+  ],
+  "/DIG1": [
+   "DS1.12(CA1_12)",
+   "U2.15(GRID1_15)"
+  ],
+  "/DIG2": [
+   "DS1.9(CA2_9)",
+   "U2.14(GRID2_14)"
+  ],
+  "/DIG3": [
+   "DS1.8(CA3_8)",
+   "U2.13(GRID3_13)"
+  ],
+  "/DIG4": [
+   "DS1.6(CA4_6)",
+   "U2.12(GRID4_12)"
+  ],
+  "/GRID5": [
+   "D3.2(A_2)",
+   "D4.2(A_2)",
+   "D5.2(A_2)",
+   "U2.11(GRID5_11)"
+  ],
+  "/K1": [
+   "SW2.1(1_1)",
+   "SW3.1(1_1)",
+   "U2.19(K1_19)"
+  ],
+  "/LADDER": [
+   "A1.26(A7_26)",
+   "C7.1",
+   "J2.21(Pin_21_21)",
+   "R15.2"
+  ],
+  "/RET_L": [
+   "J2.5(Pin_5_5)",
+   "J4.5(TIP_5)"
+  ],
+  "/RET_R": [
+   "J2.7(Pin_7_7)",
+   "J4.2(RING_2)"
+  ],
+  "/SCL5": [
+   "A1.24(A5_24)",
+   "J2.17(Pin_17_17)",
+   "R12.2"
+  ],
+  "/SDA5": [
+   "A1.23(A4_23)",
+   "J2.15(Pin_15_15)",
+   "R11.2"
+  ],
+  "/SEG_A": [
+   "DS1.11(a_11)",
+   "R19.2",
+   "SW2.2(2_2)",
+   "U2.2(SEG1_2)"
+  ],
+  "/SEG_B": [
+   "DS1.7(b_7)",
+   "R20.2",
+   "SW3.2(2_2)",
+   "U2.3(SEG2_3)"
+  ],
+  "/SEG_C": [
+   "DS1.4(c_4)",
+   "R21.2",
+   "U2.4(SEG3_4)"
+  ],
+  "/SEG_D": [
+   "DS1.2(d_2)",
+   "U2.5(SEG4_5)"
+  ],
+  "/SEG_DP": [
+   "DS1.3(DPX_3)",
+   "U2.9(SEG8_9)"
+  ],
+  "/SEG_E": [
+   "DS1.1(e_1)",
+   "U2.6(SEG5_6)"
+  ],
+  "/SEG_F": [
+   "DS1.10(f_10)",
+   "U2.7(SEG6_7)"
+  ],
+  "/SEG_G": [
+   "DS1.5(g_5)",
+   "U2.8(SEG7_8)"
+  ],
+  "/SEL1": [
+   "J2.22(Pin_22_22)",
+   "R3.2"
+  ],
+  "/SEL2": [
+   "J2.23(Pin_23_23)",
+   "R4.2"
+  ],
+  "/SEL3": [
+   "J2.24(Pin_24_24)",
+   "R5.2"
+  ],
+  "/SEL4": [
+   "J2.25(Pin_25_25)",
+   "R6.2"
+  ],
+  "/SEL5": [
+   "J2.26(Pin_26_26)",
+   "R7.2"
+  ],
+  "/SYNC_OFF": [
+   "J2.18(Pin_18_18)",
+   "R2.2"
+  ],
+  "/TAP": [
+   "A1.5(D2_5)",
+   "R10.2",
+   "R9.1"
+  ],
+  "/TEMPO": [
+   "A1.19(A0_19)",
+   "C6.1",
+   "R8.2"
+  ],
+  "/TM_CLK": [
+   "A1.11(D8_11)",
+   "C9.2",
+   "R17.2",
+   "U2.18(CLK_18)"
+  ],
+  "/TM_DIO": [
+   "A1.15(D12_15)",
+   "C10.1",
+   "R18.1",
+   "U2.17(DIO_17)"
+  ],
+  "/VREF_BPM": [
+   "C16.1",
+   "R25.2",
+   "R26.1",
+   "U3.3(+_3)"
+  ],
+  "GND": [
+   "A1.29(GND_29)",
+   "A1.4(GND_4)",
+   "C1.2",
+   "C10.2",
+   "C11.2",
+   "C12.2",
+   "C19.2",
+   "C2.2",
+   "C3.2",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "C7.2",
+   "C8.2",
+   "C9.1",
+   "D2.1(K_1)",
+   "J1.2",
+   "J1.3",
+   "J2.10(Pin_10_10)",
+   "J2.13(Pin_13_13)",
+   "J2.16(Pin_16_16)",
+   "J2.9(Pin_9_9)",
+   "NT1.1(1_1)",
+   "R16.2",
+   "RV1.1(1_1)",
+   "SW1.1(1_1)",
+   "U1.2(GND_2)",
+   "U2.1(GND_1)"
+  ],
+  "GNDA": [
+   "C16.2",
+   "C18.2",
+   "C20.2",
+   "J2.2(Pin_2_2)",
+   "J2.4(Pin_4_4)",
+   "J2.6(Pin_6_6)",
+   "J2.8(Pin_8_8)",
+   "J3.1(SLEEVE_1)",
+   "J4.1(SLEEVE_1)",
+   "NT1.2(2_2)",
+   "R26.2",
+   "U3.4(V-_4)"
+  ],
+  "Net-(A1-D4)": [
+   "A1.7(D4_7)",
+   "R2.1"
+  ],
+  "Net-(A1-D6)": [
+   "A1.9(D6_9)",
+   "R3.1"
+  ],
+  "Net-(A1-D7)": [
+   "A1.10(D7_10)",
+   "R4.1"
+  ],
+  "Net-(A1-D9)": [
+   "A1.12(D9_12)",
+   "R5.1"
+  ],
+  "Net-(A1-D10)": [
+   "A1.13(D10_13)",
+   "R6.1"
+  ],
+  "Net-(A1-D11)": [
+   "A1.14(D11_14)",
+   "R7.1"
+  ],
+  "Net-(C13-Pad2)": [
+   "C13.2",
+   "R22.1"
+  ],
+  "Net-(C14-Pad2)": [
+   "C14.2",
+   "R23.1"
+  ],
+  "Net-(C15-Pad2)": [
+   "C15.2",
+   "R24.2",
+   "R27.1",
+   "U3.1"
+  ],
+  "Net-(C17-Pad1)": [
+   "C17.1",
+   "R27.2",
+   "R28.1"
+  ],
+  "Net-(D1-A)": [
+   "D1.2(A_2)",
+   "J1.1"
+  ],
+  "Net-(D2-A)": [
+   "D2.2(A_2)",
+   "R1.2"
+  ],
+  "Net-(D3-K)": [
+   "D3.1(K_1)",
+   "R19.1"
+  ],
+  "Net-(D4-K)": [
+   "D4.1(K_1)",
+   "R20.1"
+  ],
+  "Net-(D5-K)": [
+   "D5.1(K_1)",
+   "R21.1"
+  ],
+  "Net-(R8-Pad1)": [
+   "R8.1",
+   "RV1.2(2_2)"
+  ],
+  "Net-(R9-Pad2)": [
+   "R9.2",
+   "SW1.2(2_2)"
+  ],
+  "Net-(U3A--)": [
+   "C15.1",
+   "R22.2",
+   "R23.2",
+   "R24.1",
+   "U3.2(-_2)"
+  ],
+  "Net-(U3B-+)": [
+   "C18.1",
+   "R28.2",
+   "U3.5(+_5)"
+  ],
+  "Net-(U3B--)": [
+   "C17.2",
+   "R29.1",
+   "U3.6(-_6)",
+   "U3.7"
+  ],
+  "unconnected-(A1-+5V-Pad27)": [
+   "A1.27(+5V_27)"
+  ],
+  "unconnected-(A1-3V3-Pad17)": [
+   "A1.17(3V3_17)"
+  ],
+  "unconnected-(A1-A1-Pad20)": [
+   "A1.20(A1_20)"
+  ],
+  "unconnected-(A1-A2-Pad21)": [
+   "A1.21(A2_21)"
+  ],
+  "unconnected-(A1-AREF-Pad18)": [
+   "A1.18(AREF_18)"
+  ],
+  "unconnected-(A1-D0{slash}RX-Pad2)": [
+   "A1.2(D0/RX_2)"
+  ],
+  "unconnected-(A1-D1{slash}TX-Pad1)": [
+   "A1.1(D1/TX_1)"
+  ],
+  "unconnected-(A1-D3-Pad6)": [
+   "A1.6(D3_6)"
+  ],
+  "unconnected-(A1-D13-Pad16)": [
+   "A1.16(D13_16)"
+  ],
+  "unconnected-(A1-~{RESET}-Pad3)": [
+   "A1.3(~{RESET}_3)"
+  ],
+  "unconnected-(A1-~{RESET}-Pad28)": [
+   "A1.28(~{RESET}_28)"
+  ],
+  "unconnected-(J3-SW3-Pad3)": [
+   "J3.3(SW3_3)"
+  ],
+  "unconnected-(J3-SW4-Pad4)": [
+   "J3.4(SW4_4)"
+  ],
+  "unconnected-(J4-SW3-Pad3)": [
+   "J4.3(SW3_3)"
+  ],
+  "unconnected-(J4-SW4-Pad4)": [
+   "J4.4(SW4_4)"
+  ],
+  "unconnected-(U2-GRID6-Pad10)": [
+   "U2.10(GRID6_10)"
+  ],
+  "unconnected-(U2-K2-Pad20)": [
+   "U2.20(K2_20)"
+  ]
+ }
+}
