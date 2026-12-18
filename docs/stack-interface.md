@@ -372,6 +372,13 @@ TM1637 and its 4-digit display, an **encoder with push** replaces the TEMPO pot,
 
 - HS20HS072RX (LCSC C5329582): 2.0 in IPS, 240 x 320, ST7789, 4-wire SPI, 3.3 V logic, outline 51.8 x 36.2 x
   2.05 mm, visible 40.8 x 30.6 mm (`docs\reference\HS20HS072RX_C5329582.pdf`). Fitted by hand.
+- **Considered (17 Dec 2026)**: the 0.56 in 7-segment display (too little for menus and effect names); HS's 128 x 64
+  monochrome OLED modules at JLCPCB / LCSC with a 4-pin I2C header: 1.3 in SH1106 (C7465997, about 4.8 USD),
+  1.54 in SSD1309 (C7465999, about 6.9 USD, 42.4 x 38 mm, `docs\reference\HS154L03W2C01_C7465999.pdf`) and
+  2.42 in SSD1309 (C7466001 / C7466000, about 13 USD, little stock). Their SCL / SDA are rated 3.3 V max, so a
+  5 V Nano needed level shifters and its 2 KB RAM limited the graphics. With the RP2350B (3.3 V, 520 KB) the 2.0 in
+  colour IPS won: larger, cheaper (3.51 USD) and in stock (4263 on 17 Dec 2026). OLEDs also age with a static
+  BPM shown for hours.
 - J8: Hirose FH34SRJ-12S-0.5SH(50) (C424659, Extended), 12 pins at 0.5 mm, back flip, contacts top and bottom.
   Footprint `fx-parts:Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal` drawn from the Hirose catalog
   (`docs\reference\Hirose_FH34SRJ.pdf`). Panel pin n = J8 pin n.
@@ -417,13 +424,22 @@ TM1637 and its 4-digit display, an **encoder with push** replaces the TEMPO pot,
   12 V / 2. ES8388 in USB mode, I2S master, MCLK 12 MHz from GPIO21, address 0x10, +3.3VA through 10 ohm.
 - The input impedance on RET is 18k and the output 470 ohm: the mixer's return sees the same as from an effect
   brick.
+- Layout: the 33 ohm I2S series resistors go at the end that drives each line: at the codec for BCLK, LRCK and
+  ASDOUT, at the RP2350B for MCLK and DSDIN (as on the reverb, section 6).
 
 ### Power
 
 - DC jack 12 V regulated -> SS14 -> +12V (bricks, NE5532s, L78M05). Never above 12 V.
+- The SS14 carries the whole stack: the control brick about 0.18 A (150 mA through the L78M05 plus the NE5532s)
+  and about 0.1 A per DSP brick, so about 0.7 A with five DSP bricks. Within its 1 A, but about 0.3 W in an SMA
+  package. **SS34** (C8678, Basic, 3 A, same SMA footprint) gives margin at no cost: decide before the order
+  (open item 23).
 - L78M05 -> +5V: bus pull-ups, +5V_REF, POWER LED, display backlight (42 mA) and U2 AMS1117-3.3 -> +3V3 (RP2350B,
   flash, codec digital, display logic, MCP6002, LEDs; about 100 mA, estimated). About 150 mA on +5V:
   (11.6 V - 5 V) x 0.15 A = 1.0 W in the L78M05: generous copper under its tab, or a buck converter (open item).
+- The AMS1117-3.3 has only ceramic capacitors on its output (10 uF + 100 nF), as on the reverb brick. Its datasheet
+  is written for tantalum (ESR for stability); ceramics usually work with this part but check for oscillation on
+  the first boards (open item 24).
 - GND and GNDA joined once, at NT1 at the jacks (section 2).
 
 ### BPM detection (on the control brick)
@@ -480,7 +496,8 @@ netlist `kicad\reverb\reverb.net`).
   sees 20 k DC load more.
 - **ES8388** (datasheet rev 5.0): USB mode, codec as I2S master, MCLK 12 MHz from the RP2040's GPOUT0 (its crystal),
   fs = 48 kHz = MCLK / 250. BCLK = MCLK / 5 = 2.4 MHz, set by the firmware (register 8; the automatic setting would give BCLK = MCLK = 12 MHz, too fast for a PIO slave). One LRCK for ADC and DAC. 33 ohm series resistors on MCLK, BCLK, LRCK,
-  DSDIN, ASDOUT. I2C address 0x10 (CE low) on the RP2040's own I2C1 (GP2 / GP3, 2.2k pull-ups). DVDD / PVDD from
+  DSDIN, ASDOUT, each placed at the end that drives its line (layout): at the codec for BCLK, LRCK and ASDOUT (the codec
+  is the I2S master), at the RP2040 for MCLK and DSDIN. I2C address 0x10 (CE low) on the RP2040's own I2C1 (GP2 / GP3, 2.2k pull-ups). DVDD / PVDD from
   +3V3, AVDD / HPVDD from +3.3VA (10 ohm + 10 uF). VREF, ADCVREF, VMID 10 uF each. LIN2 / RIN2 / LOUT2 / ROUT2 unused.
 - **RP2040** (Raspberry Pi hardware design rules): 12 MHz crystal X322512MSB4SI (20 pF load: 33 pF caps, 1k on
   XOUT), W25Q128JVSIQ 16 MB flash (JLCPCB Basic: no loading fee; replaces the W25Q16), core 1.1 V from its own
@@ -500,7 +517,8 @@ netlist `kicad\reverb\reverb.net`).
 | GP1, GP7-GP11, GP14-GP17, GP23, GP24 | free; USB pins unused |
 
 - **Power**: VIN -> L78M05 -> AMS1117-3.3. Load about 80 mA at most: L78M05 about 0.5 W (copper under its tab),
-  AMS1117 0.14 W. NE5532s on VIN.
+  AMS1117 0.14 W. NE5532s on VIN. The AMS1117 has only ceramic output capacitors: check its stability on the first
+  boards (open item 24).
 - **Ground**: GNDA (audio, codec analog, op-amps, VBIAS) and GND (digital) joined at one point, NT1, under the codec.
 - **Brick connector**: J1 header (left), J2 socket (right), every bus line passed through, SEL shifted, own SEL1 to GP6.
   R10 / R11 1k on the ladder (position count). DIV buttons SW1 / SW2 are NOT on BTN (changed 16 Dec 2026): they go
@@ -606,7 +624,7 @@ Part choices that follow from these rules (status in the JLCPCB library read 16 
 | Function | Basic choice | Extended alternative and why it would be worth 3.07 USD |
 | --- | --- | --- |
 | 5 V regulators | L78M05 TO-252 (C58069), Basic | |
-| Reverse polarity | SS14 (C2480), Basic | |
+| Reverse polarity | SS14 (C2480), Basic; SS34 (C8678, Basic, 3 A, same SMA footprint) for the control brick, open item 23 | |
 | BPM detector op-amp (3.3 V since 17 Dec 2026) | MCP6002 (C7377), Preferred Extended (no fee): rail-to-rail in and out, 1.8-6 V, one package | |
 | Control brick: processor (17 Dec 2026) | | RP2350B (C42415655), Extended: 48 GPIO, M33 with DSP / FPU for the master effect |
 | Control brick: RP2350 core inductor | | Abracon AOTA-B201610S3R3-101-T (C42411119), Extended: the part Raspberry Pi specifies (polarity marked) |
@@ -683,6 +701,10 @@ board with 48 GPIO, with the same Pico SDK / Arduino-Pico core:
 9. Footprints: CTR R0902, both HCTL brick connectors (header on the left edge, socket on the right edge, pin
    numbering of section 1a) and the PJ-307 jack are drawn in
    `kicad\lib\fx-parts.pretty` (16 Dec 2026), with the ES8388, TM1637 and PJ-307 symbols in `fx-parts.kicad_sym`.
+   Added 16-17 Dec 2026, drawn from their datasheets: `Jack_RCA_SameSky_RCJ-01_Horizontal` (RCJ-01 rev 1.06),
+   `Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal` (Hirose catalog Nov 2018 p.4) and
+   `L_Abracon_AOTA-B201610S` (Abracon rev A); symbols `RCA_Jack` and `Arduino_Nano_5V_in` (the latter unused since
+   the RP2350B). They load in KiCad; they have not been through a board design-rules check yet (first layout).
    Still to draw: the brick board outlines with their keep-outs (with the first layout).
 10. Layouts of the reverb and control bricks; firmware (RP2350B control brick, RP2040 DSP brick) and their I2C messages.
 11. Socket second source Hong Cheng HC-PM254-8.5H-2x13PW (C22373937): check its drawing (row positions, body
@@ -722,6 +744,10 @@ board with 48 GPIO, with the same Pico SDK / Arduino-Pico core:
     if it runs hot, a 12 V -> 5 V buck (Basic part, layout away from the audio) instead.
 22. RP2350B: crystal start-up with the X322512MSB4SI / 33 pF (Raspberry Pi recommends the ABM8-272-T3 / 15 pF), and
     the GPIO current from the 5 V pull-ups during power-up (section 5).
+23. Control brick reverse-polarity diode: SS14 (1 A) or SS34 (C8678, Basic, 3 A, same footprint) for about 0.7 A
+    with five DSP bricks (section 5, Power). Decide before the order.
+24. AMS1117-3.3 on both DSP brick and control brick with ceramic output capacitors only: check for oscillation on
+    the first boards (scope on +3V3); add a small tantalum or series resistance if it rings.
 
 ## Appendix: echo v1 as built (UNO stack, ordered 11 Dec 2026)
 

@@ -29,3 +29,10 @@ kicad/reverb/simulation/engine/ir_*.f32
 
 # Local helper packages (PDF rendering for datasheets)
 .tools/
+
+# Firmware build output (CMake and the host tests)
+firmware/**/build/
+firmware/**/build-host/
+firmware/**/sim/demos/
+firmware/**/build-emu/
+firmware/**/build*-log.txt
