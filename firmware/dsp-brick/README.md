@@ -1,6 +1,6 @@
 # DSP brick firmware (RP2040 + ES8388)
 
-Firmware for the reverb / DSP brick, `kicad/reverb` (schematic rev 0.2), to `docs/stack-interface.md` 6 and 6a.
+Firmware for the reverb / DSP brick, `kicad/reverb` (schematic rev 0.2), to `docs/design/dsp-brick.md`.
 C, Raspberry Pi Pico SDK 2.1.1 or later. One firmware holds every effect.
 
 State on 16 Dec 2026: written and tested on the PC only (no board yet). The audio code is checked against the
@@ -17,7 +17,7 @@ toolchain or run.
 | Both, short | variant: plate / hall, stereo / ping-pong |
 | Both, hold 2 s | effect select: DIV- / DIV+ step, a 2 s pause confirms. Wet fades out and in, choice saved in flash |
 | LED | N blinks = effect N at power-up, while selecting and after a change; then on (gaps at the tempo when synced); fast blink = codec or audio clock missing |
-| Stack bus | I2C slave, address assignment through SEL1: `firmware/dsp-brick/PROTOCOL.md` (proposed) |
+| Stack bus | I2C slave, address assignment through SEL1: `docs/interfaces/ICD-3-dsp-brick-i2c.md` (proposed) |
 | Standalone | everything above works with no control brick |
 
 ## How it is built
@@ -97,8 +97,8 @@ inside a model of the board; `sim/render_demos.py` renders WAV demos. See `firmw
 2. Polarity and level: the wet should add in phase (the two analog inversions cancel, `dsp/fx_engine.c`).
 3. Core 1 load on the UART for the hall (expected about 55 %); no overruns.
 4. Save a setting with audio running: no dropout (proves core 1 is RAM-only, `src/settings.c`).
-5. Measure the ADC -> DAC latency (open item 15 of the stack interface).
-6. Address assignment with the Nano, once its firmware exists.
+5. Measure the ADC -> DAC latency (OI-15 in `docs/open-items.md`).
+6. Address assignment with the control brick (RP2350B), once its firmware exists.
 
 Known limits: the idle noise floor (above); TONE / DECAY / knob 4 have no panel labels yet; the LED's tempo
 flash follows the rate, not the beat phase.

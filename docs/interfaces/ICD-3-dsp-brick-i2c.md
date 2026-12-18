@@ -1,8 +1,13 @@
-# DSP brick: I2C protocol (proposed 16 Dec 2026)
+# ICD-3: DSP brick I2C protocol
 
-How the control brick (Nano, I2C master, 100 kHz, 5 V pull-ups) talks to a DSP brick (RP2040, I2C slave behind
-BSS138 level shifters). Proposed with the first firmware; to be confirmed when the Nano firmware is written,
-then copied into `docs/stack-interface.md` 6a as decided. Implementation: `firmware/dsp-brick/src/stack_i2c.c`.
+| Doc | Revision | Status | Date |
+| --- | --- | --- | --- |
+| ICD-3 | 0.2 | **Proposed** (confirm with the control brick firmware, OI-15) | 18 Dec 2026 |
+
+How the control brick (RP2350B, I2C master, 100 kHz, 5 V pull-ups, [ICD-1](ICD-1-brick-connector.md)) talks to a
+DSP brick (RP2040, I2C slave behind BSS138 level shifters). Implementation on the DSP brick:
+`firmware/dsp-brick/src/stack_i2c.c`. Moved here from `firmware/dsp-brick/PROTOCOL.md` on 18 Dec 2026; the
+register map is unchanged.
 
 ## Rules
 
@@ -47,7 +52,7 @@ before it answers (codec start-up): retry the whole sequence for 1 s.
 | 0x2F | W | new address 0x31-0x35, accepted only while this brick's SEL1 is high and it has no address yet |
 
 The text registers use characters a 7-segment display can show (`t` = triplet, `d` = dotted, `-` as the
-fraction bar). The control brick shows them for about 1 s after an event, and the effect name while selecting.
+fraction bar); chosen for the earlier 7-segment display, they show as they are on the IPS display. The control brick shows them for about 1 s after an event, and the effect name while selecting.
 
 ## Divisions
 
@@ -73,6 +78,5 @@ Divisions other than FREE only act while a tempo is set and followed; otherwise 
 ## Timing notes
 
 - Saving a setting to flash pauses the brick's core 0 for about 50 ms, 3 s after the last change; an I2C
-  transaction in that window is clock-stretched. Use the Wire library's timeout (`Wire.setWireTimeout`), 100 ms
-  or more.
+  transaction in that window is clock-stretched. The master's I2C timeout must be 100 ms or more.
 - Changing effect or variant fades the wet out and in (about 0.15 s); the registers update when it is done.

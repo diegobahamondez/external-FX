@@ -1,5 +1,7 @@
 # Enclosure plan: three ways to case the effects in print
 
+> **Archived record** (moved here on 18 Dec 2026, content unchanged). The decision it led to is [ADR-001](../ADR-001-bricks-enclosure.md). References to `stack-interface.md` sections are mapped in `docs/stack-interface.md`; anything about an Arduino Nano was superseded by ADR-008.
+
 **Decided 16 Dec 2026: plan B, bricks**, with an Arduino Nano on the control brick and at most 4 pots per effect brick.
 The standard is written in `docs\stack-interface.md` (the contract); this file keeps the comparison that led to it.
 Pictures: `docs\enclosure-3-plans.png` (the three cases), `docs\enclosure-3-plans-wiring.png` (how each is wired),

@@ -1,0 +1,54 @@
+# Changelog
+
+Dated changes to the design and its documents, newest first. Decisions with alternatives have an ADR; this file
+records what changed and where. Board revisions: **Rev A** = the first JLCPCB order of a board (tag it in git).
+
+## 18 Dec 2026
+
+- **Documentation restructured** to requirements / interfaces / design / decisions / verification. Nothing was
+  dropped: `docs/stack-interface.md` is now a map from its old sections to the new files; its full text as of
+  this date is kept in `old/docs/stack-interface_2026-12-18.md`. The echo v1 UNO-stack appendix moved to
+  `old/docs/echo-v1-uno-stack.md`, `docs/enclosure-plan.md` and `docs/connector-research.md` to
+  `docs/decisions/attachments/`, `firmware/dsp-brick/PROTOCOL.md` to `docs/interfaces/ICD-3-dsp-brick-i2c.md`,
+  `docs/bench-and-tail` into `docs/verification/analyses.md`, `docs/control-panel-plan.png` (UNO-era) to `old/docs`.
+- New: ICD-4 mixer interface (Xone:43 X:FX behaviour from its user guide); loop-gain analysis (about -0.22 dB per
+  brick joint); requirement AUD-005 and open items OI-25 to OI-29.
+- Clarified: TS-1187A switches and 0805 LEDs are SMD and assembled by JLCPCB (the old hand-soldered list named
+  them). ICD-3 no longer refers to the Arduino Nano.
+- End cap: its own bare through-hole PCB in the same cart, no break-off or V-cut ([ADR-011](decisions/ADR-011-end-cap-pcb.md)).
+
+## 17 Dec 2026
+
+- Control brick redesigned ([ADR-008](decisions/ADR-008-control-brick-rp2350b.md)): RP2350B instead of the Arduino
+  Nano; 2.0 in IPS display instead of the TM1637 ([ADR-009](decisions/ADR-009-display.md)); encoder with push
+  instead of the TEMPO pot; ES8388 master effect between RET and FX OUT. Schematic rev 0.3, ERC clean.
+- BPM detector moved to +3V3; ladder sense resistor fed from +3V3 (the RP2350B's ADC reference).
+- Four RCA jacks under the PCB at the rear wall, DC jack to the left wall ([ADR-010](decisions/ADR-010-control-brick-jacks.md)).
+- Display ZIF J8 moved left of the panel (tail leaves a short edge).
+- Master effect emulated: hall reverb 41-55 % of one core; `firmware/bench-pico2` fixed for the RP2350's software
+  spinlocks.
+
+## 16 Dec 2026
+
+- Bricks chosen over a tower or a dock ([ADR-001](decisions/ADR-001-bricks-enclosure.md)); brick standard v0.1,
+  then v0.2.
+- Brick connector 2x13; genders swapped to header left, socket right, alignment pegs added, no hot-plugging
+  ([ADR-002](decisions/ADR-002-brick-connector.md)).
+- Every board standalone or brick ([ADR-003](decisions/ADR-003-standalone.md)); SEL lines and ladder
+  ([ADR-004](decisions/ADR-004-position-sel-and-ladder.md)); one ground join per brick ([ADR-006](decisions/ADR-006-grounds.md)).
+- Reverb brick: RP2040 + ES8388, then a reprogrammable DSP brick, SWD only ([ADR-007](decisions/ADR-007-dsp-brick-rp2040.md));
+  schematic with the standalone option, ERC clean. Design review: codec divider to GNDA (L-R crosstalk), wet input
+  10 k (x 2.2) instead of 22 k, BTN filter 10 nF, ratiometric ladder.
+- Control brick audio jacks changed to four RCA ([ADR-010](decisions/ADR-010-control-brick-jacks.md)).
+- Panel pots: CTR linear, Bourns log ([ADR-013](decisions/ADR-013-panel-pots.md)). JLCPCB rules
+  ([ADR-012](decisions/ADR-012-manufacturing-jlcpcb.md)).
+- DSP brick firmware started (`firmware/dsp-brick`), tested on the PC.
+
+## 13-14 Dec 2026
+
+- Superseded files moved to `old/` (see `old/README.md`). Echo v1 UNO-stack interface written (now
+  `old/docs/echo-v1-uno-stack.md`).
+
+## 11 Dec 2026
+
+- Echo v1 (PT2399, UNO shield) ordered. Bench use only; not a brick.

@@ -1,5 +1,5 @@
 // DSP brick: I2C slave on the stack bus (I2C0, GP4 / GP5 through the BSS138 level shifters).
-// Register map and the address-assignment sequence: firmware/dsp-brick/PROTOCOL.md (proposed 16 Dec 2026).
+// Register map and the address-assignment sequence: docs/interfaces/ICD-3-dsp-brick-i2c.md (proposed 16 Dec 2026).
 
 #ifndef STACK_I2C_H
 #define STACK_I2C_H

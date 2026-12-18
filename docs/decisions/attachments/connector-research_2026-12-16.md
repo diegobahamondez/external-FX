@@ -1,5 +1,7 @@
 # Brick connector research (16 Dec 2026)
 
+> **Archived record** (moved here on 18 Dec 2026, content unchanged). The decision it led to is [ADR-002](../ADR-002-brick-connector.md). References to `stack-interface.md` sections are mapped in `docs/stack-interface.md`; anything about an Arduino Nano was superseded by ADR-008.
+
 Question: can line-level audio go through the 2x13 2.54 mm brick connector, and is there something better?
 
 ## 1. Audio through the current HCTL 2x13 header/socket — OK

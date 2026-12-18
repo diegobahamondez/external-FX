@@ -1,0 +1,119 @@
+# ICD-2: Brick mechanics (brick standard v0.2)
+
+| Doc | Revision | Status | Date |
+| --- | --- | --- | --- |
+| ICD-2 | 1.0 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+
+Sizes, heights and positions every board and every printed body must respect. Drawing: `docs/brick-standard.png`,
+drawn by `docs/tools/draw_brick_standard.py` from these numbers. Derived from the CTR R0902 pot drawing
+(`docs/reference/CTR_R0902_C18213417.pdf`) and the HCTL connector pair
+(`docs/reference/HCTL_PZ254-2-13-W-8.5_C2894993.pdf`, `docs/reference/HCTL_PM254-2-13-W-8.5_C2897433.pdf`).
+Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../decisions/ADR-002-brick-connector.md).
+
+## 1. Coordinates
+
+- **PCB coordinates:** mm, origin at the PCB's front-left corner, x to the right, y towards the rear. In KiCad,
+  draw the front edge at the bottom.
+- **Heights z:** from the bottom of the body.
+
+## 2. The stack
+
+- From left to right: **control brick**, up to 5 **effect bricks** in any order, **end cap**. Effect order = brick
+  order. Adding an effect: unclip the end cap, push the brick on, clip the end cap back.
+
+| Body | Outside (W x D x H) | PCB |
+| --- | --- | --- |
+| Effect brick | 64 x 100 x 28 mm | 59 x 95 mm |
+| Control brick | 100 x 100 x 28 mm | 95 x 95 mm |
+| End cap | 18 x 100 x 28 mm | 13 x 40 mm |
+
+- Full stack with 5 bricks: 100 + 5 x 64 + 18 = 438 mm wide.
+- Knobs and buttons on the top face, like the mixer's. No cables between bricks; no jack on an effect brick in a
+  stack.
+- Bricks align on two printed pegs that engage before the pins touch, and lock with a clip under the base.
+- Printed in PETG. Every part fits any common printer bed. Walls and floor 2.0 mm, PCB 0.5 mm from the walls.
+
+## 3. Heights (every brick)
+
+| Level | z (mm) | Why |
+| --- | --- | --- |
+| floor top | 2.0 | 2 mm printed floor |
+| PCB bottom | 14.9 | 12.9 mm free below: the control brick's RCA and DC jacks |
+| PCB top | 16.5 | same in every brick, so the side connectors line up |
+| brick connector pins | 17.77 / 20.31 | HCTL rows 1.27 / 3.81 above the PCB |
+| panel underside | 26.0 | 9.5 above the PCB |
+| panel top | 28.0 | 2 mm panel; the pot's bushing (11.5 above the PCB) ends flush with it and centres the pot |
+| pot shaft tip | 36.5 | 8.5 mm of shaft above the panel, 7 mm of it flatted: knobs with a bore of 8 mm or less |
+
+- Parts on the PCB's top side: **8.5 mm high at most** (1 mm under the panel). Electrolytics 6.3 x 5.4 mm fit.
+- Below the PCB: only through-hole leads (2 mm max), except on the control brick (DC jack and four RCA jacks,
+  12 mm max; the RCA jacks are 12.0 mm tall, 0.9 mm above the floor).
+
+## 4. Effect brick (PCB 59 x 95)
+
+| Item | Position (x, y) | Part |
+| --- | --- | --- |
+| Knob 1 / knob 2 (rear row) | (16, 73.5) / (43, 73.5) | CTR R0902 or Bourns PTV09A-4, pins towards the front (7 mm), pin 1 = CCW end |
+| Knob 3 / knob 4 (front row) | (16, 45.5) / (43, 45.5) | same |
+| DIV- / DIV+ | (16, 15.5) / (43, 15.5) | TS-1187A-B-A-B (C318884, Basic, SMD 5.1 x 5.1 mm) under a printed cap |
+| LED | (29.5, 15.5) | 0805 SMD (Basic) under a clear printed light pipe |
+| Mounting holes | (29.5, 5), (4, 91), (55, 91) | M3, 3.2 mm, keep 7 mm diameter clear; printed bosses with heat-set inserts |
+| Brick connector, left | header, rows at x = 2.16 / 4.70, y = 3.47 + 2.54 n | body overhangs the PCB edge by 2.2 mm into the wall, pins stand 5.7 mm out of the wall |
+| Brick connector, right | socket, rows at x = 59 - 7.96 / 59 - 10.50, same y | body overhangs by 2.2 mm into the wall |
+| Alignment pegs | left wall (header side): 2 pegs, 3 mm diameter, standing **7.5 mm** out of the wall with a 1 mm chamfer; right wall: 2 holes 3.3 mm, 9 mm deep in a printed boss; rear half (y about 60 and 85), **z = 8** (under the PCB) | printed |
+
+- The pegs are 1.8 mm longer than the pins: they centre the brick before any pin touches (no offset-by-one mate)
+  and protect the pins when a brick is set down. Keep x 52-59 under the PCB free at y 55-90 for the hole bosses
+  (control brick: x 88-95).
+- Connector faces sit 0.3 mm behind the outer wall surface: the walls touch first, the pins engage 5.4 mm.
+- The connector occupies y 2.0-35.4 on both edges. Keep the left 6 mm and the right 12 mm of the PCB clear of other
+  parts along that span.
+- Knob pitch 27 mm across, 28 mm between rows, 15 mm knobs. Unused knob positions stay empty (panel without a hole).
+- **At most 4 pots, 2 DIV buttons and 1 LED** per effect brick. An effect needing more gets a shift function on its
+  DIV buttons, not a wider brick.
+- Free for the circuit: the rest of the PCB, about 5600 mm2 minus the keep-outs.
+
+## 5. Control brick (PCB 95 x 95)
+
+Positions to refine within 5 mm on its layout. Placement concept: `docs/control-brick-layout-concept.png` (drawn by
+`docs/tools/draw_control_brick_concept.py`). One job per wall: **rear** = four RCA jacks and the SWD header behind
+a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
+
+| Item | Position (x, y) |
+| --- | --- |
+| TAP (12 mm cap) / SYNC / AUTO | (18, 16) / (42, 16) / (60, 16) |
+| LEDs BEAT / SYNC / AUTO / POWER | (18, 28) / (42, 25) / (60, 25) / (76, 25) |
+| Display 2.0 in IPS (51.8 x 36.2 x 2.05 mm) in a lid pocket | centre (50, 66): x 24-76, y 48-84; window about 42.8 x 32.6 |
+| Display ZIF J8 (tail leaves the panel's left short edge) | about (7-10, 66), mouth towards the panel (+x), pin 1 to the rear; mouth 11-16 mm left of the glass edge |
+| Encoder (EC11E, push) | (86, 46) |
+| FX IN L / FX IN R / FX OUT L / FX OUT R: RCA jacks under the PCB, rear wall | x = 35 / 49 / 64 / 78, leg row at y = 92.5, bodies y 85.5-92.5, barrels 5 mm past the PCB edge |
+| SWD header J7 (right angle), rear wall behind a slot | about x 16, y 92 |
+| DC jack (DC-005, about 9 x 11 x 14 mm, to confirm), under the PCB, left wall | centre y = 30 (body x 0-14, y 25.5-34.5) |
+| Mounting holes | (4, 91), (91, 91), (47.5, 5) |
+| Brick connector (socket only) | right edge, as on the effect brick |
+
+- RCA jacks: body 11.0 W x 12.0 H x 14.5 D, jack centre 6.6 mm from the board: too tall for the 9.5 mm above the
+  PCB, so they hang under it (footprint on the B side); jack centre at z = 8.3 mm. The rear wall needs a recess
+  around each barrel (about 2.5 mm stands out of the 2 mm wall otherwise, too little for a plug's outer sleeve).
+- Display mounting: a pocket in the lid's underside (panel outline + 0.25 mm), a window about 42.8 x 32.6 mm with a
+  1 mm lip, the panel pressed against the lip by a 1 mm foam pad on a printed cradle (about 7 mm) standing on a few
+  small posts between the audio parts. The pocket has a slot on the left short edge for the tail; the cradle leaves
+  the bend free.
+- Encoder bushing stands higher above the PCB than the pot's 11.5 mm: check against the panel (OI-20).
+
+## 6. End cap (PCB 13 x 40)
+
+- J1 brick connector header on the left edge, as on an effect brick, with the 2 alignment pegs on the body's left
+  wall.
+- The strip x 6-13 beside the connector keep-out is free for mounting. Proposal: two M2.5 holes at about
+  (9.5, 10) and (9.5, 28), or printed posts and a clip (to settle on its layout).
+- Silkscreen "END CAP", the revision and the order-number location.
+
+## 7. Standalone case variant
+
+- A standalone effect brick uses a body variant with 3 rear-wall openings (FX IN, FX OUT, DC; same parametric body,
+  openings on) and a **printed left-wall cover** that clips onto the 2 pegs. The cover is required when the header is
+  fitted (+12 V on its pins).
+- Standalone parts on an effect brick PCB: FX IN / FX OUT 3.5 mm jacks at the rear edge, x = 18 / 31 (13 mm pitch,
+  12 mm wide jacks), between the rear M3 holes and behind the rear pots (y 81-95; check the pot body at layout).
+  DC jack under the PCB at the rear edge, x = 44 (12.9 mm free below, clear of the peg bosses at x 52-59).
