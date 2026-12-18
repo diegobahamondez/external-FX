@@ -16,6 +16,11 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
   added. Control PCB started (`kicad/control/control.kicad_pcb`): outline, all footprints, the fixed parts placed.
   OI-33 opened (effect-brick front knob against the socket). DC jack 5 mm back (centre y = 35): its pins 7 mm from
   the LED row instead of 2 mm.
+- **Control-brick firmware 0.1** (`firmware/control-brick`, [design](design/control-firmware.md)): core 1 runs the
+  master effect (ECHO, FILTER sweep, beat REPEAT, REVERB) on the DSP brick's engine; core 0 the BPM detector, tap /
+  nudge tempo, bus master (ICD-3 address assignment, PT2399 delay servo on CLK_COUNT, BTN ladder), display and
+  menus. Builds for the RP2350B; host tests pass; not on hardware. CTL-004 reworded to a one-octave detect range
+  (still Proposed). OI-31 (CLK_COUNT pull-up speed) and OI-32 (ICD-3 effect count) opened.
 - Shared DSP code: `dsp/fx_engine.c` takes its core lock with the SDK's `spin_*_unsafe()` calls (works with the
   RP2350's software spinlocks); the note divisions moved from `dsp/fx_table.c` to `dsp/fx_common.c` so each
   firmware lists its own effects. The DSP brick firmware now builds with the Arm toolchain too.

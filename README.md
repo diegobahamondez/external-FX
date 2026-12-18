@@ -16,7 +16,7 @@ Modular effects chain for the X:FX loop of an Allen & Heath Xone:43 mixer (stere
 
 | Board | Folder | Design | State on 18 Dec 2026 |
 | --- | --- | --- | --- |
-| Control brick (RP2350B) | `kicad/control` | [design](docs/design/control-brick.md) | Schematic rev 0.5, ERC clean; display as a screwed-down module (ADR-014). Master effect emulated (fits on one core, confirm on a Pico 2). Layout next |
+| Control brick (RP2350B) | `kicad/control` | [design](docs/design/control-brick.md), [firmware](docs/design/control-firmware.md) | Schematic rev 0.5, ERC clean; display as a screwed-down module (ADR-014). Firmware 0.1 (`firmware/control-brick`): builds, host-tested, not on hardware yet. Layout next |
 | Reverb / DSP brick (RP2040 + ES8388) | `kicad/reverb` | [design](docs/design/dsp-brick.md) | Schematic rev 0.2 with the standalone option, ERC clean, design-review fixes applied. Firmware started (`firmware/dsp-brick`, PC-tested). Layout next |
 | End cap | - | [design](docs/design/end-cap.md) | Decided: its own bare through-hole PCB (13 x 46). To draw |
 | Echo / delay bricks (PT2399) | - | [design](docs/design/pt2399-bricks.md) | To redesign from the echo v1 |
@@ -31,7 +31,7 @@ What is still open before the order: [docs/open-items.md](docs/open-items.md).
 | `docs` | Requirements, interfaces, board designs, decisions, verification, manufacturing. `docs/reference` holds datasheets and saved pages and is not in git |
 | `kicad/lib` | Symbols and footprints shared by all boards |
 | `kicad/echo`, `kicad/delay`, `kicad/reverb`, `kicad/control` | One folder per board |
-| `firmware` | `firmware/dsp-brick`: RP2040 firmware of the DSP brick (Pico SDK). `firmware/bench-pico2`: master-effect benchmark for the RP2350. Control-brick firmware still to write |
+| `firmware` | `firmware/control-brick`: RP2350B firmware of the control brick. `firmware/dsp-brick`: RP2040 firmware of the DSP brick (its `dsp/` code is shared). `firmware/bench-pico2`: master-effect benchmark for the RP2350. All Pico SDK |
 | `old` | Superseded designs and documents, see `old/README.md` |
 
 ## Shared library

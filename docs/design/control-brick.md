@@ -221,7 +221,9 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 
 ## 11. Firmware notes
 
-- To write: `firmware` has no control-brick code yet (OI-10). Prototype on a Pico 2 ([test plan](../verification/test-plan.md#1-prototyping-with-a-raspberry-pi-pico-2)).
+- The firmware has its own design description: [control-firmware.md](control-firmware.md), code in
+  `firmware/control-brick`. Prototype on an RP2350B board (a Pico 2 lacks GPIO30-47,
+  [test plan](../verification/test-plan.md#1-prototyping-with-a-raspberry-pi-pico-2)).
 
 ## 12. Parts that need attention
 

@@ -19,7 +19,7 @@ first boards; *Later* = after v1.
 | OI-4 | end cap | Draw the end cap with its mounting; read the small-board charge in the JLCPCB calculator | Order | [design](design/end-cap.md) |
 | OI-33 | effect bricks | Brick connector moved back (ICD-2 1.2, pin 1 at y = 10.00): check the front-right knob (43, 45.5) pot body and pins against the socket's inner pin row (x = 48.5, up to y = 40.48) on the first effect-brick layout | Layout | [ICD-2 4](interfaces/ICD-2-brick-mechanics.md#4-effect-brick-pcb-59-x-95) |
 | OI-9 | all | Footprints drawn from datasheets (CTR R0902, both HCTL connectors, PJ-307, RCJ-01, AOTA inductor) load in KiCad but have not been through a board DRC; the brick board outlines with their keep-outs are still to draw | Layout | [ICD-2](interfaces/ICD-2-brick-mechanics.md) |
-| OI-10 | control, DSP | Layouts of the control and DSP bricks; control-brick firmware (RP2350B) | Layout | [control](design/control-brick.md), [DSP](design/dsp-brick.md) |
+| OI-10 | control, DSP | Layouts of the control and DSP bricks (control-brick firmware 0.1 written: [control-firmware](design/control-firmware.md)) | Layout | [control](design/control-brick.md), [DSP](design/dsp-brick.md) |
 | OI-12 | DSP | Standalone jacks at x = 18 / 31 behind the rear pots: clearance to the pot bodies (about 2 mm on paper); DC jack at x = 44 against the peg bosses | Layout | [DSP design 9](design/dsp-brick.md#9-layout-constraints) |
 | OI-20 | control | Encoder EC11E bushing stands higher than the pot's 11.5 mm: lower it in a PCB cut-out, a shorter-bushing variant, or accept a few mm above the panel | Layout | [ICD-2 5](interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95) |
 | OI-23 | control | Input diode SS14 (1 A) or SS34 (C8678, Basic, 3 A, same footprint) for about 0.7 A with five DSP bricks | Order | PWR-005 |
@@ -43,6 +43,7 @@ first boards; *Later* = after v1.
 | OI-21 | control | L78M05 dissipates about 0.73 W at about 110 mA (estimate): measure; if hot, a 12 V -> 5 V buck (Basic part, away from the audio) | Bring-up | [analyses 5](verification/analyses.md#5-power) |
 | OI-22 | control | Crystal start-up with X322512MSB4SI / 33 pF (Raspberry Pi recommends ABM8-272-T3 / 15 pF); GPIO current from the 5 V pull-ups during power-up | Bring-up | [control design 2](design/control-brick.md#2-processor-rp2350b-u8) |
 | OI-31 | control, PT | CLK_COUNT edges with R13 2.2 k: scope the line at the control brick with a PT2399 brick at its shortest delay and a full stack (rising edge well inside the 0.36 us high time); count matches the clock | Bring-up | [firmware 3](design/control-firmware.md#3-bus-master-bus-004-bus-005-ctl-003) |
+| OI-32 | control, DSP | ICD-3 has no effect count: propose register 0x0B = number of effects (ICD-3 0.3) for the control brick's Bricks menu; confirm TAP / encoder switching AUTO off on the panel | Bring-up | [firmware 8](design/control-firmware.md#8-open-points) |
 | OI-24 | control, DSP | AMS1117-3.3 with ceramic output capacitors only: scope +3V3 for oscillation; add a small tantalum or series resistance if it rings | Bring-up | [test plan 3.2](verification/test-plan.md#3-control-brick-bring-up) |
 
 ## Later (after v1)

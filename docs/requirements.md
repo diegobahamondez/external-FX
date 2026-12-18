@@ -77,7 +77,7 @@ What the system and each board must do, as testable statements. The product need
 | CTL-001 | The control brick shall detect the tempo from FX IN, before any effect, without loading the send (100 k per channel). | T | Agreed | [design 7](design/control-brick.md#7-bpm-detection) |
 | CTL-002 | TAP shall set the tempo and override the detected tempo. AUTO shall switch detection on and off. | D | Agreed | design 1 |
 | CTL-003 | SYNC shall switch tempo sync on and off for all bricks together (SYNC_OFF). | D | Agreed | design 1 |
-| CTL-004 | Detection shall lock within 8 beats on 4/4 music at 0 dBu, 80-180 BPM. | D | **Proposed** | - |
+| CTL-004 | Detection shall lock within 8 beats on 4/4 music at 0 dBu, 80-180 BPM, in the selected one-octave detect range. | D | **Proposed** (host test on synthetic music: 3.2-6.3 beats) | [firmware 2](design/control-firmware.md#2-tempo-ctl-001-ctl-002-ctl-004-ctl-005) |
 | CTL-005 | With nothing at the send, the control brick shall hold the last tempo, and lock again within a few beats when audio returns. | D | Agreed | design 1 |
 | CTL-006 | The display shall show the BPM, the bricks in the stack, a brick's division after a DIV press, DSP effect names and the menus. | D | Agreed | design 1 |
 | CTL-007 | Without an end cap the display shall show "no end cap" (proposed: within 1 s). | T | Agreed; timing Proposed | design 1 |

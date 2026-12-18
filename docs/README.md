@@ -10,7 +10,7 @@ How the external-FX documents are organised, and the rules for changing them.
 | What exactly must it do (testable)? | [requirements.md](requirements.md) |
 | How do the boards share the work? | [system-architecture.md](system-architecture.md) |
 | **How do the boards connect? (the contract)** | [interfaces/](interfaces/): [ICD-1 brick connector](interfaces/ICD-1-brick-connector.md), [ICD-2 brick mechanics](interfaces/ICD-2-brick-mechanics.md), [ICD-3 DSP brick I2C](interfaces/ICD-3-dsp-brick-i2c.md), [ICD-4 mixer](interfaces/ICD-4-mixer.md) |
-| How is each board built? | [design/](design/): [control brick](design/control-brick.md), [DSP brick](design/dsp-brick.md), [echo / delay bricks](design/pt2399-bricks.md), [end cap](design/end-cap.md) |
+| How is each board built? | [design/](design/): [control brick](design/control-brick.md) and [its firmware](design/control-firmware.md), [DSP brick](design/dsp-brick.md), [echo / delay bricks](design/pt2399-bricks.md), [end cap](design/end-cap.md) |
 | Why was it decided this way? | [decisions/](decisions/README.md) (ADRs) |
 | How do we know it works? | [verification/analyses.md](verification/analyses.md), [verification/test-plan.md](verification/test-plan.md) |
 | How is it ordered and what does it cost? | [manufacturing.md](manufacturing.md) |
