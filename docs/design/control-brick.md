@@ -2,7 +2,7 @@
 
 | Doc | Board revision | Status | Date |
 | --- | --- | --- | --- |
-| DES-CTL | schematic rev 0.4 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; layout next | 18 Dec 2026 |
+| DES-CTL | schematic rev 0.5 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; layout next | 18 Dec 2026 |
 
 How the control brick meets its requirements (CTL-, AUD-, PWR- in [requirements](../requirements.md)). Interfaces:
 [ICD-1](../interfaces/ICD-1-brick-connector.md) (bus), [ICD-2](../interfaces/ICD-2-brick-mechanics.md) (positions),
@@ -134,7 +134,9 @@ Per [ICD-1](../interfaces/ICD-1-brick-connector.md); this brick holds the bus's 
 
 - I2C on GPIO4 / 5 directly, 4.7 k to +5V.
 - SEL1-SEL5 and SYNC_OFF: open drain, 4.7 k to +5V on the pin side, then 1 k to the connector.
-- CLK_COUNT on GPIO13 (PWM 6B counts its edges), 10 k to +5V.
+- CLK_COUNT on GPIO13 (PWM 6B counts its edges), R13 2.2 k to +5V: up to about 1.4 MHz from a PT2399 brick, and
+  the rising edge must cross the threshold within its 0.36 us high time with a full stack's capacitance (about
+  70 pF would already be the limit with 10 k).
 - Ladder top R15 4.7 k from **+3V3** (the ADC reference) to LADDER -> GPIO40 / ADC0, C7 100 nF; BTN -> GPIO41 /
   ADC1, R16 1 M to GND, C8 10 nF.
 - +5V_REF for the bricks through R14 10 ohm.
@@ -205,7 +207,7 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 | POWER | x 3-26, y 33-49, front-left around the DC jack's pins (x 6-15, y 33-41) | SS14 next to the jack's centre pin J1.1 (x 13.6, y 35), L78M05 with tab copper, AMS1117-3.3, input caps; a few mm clear around the jack pins for hand soldering |
 | MCU | x 3-24, y 50-90, left-rear | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM, J8 (x = 16.5) and H4 / H6 |
 | AUDIO | x 26-76, y 50-84, under the display, next to the RCA jacks | ES8388, 2 x NE5532, MCP6002 and their R / C, all SMD under 2 mm |
-| Bus parts | x 60-82, y 30-46, between the encoder and the display, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 10 k, ladder R14 / R15, C7 / C8, R16 |
+| Bus parts | x 60-82, y 30-46, between the encoder and the display, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 2.2 k, ladder R14 / R15, C7 / C8, R16 |
 | UI (ICD-2 1.2) | front strip, y 0-30 | TAP / SYNC / AUTO at (16 / 32 / 46, 15), each LED above its button at y = 25 (POWER at (6, 25)), encoder at (70, 20); M3 holes in all four corners; socket pin 1 at y = 10.00 |
 
 - Analog on the rear and right, digital on the left and front. CHAIN / RET / FXOUT run on the bottom layer with a

@@ -2,7 +2,7 @@
 
 | Doc | Revision | Status | Date |
 | --- | --- | --- | --- |
-| ICD-1 | 1.0 | Agreed | 18 Dec 2026 |
+| ICD-1 | 1.1 | Agreed | 18 Dec 2026 |
 
 The electrical contract between the control brick, the effect bricks and the end cap. **Change this file first,
 then the boards.** Mechanics of the connector (positions, pegs, heights) are in
@@ -75,8 +75,10 @@ on any pin but 1-8.**
   divider is held for a moment, a DSP brick only acts when addressed.
 - **SYNC_OFF** (pin 18): common to all bricks. High = sync off, every brick follows its own knobs; low = the
   control brick sets the tempo. Toggled by the control brick's SYNC button.
-- **CLK_COUNT** (pin 19): open drain, shared by the PT2399 bricks, 10 k to +5V on the control brick, which counts
-  its edges to measure a PT2399 brick's delay clock.
+- **CLK_COUNT** (pin 19): open drain, shared by the PT2399 bricks, 2.2 k to +5V on the control brick, which counts
+  its edges to measure a PT2399 brick's delay clock. Up to about 1.4 MHz (PT2399 clock / 16 at a 30 ms delay): the
+  2.2 k gives the rising edge time to cross the input threshold with the capacitance of a full stack. A brick's
+  driver must sink 2.3 mA.
 
 ## 6. Position: SEL lines, LADDER and BTN
 

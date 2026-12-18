@@ -5,6 +5,10 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
 
 ## 18 Dec 2026
 
+- **CLK_COUNT pull-up 2.2 k** (ICD-1 1.1, control schematic rev 0.5): R13 10 k -> 2.2 k (C4190, the part of R39 / R40).
+  A PT2399 brick's /16 clock reaches about 1.4 MHz at its shortest delay; with 10 k the rising edge would cross
+  the input threshold within the 0.36 us high time only below about 70 pF of bus capacitance, close to a full
+  stack's. The brick's driver now sinks 2.3 mA. OI-31 is a bring-up check only.
 - **ICD-2 1.2, brick connector 6.53 mm further back on every brick** (pin 1 at y = 10.00, connector y 8.5-41.9) so
   the control brick has an M3 hole in each corner, the front-right one at (91, 4); end cap PCB 13 x 46. Control
   brick: TAP / SYNC / AUTO in one row at y = 15 under the display with each LED above its button, POWER LED at
