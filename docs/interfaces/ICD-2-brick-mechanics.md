@@ -2,7 +2,9 @@
 
 | Doc | Revision | Status | Date |
 | --- | --- | --- | --- |
-| ICD-2 | 1.2 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+| ICD-2 | 1.3 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+
+1.3: control brick panel with three knobs, display 12 mm to the left, its SMD parts on the bottom side (ADR-015).
 
 1.2: brick connector 6.53 mm further back on every brick (pin 1 at y = 10.00) so the control brick gets an M3 hole
 in its front-right corner; end cap PCB 13 x 46; control-brick holes in all four corners, encoder and buttons / LEDs
@@ -51,7 +53,7 @@ Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../dec
 
 - Parts on the PCB's top side: **8.5 mm high at most** (1 mm under the panel). Electrolytics 6.3 x 5.4 mm fit.
 - Below the PCB: only through-hole leads (2 mm max), except on the control brick (DC jack and four RCA jacks,
-  12 mm max; the RCA jacks are 12.0 mm tall, 0.9 mm above the floor).
+  12 mm max; the RCA jacks are 12.0 mm tall, 0.9 mm above the floor; and its SMD parts, 6 mm max, section 5).
 
 ## 4. Effect brick (PCB 59 x 95)
 
@@ -82,33 +84,38 @@ Rationale: [ADR-001](../decisions/ADR-001-bricks-enclosure.md), [ADR-002](../dec
 
 ## 5. Control brick (PCB 95 x 95)
 
-Positions to refine within 5 mm on its layout. Placement concept: `docs/control-brick-layout-concept.png` (drawn by
-`docs/tools/draw_control_brick_concept.py`). One job per wall: **rear** = four RCA jacks and the SWD header behind
-a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
+Positions to refine within 5 mm on its layout ([ADR-015](../decisions/ADR-015-control-panel-knobs.md)). **Top side:
+the panel only**, every part through hole and hand-soldered. **Bottom side: every SMD part** (JLCPCB Economic PCBA on
+that side) beside the RCA and DC jacks. One job per wall: **rear** = four RCA jacks and the SWD header behind a slot,
+**left** = DC jack (no brick connector there), **right** = brick socket.
 
 | Item | Position (x, y) |
 | --- | --- |
-| TAP (12 mm cap) / SYNC / AUTO | (16, 15) / (32, 15) / (46, 15) |
-| LEDs BEAT / SYNC / AUTO / POWER | (16, 25) / (32, 25) / (46, 25) / (6, 25) |
-| Display module HS20S010B (PCB 63.2 x 36.2, 2.5 mm thick at most), header edge to the left | module x 14.5-77.7, y 48.0-84.2; visible area x 22.5-63.4, y 50.5-81.1 (centre (43.0, 65.8)) |
-| Display header J8, 1 x 10 at 2.54 mm | x = 16.5, pin 1 at the front: y = 54.67 + 2.54 (n - 1), pin 10 at y = 77.53 |
-| Display standoff holes H4-H7, M2.5 (2.7 mm) | (17.5, 51.0), (74.7, 51.0), (17.5, 81.2), (74.7, 81.2): 57.2 x 30.2 apart, keep 6 mm diameter clear on both sides |
-| Encoder (EC11E, push) | (70, 20) |
+| Knobs LEVEL / FEEDBACK-DECAY / TONE: CTR R0902 pots (as the effect bricks), pins to the front | shafts at (14, 15) / (34, 15) / (54, 15): 20 mm apart; knobs 15 mm diameter at most |
+| TAP: 6 x 6 x 13 mm switch under a 12 mm printed cap | (75, 15) |
+| SYNC / AUTO: 6 x 6 x 13 mm switches | (20, 35) / (42, 35) |
+| LEDs, 3 mm, top 9.0 mm above the PCB (4 mm spacer) | SYNC (28, 35), AUTO (50, 35), POWER (66, 35), BEAT (75, 27) above TAP |
+| Display module HS20S010B (PCB 63.2 x 36.2, 2.5 mm thick at most), header edge to the left | module x 2.5-65.7, y 48.0-84.2; visible area x 10.5-51.4, y 50.5-81.1 (centre (31.0, 65.8)) |
+| Display header J8, 1 x 10 at 2.54 mm | x = 4.5, pin 1 at the front: y = 54.67 + 2.54 (n - 1), pin 10 at y = 77.53 |
+| Display standoff holes H4-H7, M2.5 (2.7 mm) | (5.5, 51.0), (62.7, 51.0), (5.5, 81.2), (62.7, 81.2): 57.2 x 30.2 apart, keep 6 mm diameter clear on both sides |
+| Encoder (EC11E, push): BEAT and menu | shaft at (80, 66), right of the display |
 | FX IN L / FX IN R / FX OUT L / FX OUT R: RCA jacks under the PCB, rear wall | x = 35 / 49 / 64 / 78, leg row at y = 92.5, bodies y 85.5-92.5, barrels 5 mm past the PCB edge |
 | SWD header J7 (right angle), rear wall behind a slot | about x 16, y 92 |
 | DC jack (DC-005, about 9 x 11 x 14 mm, to confirm), under the PCB, left wall | centre y = 35 (body x 0-14, y 30.5-39.5) |
 | Mounting holes, M3 | (4, 4), (91, 4), (4, 91), (91, 91): one in each corner, 7 mm diameter clear |
 | Brick connector (socket only) | right edge, as on the effect brick (pin 1 at y = 10.00); its body starts 1 mm behind the front-right hole's keep-out |
 
+- Heights: the pots and switches reach the panel as on the effect bricks (pot bushing flush with the panel top,
+  switch actuator 1.5 mm above it, under a printed cap); LED tops at the panel underside, under a 3.1 mm hole.
+- Bottom side: SMD parts 6 mm high at most (the floor is 12.9 mm below the PCB), clear of the RCA bodies
+  (x 29.5-83.5, y 85.5 to the edge), the DC jack (x 0-14, y 30.5-39.5) and the display standoffs' screw heads.
 - RCA jacks: body 11.0 W x 12.0 H x 14.5 D, jack centre 6.6 mm from the board: too tall for the 9.5 mm above the
   PCB, so they hang under it (footprint on the B side); jack centre at z = 8.3 mm. The rear wall needs a recess
   around each barrel (about 2.5 mm stands out of the 2 mm wall otherwise, too little for a plug's outer sleeve).
 - Display mounting: the module screws to the PCB on four M2.5 x 7 mm standoffs, so it is held with or without a
   case. Its glass top is then at 7 + 2.5 = 9.5 mm, the panel underside. The lid needs only a window over the visible
-  area, about 42.9 x 32.6 mm (x 21.5-64.4, y 49.5-82.1); a thin foam gasket around it takes up the module's
+  area, about 42.9 x 32.6 mm (x 9.5-52.4, y 49.5-82.1); a thin foam gasket around it takes up the module's
   thickness tolerance. No pocket, slot or cradle.
-- Under the module (x 14.5-77.7, y 48.0-84.2): parts 6 mm high at most. The screw heads of the rear standoffs stand
-  under the PCB (M2.5 pan head 4.5 mm, y up to 83.5), clear of the RCA bodies from y 85.5.
 - Encoder bushing stands higher above the PCB than the pot's 11.5 mm: check against the panel (OI-20).
 
 

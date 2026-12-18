@@ -65,7 +65,7 @@ What the system and each board must do, as testable statements. The product need
 | --- | --- | --- | --- | --- |
 | MECH-001 | Bodies and PCBs shall follow ICD-2: effect brick 64 x 100 x 28 mm (PCB 59 x 95), control brick 100 x 100 x 28 (95 x 95), end cap 18 x 100 x 28 (13 x 46). | I | Agreed | [ICD-2](interfaces/ICD-2-brick-mechanics.md) |
 | MECH-002 | The alignment pegs shall centre a brick before any connector pin touches. | T | Agreed, test OI-2 | ICD-2 4 |
-| MECH-003 | Top-side parts shall be 8.5 mm high at most; below the PCB only 2 mm leads, except the control brick's jacks (12 mm). | I | Agreed | ICD-2 3 |
+| MECH-003 | Top-side parts shall be 8.5 mm high at most (panel controls excepted); below the PCB only 2 mm leads, except the control brick's jacks (12 mm) and its SMD parts (6 mm). | I | Agreed | ICD-2 3, 5 |
 | MECH-004 | An effect brick shall have at most 4 pots, 2 DIV buttons and 1 LED, at the ICD-2 positions, controls on the top face. | I | Agreed | ICD-2 4 |
 | MECH-005 | Printed parts shall be PETG and each shall fit any common printer. | I | Agreed | ICD-2 2 |
 | MECH-006 | A standalone body variant shall have rear openings and a left-wall cover that covers the header pins. | I | Agreed | ICD-2 7 |
@@ -81,12 +81,13 @@ What the system and each board must do, as testable statements. The product need
 | CTL-005 | With nothing at the send, the control brick shall hold the last tempo, and lock again within a few beats when audio returns. | D | Agreed | design 1 |
 | CTL-006 | The display shall show the BPM, the bricks in the stack, a brick's division after a DIV press, DSP effect names and the menus. | D | Agreed | design 1 |
 | CTL-007 | Without an end cap the display shall show "no end cap" (proposed: within 1 s). | T | Agreed; timing Proposed | design 1 |
-| CTL-008 | The encoder shall move through menus and parameters and nudge the tempo; its push shall confirm. | D | Agreed | design 1 |
+| CTL-008 | The encoder shall set the master effect's beat division and move through the menus, its push shall switch the master effect and confirm, and with TAP held it shall nudge the tempo. | D | Agreed | design 1, [ADR-015](decisions/ADR-015-control-panel-knobs.md) |
 | CTL-009 | A tempo-synced master effect (echo-out, filter, beat repeat, reverb) shall act between RET and FX OUT, as out = in - wet. | D | Agreed | design 6 |
 | CTL-010 | The master effect shall run on one RP2350 core with margin (heaviest effect under about 70 % including uncertainty). | A, T | Met (A): 41-55 %, test OI-18 | [analyses 6](verification/analyses.md#6-master-effect-on-one-rp2350-core) |
 | CTL-011 | RET input impedance 18 k and FX OUT 470 ohm, as an effect brick. | I | Agreed | design 6 |
 | CTL-012 | The firmware shall be updatable by SWD from the rear wall without opening the brick. | D | Agreed | design 2 |
 | CTL-013 | LEDs shall show BEAT, SYNC, AUTO and POWER. | D | Agreed | design 4 |
+| CTL-014 | Three knobs shall set the master effect's level, feedback or decay, and tone live, without a menu. | D | Agreed | [ADR-015](decisions/ADR-015-control-panel-knobs.md) |
 
 ## DSP: DSP brick
 
@@ -118,6 +119,6 @@ What the system and each board must do, as testable statements. The product need
 
 | ID | Requirement | Ver. | Status | Source |
 | --- | --- | --- | --- | --- |
-| MFG-001 | Boards shall be made for JLCPCB Economic PCBA, SMD on the top side only, Basic / Preferred parts first; every Extended part justified. | I | Agreed | [manufacturing](manufacturing.md) |
+| MFG-001 | Boards shall be made for JLCPCB Economic PCBA, SMD on one side only (top, or bottom on the control brick), Basic / Preferred parts first; every Extended part justified. | I | Agreed | [manufacturing](manufacturing.md), [ADR-015](decisions/ADR-015-control-panel-knobs.md) |
 | MFG-002 | Every PCB shall be 100 x 100 mm or less, 2 layers, 0.2 mm track / gap, via 0.3 / 0.6 mm or larger; no panels or V-cuts. | I | Agreed | manufacturing 1 |
 | MFG-003 | Standalone-only parts shall be DNP, boxed on the schematic, field `Build = standalone only`, outlined STANDALONE on the silkscreen. | I | Agreed | manufacturing 1 |

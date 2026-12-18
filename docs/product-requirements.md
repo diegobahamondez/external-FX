@@ -43,7 +43,7 @@ with a **control brick** at the left and an **end cap** at the right. No cables 
 
 - **Mixer:** Xone:43 X:FX loop, RCA, 0 dBu nominal ([ICD-4](interfaces/ICD-4-mixer.md)).
 - **Power:** one 12 V regulated DC supply into the control brick.
-- **Manufacturing:** JLCPCB Economic PCBA, SMD top side only, Basic parts first, every board 100 x 100 mm or less;
+- **Manufacturing:** JLCPCB Economic PCBA, SMD on one side only, Basic parts first, every board 100 x 100 mm or less;
   through-hole parts hand-soldered ([manufacturing](manufacturing.md)).
 - **Case:** PETG, every part printable on any common printer.
 - **Cost:** lowest total cost; about 146 USD for 3 control bricks, 3 DSP bricks and end caps (estimate,

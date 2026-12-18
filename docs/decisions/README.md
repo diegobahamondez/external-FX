@@ -20,3 +20,4 @@ in `attachments/`.
 | [ADR-012](ADR-012-manufacturing-jlcpcb.md) | Manufacturing: JLCPCB Economic PCBA, SMD only | 16 Dec 2026 |
 | [ADR-013](ADR-013-panel-pots.md) | Panel pots: CTR 9 mm linear, Bourns PTV09A-4 log | 16 Dec 2026 |
 | [ADR-014](ADR-014-display-module.md) | Display as a module on its own PCB (HS20S010B), screwed down | 18 Dec 2026 |
+| [ADR-015](ADR-015-control-panel-knobs.md) | Control brick panel with three knobs; its SMD parts on the bottom side | 18 Dec 2026 |

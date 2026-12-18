@@ -2,14 +2,14 @@
 
 | Doc | Board revision | Status | Date |
 | --- | --- | --- | --- |
-| DES-CTL | schematic rev 0.5 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; layout next | 18 Dec 2026 |
+| DES-CTL | schematic rev 0.6 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; panel parts placed, layout next | 18 Dec 2026 |
 
 How the control brick meets its requirements (CTL-, AUD-, PWR- in [requirements](../requirements.md)). Interfaces:
 [ICD-1](../interfaces/ICD-1-brick-connector.md) (bus), [ICD-2](../interfaces/ICD-2-brick-mechanics.md) (positions),
 [ICD-3](../interfaces/ICD-3-dsp-brick-i2c.md) (DSP bricks), [ICD-4](../interfaces/ICD-4-mixer.md) (mixer). The
 schematic is the master for designators and values; this file explains them. Rationale:
 [ADR-008](../decisions/ADR-008-control-brick-rp2350b.md), [ADR-014](../decisions/ADR-014-display-module.md),
-[ADR-010](../decisions/ADR-010-control-brick-jacks.md).
+[ADR-010](../decisions/ADR-010-control-brick-jacks.md), [ADR-015](../decisions/ADR-015-control-panel-knobs.md).
 
 ## 1. Function
 
@@ -18,11 +18,11 @@ The left end of every stack and the only brick connected to the mixer and to pow
 1. **Audio hub:** FX IN (mixer send) -> CHAIN to the bricks; RET from the end cap -> master effect -> FX OUT (mixer
    return). RET input 18 k, FX OUT 470 ohm: the mixer sees the same as from an effect brick.
 2. **Power:** 12 V DC jack -> diode -> VIN for the whole stack; its own +5V, +3V3, +1V1.
-3. **Tempo:** detects the BPM from FX IN, tap tempo, encoder nudge; sends the tempo to the bricks.
+3. **Tempo:** detects the BPM from FX IN, tap tempo, nudge (TAP held + encoder); sends the tempo to the bricks.
 4. **Bus master:** brick count and end cap (LADDER), DIV buttons (BTN), SEL lines, SYNC_OFF, CLK_COUNT, I2C,
    DSP-brick address assignment.
 5. **Master effect** between RET and FX OUT: echo-out, filter, beat repeat, reverb, tempo-synced; out = in - wet.
-6. **User interface:** display, encoder, TAP / SYNC / AUTO, four LEDs.
+6. **User interface:** display, three knobs for the master effect, encoder, TAP / SYNC / AUTO, four LEDs.
 
 Standalone it is a BPM meter / tap tempo with audio passing through: plug the end cap straight into it. No extra
 parts (no standalone-only parts on this board).
@@ -31,7 +31,7 @@ parts (no standalone-only parts on this board).
 
 | Kind | Items |
 | --- | --- |
-| Top face | 2.0 in IPS display, encoder (push), TAP, SYNC, AUTO, LEDs BEAT, SYNC, AUTO, POWER |
+| Top face | knobs LEVEL, FEEDBACK / DECAY, TONE; 2.0 in IPS display, encoder (push), TAP, SYNC, AUTO, LEDs BEAT, SYNC, AUTO, POWER |
 | Rear | FX IN L / R, FX OUT L / R (four RCA jacks, under the PCB); SWD header J7 behind a slot |
 | Left wall | DC 12 V jack (under the PCB) |
 | Right wall | brick connector J2 (socket) and the 2 peg holes |
@@ -43,7 +43,8 @@ parts (no standalone-only parts on this board).
 | TAP | sets the tempo; always overrides the detected tempo |
 | AUTO | tempo detection on / off |
 | SYNC | toggles SYNC_OFF for every brick together (synced or free-running) |
-| Encoder | moves through menus and parameters (master effect, DSP bricks, divisions), nudges the tempo; push confirms |
+| Knobs | master effect LEVEL, FEEDBACK / DECAY, TONE (CTL-014) |
+| Encoder | turn: master effect beat division; click: master effect on / off; hold: menu (effect, variant, DSP bricks), where turn moves and click confirms; with TAP held: tempo nudge (CTL-008) |
 | Display | BPM, the effects in the stack, a brick's division after one of its DIV buttons, DSP effect names, menus |
 | LEDs | BEAT (red), SYNC (yellow), AUTO (green) from the firmware; POWER (green) on +5V |
 | No end cap | LADDER floats high; the loop is open and FX OUT is silent; the display says "no end cap" (no relay) |
@@ -90,7 +91,8 @@ parts (no standalone-only parts on this board).
 | 36 | UART TX (debug, J7) |
 | 37 | reserved: MIDI / sync in |
 | 40 / 41 / 42 (ADC0-2) | LADDER, BTN, BPM_ENV |
-| 1, 23, 34, 35, 38, 39, 43-47 | free |
+| 43 / 44 / 45 (ADC3-5) | knobs LEVEL, FEEDBACK / DECAY, TONE (KNOB_LEVEL / KNOB_FB / KNOB_TONE) |
+| 1, 23, 34, 35, 38, 39, 46, 47 | free |
 
 ## 3. Display
 
@@ -123,10 +125,21 @@ parts (no standalone-only parts on this board).
 
 ## 4. Controls
 
-- TAP SW1 (10 k pull-up, 1 k to the switch), SYNC SW2, AUTO SW3 (internal pull-ups): TS-1187A.
+Every panel part is through hole on the top side and hand-soldered ([ADR-015](../decisions/ADR-015-control-panel-knobs.md)).
+
+- Knobs RV1 LEVEL, RV2 FEEDBACK / DECAY, RV3 TONE: CTR R09022N0-FB20B7.0-B503-000, 50 k linear (C18213417), as on
+  the effect bricks; footprint `fx-parts:Potentiometer_CTR_R0902_Vertical`. Pin 3 (fully clockwise) to +3V3 (the
+  ADC reference), pin 1 to GND, wiper to GPIO43 / 44 / 45 (ADC3-5) with C72-C74 100 nF to GND. 50 k pots: 66 uA
+  each; source impedance 12.5 k at most, the 100 nF holds the ADC's sampling charge.
+- TAP SW1 (10 k pull-up, 1 k to the switch), SYNC SW2, AUTO SW3 (internal pull-ups): Korean Hroparts
+  K2-1102DP-S3SW-04 (C136674), 6 x 6 x 13 mm, under printed caps; footprint
+  `Button_Switch_THT:SW_PUSH_6mm_H13mm` (pin spacing to check against the datasheet, OI-34).
 - Encoder SW4: Alps EC11E15244G1 (C370970), 30 detents / 15 pulses, push switch, 20 mm D shaft; A / B with 10 k
   pull-ups and 10 nF, push with 10 k. Footprint `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`.
-- LEDs BEAT (red), SYNC (yellow), AUTO (green) from GPIO25-27 through 330 ohm (about 4 mA); POWER (green) on +5V.
+  Labelled BEAT: beat division, on / off, menu.
+- LEDs 3 mm on 4 mm spacers (`LED_THT:LED_D3.0mm`): D3 BEAT red EKINGLUX EL304RD (C2856645), D4 SYNC yellow KENTO
+  3AY2UD09 (C2843889), D5 AUTO and D2 POWER green Kingbright L-934LGD (C598463); listings to confirm (OI-34).
+  BEAT, SYNC, AUTO from GPIO25-27 through 330 ohm (about 4 mA); POWER on +5V.
 
 ## 5. Bus side
 
@@ -199,25 +212,29 @@ codec divider to GNDA):
 
 ## 10. Layout constraints
 
-Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95) and
-`docs/control-brick-layout-concept.png`. Top-side blocks:
+Placement in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95). **Top side: the panel
+only** (section 4, the display module, J2, J7), all through hole. **Bottom side: every SMD part** (JLCPCB Economic
+PCBA, one side), 6 mm high at most, beside the RCA and DC jacks. Bottom-side blocks (x, y seen from the top, as in
+ICD-2):
 
 | Block | Zone (x, y) | Contents |
 | --- | --- | --- |
-| POWER | x 3-26, y 33-49, front-left around the DC jack's pins (x 6-15, y 33-41) | SS14 next to the jack's centre pin J1.1 (x 13.6, y 35), L78M05 with tab copper, AMS1117-3.3, input caps; a few mm clear around the jack pins for hand soldering |
-| MCU | x 3-24, y 50-90, left-rear | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM, J8 (x = 16.5) and H4 / H6 |
-| AUDIO | x 26-76, y 50-84, under the display, next to the RCA jacks | ES8388, 2 x NE5532, MCP6002 and their R / C, all SMD under 2 mm |
-| Bus parts | x 60-82, y 30-46, between the encoder and the display, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 2.2 k, ladder R14 / R15, C7 / C8, R16 |
-| UI (ICD-2 1.2) | front strip, y 0-30 | TAP / SYNC / AUTO at (16 / 32 / 46, 15), each LED above its button at y = 25 (POWER at (6, 25)), encoder at (70, 20); M3 holes in all four corners; socket pin 1 at y = 10.00 |
+| POWER | x 3-26, y 22-46, around the DC jack (body x 0-14, y 30.5-39.5, under the PCB; centre pin J1.1 at x 13.6, y 35) | SS14 next to J1.1, L78M05 with tab copper, AMS1117-3.3, input caps; a few mm clear around the jack pins for hand soldering |
+| MCU | x 8-30, y 48-88, left-rear, beside J8 (x = 4.5) | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM; clear of the standoff screw heads at H4 / H6 |
+| AUDIO | x 30-80, y 48-85, ahead of the RCA jacks | ES8388, 2 x NE5532, MCP6002 and their R / C |
+| Bus parts | x 60-88, y 22-46, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 2.2 k, ladder R14 / R15, C7 / C8, R16 |
+| Panel R / C | next to their part | encoder and TAP pull-ups and RC, LED resistors; C72-C74 at GPIO43-45 (MCU block) |
 
-- Analog on the rear and right, digital on the left and front. CHAIN / RET / FXOUT run on the bottom layer with a
-  GNDA guard from the jacks to the audio block and to socket pins 1-8 (now y 10-19), along x about 80 (encoder switch
-  pins at x = 77, y 17.5-22.5: pass them on the right).
+- Keep the bottom-side parts clear of the THT pins of the pots, switches, encoder, LEDs and J8, of the standoff screw
+  heads (H4-H7, 6 mm diameter) and of the M3 holes' 7 mm keep-out.
+- Analog on the rear and right, digital on the left. CHAIN / RET / FXOUT run on an inner or bottom layer with a GNDA
+  guard from the jacks to the audio block and to socket pins 1-8 (y 10-19), along x about 82 (right of TAP's pins
+  and of the encoder).
   NT1 and a GNDA area sit at the jacks.
+- The pots' wipers (KNOB_*) run to GPIO43-45 away from the I2S and the display SPI; their 100 nF at the MCU end.
 - **Copy the Pico 2 core-regulator layout exactly** (Raspberry Pi insists); L1 stays on the MCU side, as far from
   the codec as the board allows.
-- The display module covers x 14.5-77.7, y 48.0-84.2 on 7 mm standoffs: parts under it 6 mm high at most. With the
-  encoder at the front (ICD-2 1.2) the standoff H5 no longer crowds it.
+- The display module covers x 2.5-65.7, y 48.0-84.2 on 7 mm standoffs; the top side under it is empty except J8.
 
 ## 11. Firmware notes
 
@@ -228,6 +245,7 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 ## 12. Parts that need attention
 
 Extended parts (3.07 USD loading fee each per order): RP2350B, ES8388, AOTA inductor; 4 with the PSRAM.
-Hand-soldered (through hole): J2 brick socket, J3-J6 RCA, DC jack, J7, encoder, display module on J8 with its four
-standoffs. The TS-1187A switches and 0805 LEDs are SMD and assembled by JLCPCB.
+Hand-soldered (through hole): J2 brick socket, J3-J6 RCA, DC jack, J7, RV1-RV3 pots, SW1-SW3 switches, the encoder,
+D2-D5 LEDs on spacers, the display module on J8 with its four standoffs. JLCPCB assembles every SMD part, all on the
+bottom side.
 Full rules and costs: [manufacturing](../manufacturing.md).

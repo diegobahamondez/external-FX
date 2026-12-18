@@ -9,12 +9,13 @@ cost ([ADR-012](decisions/ADR-012-manufacturing-jlcpcb.md)). Requirements MFG- i
 
 ## 1. Rules for every board
 
-1. **Economic PCBA, top side only.** 5 PCBs of each design, 3 assembled (the minimum is 2), 2 shipped bare as spares.
+1. **Economic PCBA, one side only** (the top; on the control brick the bottom, [ADR-015](decisions/ADR-015-control-panel-knobs.md)). 5 PCBs of each design, 3 assembled (the minimum is 2), 2 shipped bare as spares.
 2. **JLCPCB places the SMD parts only.** Every SMD part is Basic or Preferred Extended unless no such part can do the
    job. Each Extended part costs 3.07 USD per order: list it in section 3 with its reason.
 3. **Hand-soldered, through hole:** pots, brick connectors, display module, encoder, jacks, DC jack, SWD header. Their
    footprints are not marked for the assembly BOM / CPL. Bought new (LCSC, shipped with the JLCPCB order where
-   possible). SMD tactile switches (TS-1187A) and 0805 LEDs are assembled. The parts in `old/ordered_components.csv`
+   possible). On the effect bricks the SMD tactile switches (TS-1187A) and 0805 LEDs are assembled; the control
+   brick's panel switches, LEDs and three pots are through hole and hand-soldered (ADR-015). The parts in `old/ordered_components.csv`
    stay as prototyping spares.
 4. **PCB:** 2 layers, FR-4 1.6 mm, 1 oz, green, leaded HASL, no gold fingers, castellations or V-cut. Tracks / gaps
    0.2 mm or more, via drill 0.3 mm / 0.6 mm pad or bigger. Order number in a set location on the silkscreen (free).

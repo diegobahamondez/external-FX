@@ -6,7 +6,7 @@
 	(title_block
 		(title "Control brick (RP2350B, ES8388 master effect, 2.0 in IPS)")
 		(date "2026-12-18")
-		(rev "0.4")
+		(rev "0.6")
 		(company "external-FX")
 		(comment 1 "Contract: docs/stack-interface.md sections 1a, 1b, 2 and 5")
 		(comment 2 "Standalone = control brick + end cap. No standalone-only parts.")
@@ -14260,7 +14260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 154.94 68.58 90)
 			(effects
 				(font
@@ -14269,7 +14269,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C2297"
+		(property "LCSC" "C598463"
 			(at 154.94 68.58 90)
 			(effects
 				(font
@@ -14278,7 +14278,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "KT-0805G"
+		(property "MPN" "L-934LGD"
 			(at 154.94 68.58 90)
 			(effects
 				(font
@@ -14287,7 +14287,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "KENTO"
+		(property "Manufacturer" "Kingbright"
 			(at 154.94 68.58 90)
 			(effects
 				(font
@@ -15226,6 +15226,66 @@
 			(project ""
 				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
 					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 109.22 149.86 0)
+		(unit 1)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "0a3dd79a-ff45-483a-8215-d4912760bd24")
+		(property "Reference" "H8"
+			(at 111.76 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 111.76 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 111.76 154.94000000000003 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 111.76 157.48000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 111.76 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "H8")
 					(unit 1)
 				)
 			)
@@ -16245,7 +16305,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2.2k"
 			(at 277.586 152.4 90)
 			(effects
 				(font
@@ -16262,7 +16322,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C4190"
 			(at 276.86 157.48000000000002 0)
 			(effects
 				(font
@@ -16271,7 +16331,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 276.86 157.48000000000002 0)
 			(effects
 				(font
@@ -16407,7 +16467,7 @@
 		)
 		(uuid "394215fd-84ba-4aaf-a008-4dd802df0fe1")
 	)
-	(text "BUS PULL-UPS, on the control brick only: I2C 4.7k and CLK_COUNT 10k to +5V.\nThe RP2350's GPIO0-39 tolerate 5 V while IOVDD is up (datasheet: FT pads); never the ADC pins 40-47."
+	(text "BUS PULL-UPS, on the control brick only: I2C 4.7k and CLK_COUNT 2.2k to +5V (fast edges up to 1.4 MHz, OI-31).\nThe RP2350's GPIO0-39 tolerate 5 V while IOVDD is up (datasheet: FT pads); never the ADC pins 40-47."
 		(at 254.0 139.7 0)
 		(effects
 			(font
@@ -32740,18 +32800,6 @@
 		(uuid "1d19d3bf-2b92-420c-b8a8-f30ba511a86e")
 	)
 	(no_connect
-		(at 490.22 182.88)
-		(uuid "296cd5f1-46a8-41a4-8e22-1a09ec291906")
-	)
-	(no_connect
-		(at 490.22 185.42)
-		(uuid "023b68a5-ed83-479d-9ab2-e1b1034fed88")
-	)
-	(no_connect
-		(at 490.22 187.96)
-		(uuid "ca47e96a-8ef2-4977-bd45-8b8dd6024031")
-	)
-	(no_connect
 		(at 490.22 190.5)
 		(uuid "a0a08dd6-58b9-4120-bf64-5e646a653cd3")
 	)
@@ -39704,7 +39752,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
 			(at 213.36 208.28 0)
 			(effects
 				(font
@@ -39713,7 +39761,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "XKB Connection"
+		(property "Manufacturer" "Korean Hroparts Elec"
 			(at 213.36 208.28 0)
 			(effects
 				(font
@@ -39722,7 +39770,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "K2-1102DP-S3SW-04"
 			(at 213.36 208.28 0)
 			(effects
 				(font
@@ -39731,7 +39779,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C136674"
 			(at 213.36 208.28 0)
 			(effects
 				(font
@@ -40127,7 +40175,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
 			(at 231.14 208.28 0)
 			(effects
 				(font
@@ -40136,7 +40184,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "XKB Connection"
+		(property "Manufacturer" "Korean Hroparts Elec"
 			(at 231.14 208.28 0)
 			(effects
 				(font
@@ -40145,7 +40193,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "K2-1102DP-S3SW-04"
 			(at 231.14 208.28 0)
 			(effects
 				(font
@@ -40154,7 +40202,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C136674"
 			(at 231.14 208.28 0)
 			(effects
 				(font
@@ -40286,7 +40334,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
 			(at 231.14 223.52 0)
 			(effects
 				(font
@@ -40295,7 +40343,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "XKB Connection"
+		(property "Manufacturer" "Korean Hroparts Elec"
 			(at 231.14 223.52 0)
 			(effects
 				(font
@@ -40304,7 +40352,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "K2-1102DP-S3SW-04"
 			(at 231.14 223.52 0)
 			(effects
 				(font
@@ -40313,7 +40361,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C136674"
 			(at 231.14 223.52 0)
 			(effects
 				(font
@@ -40436,7 +40484,7 @@
 				)
 			)
 		)
-		(property "Value" "ENCODER (menu / tempo)"
+		(property "Value" "ENCODER (beat / menu)"
 			(at 264.16 227.584 0)
 			(effects
 				(font
@@ -41570,7 +41618,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 304.8 223.52 0)
 			(effects
 				(font
@@ -41579,7 +41627,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "Foshan NationStar"
+		(property "Manufacturer" "EKINGLUX"
 			(at 304.8 223.52 0)
 			(effects
 				(font
@@ -41588,7 +41636,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "NCD0805R1"
+		(property "MPN" "EL304RD"
 			(at 304.8 223.52 0)
 			(effects
 				(font
@@ -41597,7 +41645,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C84256"
+		(property "LCSC" "C2856645"
 			(at 304.8 223.52 0)
 			(effects
 				(font
@@ -41823,7 +41871,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 314.96 223.52 0)
 			(effects
 				(font
@@ -41841,7 +41889,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "KT-0805Y"
+		(property "MPN" "3AY2UD09"
 			(at 314.96 223.52 0)
 			(effects
 				(font
@@ -41850,7 +41898,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C2296"
+		(property "LCSC" "C2843889"
 			(at 314.96 223.52 0)
 			(effects
 				(font
@@ -42076,7 +42124,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 325.12 223.52 0)
 			(effects
 				(font
@@ -42085,7 +42133,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer" "Hubei KENTO"
+		(property "Manufacturer" "Kingbright"
 			(at 325.12 223.52 0)
 			(effects
 				(font
@@ -42094,7 +42142,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "KT-0805G"
+		(property "MPN" "L-934LGD"
 			(at 325.12 223.52 0)
 			(effects
 				(font
@@ -42103,7 +42151,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C2297"
+		(property "LCSC" "C598463"
 			(at 325.12 223.52 0)
 			(effects
 				(font
@@ -44395,7 +44443,7 @@
 		)
 		(uuid "d870ede1-74a8-4708-bd94-604eeae29a52")
 	)
-	(text "GPIO: 0 PSRAM CS, 2/3 codec I2C, 4/5 bus I2C, 6-10 SEL1-5, 11 SYNC_OFF, 12-17 display, 13 CLK_COUNT (PWM6B counter),\n18-22 I2S + MCLK (GPOUT0), 24 backlight PWM, 25-27 LEDs, 28 TAP, 29 SYNC, 30 AUTO, 31-33 encoder, 36 UART TX (debug),\n37 reserved MIDI / sync in, 40-42 ADC: LADDER, BTN, BPM_ENV. Free: 1, 23, 34, 35, 37-39, 43-47."
+	(text "GPIO: 0 PSRAM CS, 2/3 codec I2C, 4/5 bus I2C, 6-10 SEL1-5, 11 SYNC_OFF, 12-17 display, 13 CLK_COUNT (PWM6B counter),\n18-22 I2S + MCLK (GPOUT0), 24 backlight PWM, 25-27 LEDs, 28 TAP, 29 SYNC, 30 AUTO, 31-33 encoder, 36 UART TX (debug),\n37 reserved MIDI / sync in, 40-42 ADC: LADDER, BTN, BPM_ENV, 43-45 ADC: knobs. Free: 1, 23, 34, 35, 37-39, 46, 47."
 		(exclude_from_sim no)
 		(at 431.8 222.25 0)
 		(effects
@@ -45058,5 +45106,1431 @@
 			(justify left top)
 		)
 		(uuid "ecee311c-5d51-451a-b658-6a491fecd69b")
+	)
+	(wire
+		(pts
+			(xy 490.22 182.88) (xy 485.14 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e780ce49-0c5a-432f-a901-bd2c67182098")
+	)
+	(label "KNOB_LEVEL"
+		(at 485.14 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87196306-178f-4235-b0ac-403cc075b2c7")
+	)
+	(wire
+		(pts
+			(xy 490.22 185.42) (xy 485.14 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58f35b8e-2aa6-4c0a-af88-5c88393e8353")
+	)
+	(label "KNOB_FB"
+		(at 485.14 185.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "219e0fa8-cd02-455e-8b40-d8fae904cd44")
+	)
+	(wire
+		(pts
+			(xy 490.22 187.96) (xy 485.14 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70d9897d-d955-43d6-93f0-ce91382102e6")
+	)
+	(label "KNOB_TONE"
+		(at 485.14 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c2c5baec-d83a-4fd9-b3b9-49b83b04e067")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 231.14 271.78 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e441d1cc-80b5-4867-99ba-6449af728771")
+		(property "Reference" "RV1"
+			(at 235.585 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "50k B"
+			(at 233.68 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "fx-parts:Potentiometer_CTR_R0902_Vertical"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C18213417"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "R09022N0-FB20B7.0-B503-000"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "CTR"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Potentiometer"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Device" "R"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Type" "POT"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+			(at 231.14 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "RV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 231.14 267.97) (xy 231.14 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2ead04b-c645-448d-95b4-3878b8d2ee33")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 231.14 265.43 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e573590-3402-47d5-89b9-c8bbb3e01ced")
+		(property "Reference" "#PWR216"
+			(at 231.14 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "+3V3"
+			(at 231.14 261.874 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 231.14 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 231.14 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR216")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 231.14 275.59) (xy 231.14 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b8f6abb-d008-4893-b4fa-be78af5df4ec")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 278.13 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "80893728-5cfa-4eb0-b73a-0659cdd04f4f")
+		(property "Reference" "#PWR217"
+			(at 231.14 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 231.14 281.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 231.14 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 231.14 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR217")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 227.33 271.78) (xy 223.52 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f97234a-01a7-49ea-9b50-1c4cc7242052")
+	)
+	(wire
+		(pts
+			(xy 223.52 271.78) (xy 213.36 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c12a16c-691d-4892-82cb-4d14b084c48b")
+	)
+	(label "KNOB_LEVEL"
+		(at 213.36 271.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa5f22b8-c384-43f5-b1e5-c28d6af47e31")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 223.52 275.59 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9f69de63-2919-481e-853d-a90c87b5539a")
+		(property "Reference" "C72"
+			(at 224.155 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 224.155 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 224.4852 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C14663"
+			(at 224.4852 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 224.4852 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 224.4852 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 223.52 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 223.52 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "C72")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 223.52 271.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa45d825-5def-4a1a-a8d9-dbc7412087ac")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 223.52 279.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0976ac4-a1d8-4fdf-aa6d-ce60ff30b633")
+		(property "Reference" "#PWR218"
+			(at 223.52 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 223.52 283.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 223.52 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 223.52 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR218")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "LEVEL"
+		(at 234.14 268.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f27c53c9-bf04-4891-8212-d1c621a2810e")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 264.15999999999997 271.78 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "994b6f8c-97e4-4695-b296-d709b36f0c71")
+		(property "Reference" "RV2"
+			(at 268.605 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "50k B"
+			(at 266.7 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "fx-parts:Potentiometer_CTR_R0902_Vertical"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C18213417"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "R09022N0-FB20B7.0-B503-000"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "CTR"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Potentiometer"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Device" "R"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Type" "POT"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+			(at 264.16 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "RV2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 264.16 267.97) (xy 264.16 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58eec4b9-f564-41c0-a010-843b0481533d")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 264.16 265.43 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7cd47087-2a59-4a57-9db3-fb5ad132dd56")
+		(property "Reference" "#PWR219"
+			(at 264.16 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "+3V3"
+			(at 264.16 261.874 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 264.16 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 264.16 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR219")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 264.16 275.59) (xy 264.16 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c26756a-5ad5-4762-8fae-aa188cef906f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 264.16 278.13 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cc259ac3-2f3a-4a62-b536-673b1b26d381")
+		(property "Reference" "#PWR220"
+			(at 264.16 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 264.16 281.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 264.16 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 264.16 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR220")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 260.35 271.78) (xy 256.54 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d91f2342-71e3-4361-9f59-ac66703ef70b")
+	)
+	(wire
+		(pts
+			(xy 256.54 271.78) (xy 246.38 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74606f81-beca-43f4-ba7d-5923fee17218")
+	)
+	(label "KNOB_FB"
+		(at 246.38 271.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be552ee2-e50e-4263-bde8-4ff32730707a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 256.54 275.59 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0f3afb8b-6a23-4d1b-a777-f5671a643c7e")
+		(property "Reference" "C73"
+			(at 257.175 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 257.175 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 257.5052 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C14663"
+			(at 257.5052 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 257.5052 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 257.5052 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 256.54 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 256.54 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "C73")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 256.54 271.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "328e79c9-8eec-491d-9927-e3101bed08ea")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 256.54 279.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8fef9a5b-c3e6-4247-98c8-8ec036d57ce9")
+		(property "Reference" "#PWR221"
+			(at 256.54 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 256.54 283.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 256.54 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 256.54 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 256.54 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR221")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "FEEDBACK / DECAY"
+		(at 267.16 268.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a0984f6b-cfc0-4642-9fd9-980a288cf4d3")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 297.18 271.78 180)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f3827a39-a09e-4f82-8179-151a6ae6cbde")
+		(property "Reference" "RV3"
+			(at 301.625 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "50k B"
+			(at 299.72 271.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "fx-parts:Potentiometer_CTR_R0902_Vertical"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C18213417"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "R09022N0-FB20B7.0-B503-000"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "CTR"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Potentiometer"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Device" "R"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Type" "POT"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+			(at 297.18 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "RV3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 267.97) (xy 297.18 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c87941eb-1702-4572-a744-73b71b0279e7")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 297.18 265.43 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afec68a2-05bd-49f2-bba9-be27b00d950b")
+		(property "Reference" "#PWR222"
+			(at 297.18 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "+3V3"
+			(at 297.18 261.874 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 297.18 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 297.18 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR222")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 275.59) (xy 297.18 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4985d553-3928-474b-81c6-4bcaaaa3ce95")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 297.18 278.13 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d925620-3435-45c5-8cda-f207442452b1")
+		(property "Reference" "#PWR223"
+			(at 297.18 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 297.18 281.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 297.18 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 297.18 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR223")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 293.37 271.78) (xy 289.56 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ad30881-f182-4929-bfc7-18503fa98950")
+	)
+	(wire
+		(pts
+			(xy 289.56 271.78) (xy 279.4 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76d37bd1-77f3-411f-a0a5-03d74350577c")
+	)
+	(label "KNOB_TONE"
+		(at 279.4 271.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19677db9-adc5-4bda-abef-671bb50a869f")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 289.56 275.59 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7b087bed-8987-404f-a21f-80bef05ebe9a")
+		(property "Reference" "C74"
+			(at 290.195 273.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 290.195 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 290.5252 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C14663"
+			(at 290.5252 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 290.5252 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 290.5252 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 289.56 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 289.56 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "C74")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 289.56 271.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d6468080-ce6c-4ecb-99d0-fc1559f63292")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 289.56 279.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2f1d55d1-57b0-4713-85bf-74ba45c02d9f")
+		(property "Reference" "#PWR224"
+			(at 289.56 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 289.56 283.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 289.56 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 289.56 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 289.56 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR224")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "TONE"
+		(at 300.18 268.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d08f5ff8-c140-46cc-b60d-a7ab8da7c5a9")
+	)
+	(text "KNOBS (ADR-015): CTR R0902 50k B on the panel.\nCW end to +3V3, the ADC reference (ratiometric).\nWiper with 100n to GPIO43-45 = ADC3-5 (3.3 V only).\nClockwise = more, as on the effect bricks."
+		(at 210.82 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4284f24c-650e-4115-bb0b-070dadcc50a4")
 	)
 )

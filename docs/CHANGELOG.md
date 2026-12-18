@@ -5,6 +5,17 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
 
 ## 18 Dec 2026
 
+- **Control brick panel with three knobs; its SMD parts on the bottom side**
+  ([ADR-015](decisions/ADR-015-control-panel-knobs.md)). ICD-2 1.3: knobs LEVEL / FEEDBACK-DECAY / TONE at
+  (14 / 34 / 54, 15), TAP (75, 15), SYNC / AUTO (20 / 42, 35) with 3 mm LEDs beside them, POWER (66, 35), BEAT above
+  TAP; display module 12 mm to the left (x 2.5-65.7), J8 at x = 4.5, standoffs H4-H7 moved; encoder (BEAT, menu) at
+  (80, 66). Requirements: MFG-001 "SMD on one side", MECH-003, CTL-008 reworded, CTL-014 new. Control schematic
+  rev 0.6: RV1-RV3 50 k (CTR R0902, as the effect bricks) from +3V3 to GND, wipers to GPIO43-45 (ADC3-5) with
+  C72-C74 100 nF; SW1-SW3 K2-1102DP-S3SW-04 (THT, 6 x 6 x 13); D2-D5 3 mm THT LEDs. Board: panel parts, J8 and
+  H4-H7 at their new places, every SMD footprint flipped to the bottom (placement still to do). Firmware: the knobs
+  set the master effect live (read at about 42 Hz, smoothed, hysteresis; not saved), encoder turn = division,
+  push + turn = effect, click = on / off, TAP held + turn = tempo nudge. OI-34 opened (switch pin spacing, LED
+  listings, J8 between H4 / H6).
 - **CLK_COUNT pull-up 2.2 k** (ICD-1 1.1, control schematic rev 0.5): R13 10 k -> 2.2 k (C4190, the part of R39 / R40).
   A PT2399 brick's /16 clock reaches about 1.4 MHz at its shortest delay; with 10 k the rising edge would cross
   the input threshold within the 0.36 us high time only below about 70 pF of bus capacitance, close to a full
