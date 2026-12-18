@@ -21,7 +21,10 @@ SOCKET = (83.0, 2.0, 14.2, 33.4)                       # J2 body incl. 2.2 mm ov
 PEG_BOSSES = (88.0, 55.0, 7.0, 35.0)                   # under the PCB, right wall
 TAP, SYNC_SW, AUTO_SW = (18, 16), (42, 16), (60, 16)
 LEDS = {"BEAT": (18, 28), "SYNC": (42, 25), "AUTO": (60, 25), "POWER": (76, 25)}
-DISPLAY = (50, 66, 51.8, 36.2)                         # 2.0 in IPS panel: centre x, y, width, height
+DISPLAY_MODULE = (14.5, 48.0, 63.2, 36.2)              # HS20S010B module PCB: left x, front y, width, depth (ICD-2 5)
+DISPLAY_VISIBLE = (22.54, 50.5, 40.86, 30.6)           # its visible area: left x, front y, width, depth
+DISPLAY_HEADER_X, DISPLAY_PIN1_Y = 16.5, 54.67          # J8 1 x 10 at 2.54 mm, pin 1 at the front
+DISPLAY_STANDOFFS = [(17.5, 51.0), (74.7, 51.0), (17.5, 81.2), (74.7, 81.2)]   # H4-H7, M2.5 x 7 mm
 TEMPO = (86, 46)                                       # encoder EC11E with push (replaces the TEMPO pot)
 
 # --- proposed here ---------------------------------------------------------------------------------------------------
@@ -63,16 +66,21 @@ def top_view(ax):
     for x, y, w, h, label, colour in TOP_BLOCKS:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3", fc=colour, ec="#555", alpha=0.75))
         ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=6)
-    cx, cy, w, h = DISPLAY
-    ax.add_patch(Rectangle((cx - w / 2, cy - h / 2), w, h, fc="#7b2d26", ec="k", alpha=0.45))
-    ax.text(cx, cy, "2.0 in IPS (50, 66), in a lid pocket\nunder it on the PCB: AUDIO\nES8388, 2 x NE5532, MCP6002 (SMD < 2 mm)",
-            color="k", ha="center", va="center", fontsize=6.5)
-    # display ZIF J8 left of the panel (17 Dec 2026): the tail leaves the panel's left short edge
-    ax.add_patch(Rectangle((5.5, 61.5), 4.7, 9.0, fc="#ffffff", ec="k", lw=1.2, zorder=5))
-    ax.text(7.85, 66, "J8", ha="center", va="center", fontsize=6, zorder=6)
-    ax.add_patch(Rectangle((10.2, 62.75), 13.9, 6.5, fc="#f4d35e", ec="#b08900", alpha=0.9, zorder=4))
-    ax.text(17.2, 66, "tail", ha="center", va="center", fontsize=5.5, zorder=6)
-    ax.text(7.85, 72.2, "pin 1\nrear", ha="center", va="bottom", fontsize=5, zorder=6)
+    # display module HS20S010B on 7 mm standoffs (ADR-014): parts under it 6 mm max
+    mx, my, mw, mh = DISPLAY_MODULE
+    ax.add_patch(Rectangle((mx, my), mw, mh, fc="#1f6f8b", ec="k", alpha=0.25, zorder=4))
+    vx, vy, vw, vh = DISPLAY_VISIBLE
+    ax.add_patch(Rectangle((vx, vy), vw, vh, fc="#7b2d26", ec="k", alpha=0.35, zorder=4))
+    ax.text(vx + vw / 2, vy + vh / 2, "display module HS20S010B on 7 mm standoffs\nvisible area centre (43, 65.8)\n"
+            "under it: AUDIO ES8388, 2 x NE5532,\nMCP6002 (SMD < 2 mm); parts 6 mm max",
+            color="k", ha="center", va="center", fontsize=6, zorder=6)
+    for n in range(10):
+        ax.add_patch(Circle((DISPLAY_HEADER_X, DISPLAY_PIN1_Y + 2.54 * n), 0.6, fc="#b08900", ec="k", lw=0.5, zorder=6))
+    ax.text(DISPLAY_HEADER_X + 1.5, DISPLAY_PIN1_Y + 11.4, "J8", ha="left", va="center", fontsize=6, zorder=6)
+    ax.text(DISPLAY_HEADER_X, DISPLAY_PIN1_Y - 1.4, "pin 1", ha="center", va="top", fontsize=5, zorder=6)
+    for x, y in DISPLAY_STANDOFFS:
+        ax.add_patch(Circle((x, y), 2.9, fill=False, ec="#1f6f8b", ls=":", zorder=6))
+        ax.add_patch(Circle((x, y), 1.35, fill=False, ec="#000", zorder=6))
     ax.text(13, 56, "MCU: RP2350B,\ncore regulator\n(Pico 2 layout),\ncrystal, flash", ha="center", va="center", fontsize=5.5, zorder=6)
     ax.text(13, 82, "optional PSRAM,\nSWD J7 behind", ha="center", va="center", fontsize=5.5, zorder=6)
     ax.add_patch(Circle(TAP, 6, fc="#ddd", ec="k"))

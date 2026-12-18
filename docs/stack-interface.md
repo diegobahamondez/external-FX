@@ -22,5 +22,5 @@ that date is kept unchanged in `old/docs/stack-interface_2026-12-18.md`. Code co
 | 8 Future bricks | [product requirements 7](product-requirements.md#7-roadmap-after-v1), DAC addresses in [ICD-1 section 7](interfaces/ICD-1-brick-connector.md#7-i2c-address-map) |
 | 9 Manufacturing and cost | [manufacturing.md](manufacturing.md), [ADR-012](decisions/ADR-012-manufacturing-jlcpcb.md) |
 | 10 Prototyping with a Pico 2 | [test plan 1](verification/test-plan.md#1-prototyping-with-a-raspberry-pi-pico-2) |
-| 11 Open items (numbers kept) | [open-items.md](open-items.md) as OI-n; item 18 results in [analyses 6](verification/analyses.md#6-master-effect-on-one-rp2350-core), item 19 in [analyses 7](verification/analyses.md#7-display-tail-and-pin-order) |
+| 11 Open items (numbers kept) | [open-items.md](open-items.md) as OI-n; item 18 results in [analyses 6](verification/analyses.md#6-master-effect-on-one-rp2350-core); item 19 (display tail) closed: the display became a module ([ADR-014](decisions/ADR-014-display-module.md)), its fit is OI-30 |
 | Appendix: echo v1 as built | `old/docs/echo-v1-uno-stack.md` |

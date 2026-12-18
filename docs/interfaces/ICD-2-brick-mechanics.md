@@ -2,7 +2,7 @@
 
 | Doc | Revision | Status | Date |
 | --- | --- | --- | --- |
-| ICD-2 | 1.0 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
+| ICD-2 | 1.1 | Agreed (test print pending, OI-2) | 18 Dec 2026 |
 
 Sizes, heights and positions every board and every printed body must respect. Drawing: `docs/brick-standard.png`,
 drawn by `docs/tools/draw_brick_standard.py` from these numbers. Derived from the CTR R0902 pot drawing
@@ -83,8 +83,9 @@ a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
 | --- | --- |
 | TAP (12 mm cap) / SYNC / AUTO | (18, 16) / (42, 16) / (60, 16) |
 | LEDs BEAT / SYNC / AUTO / POWER | (18, 28) / (42, 25) / (60, 25) / (76, 25) |
-| Display 2.0 in IPS (51.8 x 36.2 x 2.05 mm) in a lid pocket | centre (50, 66): x 24-76, y 48-84; window about 42.8 x 32.6 |
-| Display ZIF J8 (tail leaves the panel's left short edge) | about (7-10, 66), mouth towards the panel (+x), pin 1 to the rear; mouth 11-16 mm left of the glass edge |
+| Display module HS20S010B (PCB 63.2 x 36.2, 2.5 mm thick at most), header edge to the left | module x 14.5-77.7, y 48.0-84.2; visible area x 22.5-63.4, y 50.5-81.1 (centre (43.0, 65.8)) |
+| Display header J8, 1 x 10 at 2.54 mm | x = 16.5, pin 1 at the front: y = 54.67 + 2.54 (n - 1), pin 10 at y = 77.53 |
+| Display standoff holes H4-H7, M2.5 (2.7 mm) | (17.5, 51.0), (74.7, 51.0), (17.5, 81.2), (74.7, 81.2): 57.2 x 30.2 apart, keep 6 mm diameter clear on both sides |
 | Encoder (EC11E, push) | (86, 46) |
 | FX IN L / FX IN R / FX OUT L / FX OUT R: RCA jacks under the PCB, rear wall | x = 35 / 49 / 64 / 78, leg row at y = 92.5, bodies y 85.5-92.5, barrels 5 mm past the PCB edge |
 | SWD header J7 (right angle), rear wall behind a slot | about x 16, y 92 |
@@ -95,10 +96,12 @@ a slot, **left** = DC jack (no brick connector there), **right** = brick socket.
 - RCA jacks: body 11.0 W x 12.0 H x 14.5 D, jack centre 6.6 mm from the board: too tall for the 9.5 mm above the
   PCB, so they hang under it (footprint on the B side); jack centre at z = 8.3 mm. The rear wall needs a recess
   around each barrel (about 2.5 mm stands out of the 2 mm wall otherwise, too little for a plug's outer sleeve).
-- Display mounting: a pocket in the lid's underside (panel outline + 0.25 mm), a window about 42.8 x 32.6 mm with a
-  1 mm lip, the panel pressed against the lip by a 1 mm foam pad on a printed cradle (about 7 mm) standing on a few
-  small posts between the audio parts. The pocket has a slot on the left short edge for the tail; the cradle leaves
-  the bend free.
+- Display mounting: the module screws to the PCB on four M2.5 x 7 mm standoffs, so it is held with or without a
+  case. Its glass top is then at 7 + 2.5 = 9.5 mm, the panel underside. The lid needs only a window over the visible
+  area, about 42.9 x 32.6 mm (x 21.5-64.4, y 49.5-82.1); a thin foam gasket around it takes up the module's
+  thickness tolerance. No pocket, slot or cradle.
+- Under the module (x 14.5-77.7, y 48.0-84.2): parts 6 mm high at most. The screw heads of the rear standoffs stand
+  under the PCB (M2.5 pan head 4.5 mm, y up to 83.5), clear of the RCA bodies from y 85.5.
 - Encoder bushing stands higher above the PCB than the pot's 11.5 mm: check against the panel (OI-20).
 
 ## 6. End cap (PCB 13 x 40)

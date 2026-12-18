@@ -5,6 +5,12 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
 
 ## 18 Dec 2026
 
+- **Display as a module on its own PCB** ([ADR-014](decisions/ADR-014-display-module.md), supersedes ADR-009): the
+  HS20S010B (C5329586) replaces the bare HS20HS072RX panel and its FH34SRJ ZIF, so the first boards work without a
+  case. ICD-2 1.1: module position, header J8 and standoff holes H4-H7, lid window only. Control schematic rev 0.4:
+  J8 is a 1 x 10 2.54 mm header (module pin order), DISP_BL from GPIO24 straight to BLK; Q1, R65, R66, R67 removed;
+  H4-H7 added. One Extended part fewer; +3V3 now carries the backlight (about 30 mA), +5V about 110 mA. OI-19 closed
+  (no tail), OI-30 opened (module in hand, brightness). Analyses 7 now covers the module's fit and height.
 - **Documentation restructured** to requirements / interfaces / design / decisions / verification. Nothing was
   dropped: `docs/stack-interface.md` is now a map from its old sections to the new files; its full text as of
   this date is kept in `old/docs/stack-interface_2026-12-18.md`. The echo v1 UNO-stack appendix moved to

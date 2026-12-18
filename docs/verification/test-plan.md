@@ -28,7 +28,7 @@ the same Pico SDK.
 | 2.2 | A panel with one pot: bushing fit (measure the CTR bushing diameter), knob grip on 8.5 mm of shaft | MECH-004, OI-3 |
 | 2.3 | Encoder bushing height against the panel | OI-20 |
 | 2.4 | Left-wall cover and the rear-wall openings of the standalone variant | MECH-006 |
-| 2.5 | Control brick lid: display pocket, slot, window, cradle height, with a panel in hand; tail "1" marking, 20.7 mm length, exit position, bend | OI-19 |
+| 2.5 | Control brick lid with a display module in hand: hole spacing and diameter, module on 7 mm standoffs puts the glass at the panel underside, window over the visible area, foam gasket | OI-30 |
 
 ## 3. Control brick bring-up
 

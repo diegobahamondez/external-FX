@@ -12,7 +12,7 @@ cost ([ADR-012](decisions/ADR-012-manufacturing-jlcpcb.md)). Requirements MFG- i
 1. **Economic PCBA, top side only.** 5 PCBs of each design, 3 assembled (the minimum is 2), 2 shipped bare as spares.
 2. **JLCPCB places the SMD parts only.** Every SMD part is Basic or Preferred Extended unless no such part can do the
    job. Each Extended part costs 3.07 USD per order: list it in section 3 with its reason.
-3. **Hand-soldered, through hole:** pots, brick connectors, display panel, encoder, jacks, DC jack, SWD header. Their
+3. **Hand-soldered, through hole:** pots, brick connectors, display module, encoder, jacks, DC jack, SWD header. Their
    footprints are not marked for the assembly BOM / CPL. Bought new (LCSC, shipped with the JLCPCB order where
    possible). SMD tactile switches (TS-1187A) and 0805 LEDs are assembled. The parts in `old/ordered_components.csv`
    stay as prototyping spares.
@@ -57,7 +57,6 @@ Status in the JLCPCB library read 16 Dec 2026; confirm on each part page.
 | DSP brick processor | | RP2040 (C2040): no Basic equivalent |
 | Control brick processor | | RP2350B (C42415655): 48 GPIO, M33 with DSP / FPU for the master effect |
 | Control brick core inductor | | Abracon AOTA-B201610S3R3-101-T (C42411119): the part Raspberry Pi specifies (polarity marked) |
-| Control brick display connector | | Hirose FH34SRJ-12S-0.5SH(50) (C424659): 0.5 mm ZIF, top and bottom contacts |
 | Control brick optional PSRAM | | APS6404L-3SQR-SN (C5333729): footprint only, not fitted by default |
 
 Hand-soldered parts (bought at LCSC):
@@ -66,14 +65,14 @@ Hand-soldered parts (bought at LCSC):
 | --- | --- | --- |
 | Brick connector header HCTL PZ254-2-13-W-8.5 | C2894993 | about 0.54 USD; 1458 in stock on 16 Dec 2026 |
 | Brick connector socket HCTL PM254-2-13-W-8.5 | C2897433 | about 0.54 USD; only 246 in stock on 16 Dec 2026: buy with the first order (OI-8). Second source Hong Cheng HC-PM254-8.5H-2x13PW (C22373937), drawing to check (OI-11) |
-| Display HS20HS072RX 2.0 in IPS | C5329582 | 3.51 USD; 4263 in stock on 17 Dec 2026 |
+| Display module HS20S010B 2.0 in IPS, on its own PCB ([ADR-014](decisions/ADR-014-display-module.md)) | C5329586 | 5.47 USD; only 81 in stock on 18 Dec 2026: buy with the first order (OI-30). Plus a 1 x 10 long-pin header and four M2.5 x 7 mm standoffs with 8 screws |
 | Encoder Alps EC11E15244G1 | C370970 | |
 | RCA jacks Same Sky RCJ-013 white / RCJ-012 red | C4992378 / C4991691 | about 1.4-1.8 USD each; numbers and prices from a search, confirm on the listings (OI-17) |
 | 3.5 mm jack PJ-307 (standalone builds) | C2939173 | |
 | DC jack XKB DC-005 | C381116 | body size to confirm (OI-17) |
 | Pots | see [ADR-013](decisions/ADR-013-panel-pots.md) | CTR stock was about 800 across two LCSC numbers |
 
-Extended parts per order: control brick 4 (RP2350B, ES8388, AOTA inductor, FH34SRJ; 5 with the PSRAM); DSP brick 2
+Extended parts per order: control brick 3 (RP2350B, ES8388, AOTA inductor; 4 with the PSRAM); DSP brick 2
 (RP2040, ES8388); echo / delay brick as the echo v1 (PT2399 and its divider / logic parts, to recount in v2).
 
 ## 4. Cost estimate (16-18 Dec 2026)

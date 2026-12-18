@@ -14,8 +14,9 @@ in `attachments/`.
 | [ADR-006](ADR-006-grounds.md) | Grounds: one A GND / D GND join per brick | 16 Dec 2026 |
 | [ADR-007](ADR-007-dsp-brick-rp2040.md) | Reverb as a reprogrammable DSP brick on an RP2040 | 16 Dec 2026 |
 | [ADR-008](ADR-008-control-brick-rp2350b.md) | Control brick on an RP2350B with its own master effect | 17 Dec 2026 |
-| [ADR-009](ADR-009-display.md) | 2.0 in colour IPS display | 17 Dec 2026 |
+| [ADR-009](ADR-009-display.md) | 2.0 in colour IPS display (superseded by ADR-014) | 17 Dec 2026 |
 | [ADR-010](ADR-010-control-brick-jacks.md) | Four RCA jacks on the control brick, DC jack on the left wall | 17 Dec 2026 |
 | [ADR-011](ADR-011-end-cap-pcb.md) | End cap as its own bare through-hole PCB | 18 Dec 2026 |
 | [ADR-012](ADR-012-manufacturing-jlcpcb.md) | Manufacturing: JLCPCB Economic PCBA, SMD only | 16 Dec 2026 |
 | [ADR-013](ADR-013-panel-pots.md) | Panel pots: CTR 9 mm linear, Bourns PTV09A-4 log | 16 Dec 2026 |
+| [ADR-014](ADR-014-display-module.md) | Display as a module on its own PCB (HS20S010B), screwed down | 18 Dec 2026 |

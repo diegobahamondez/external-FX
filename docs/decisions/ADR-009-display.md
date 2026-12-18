@@ -2,7 +2,7 @@
 
 | Status | Date |
 | --- | --- |
-| Accepted | 17 Dec 2026 |
+| Accepted; superseded by [ADR-014](ADR-014-display-module.md) on 18 Dec 2026 (same glass, as a module on its own PCB) | 17 Dec 2026 |
 
 ## Context
 

@@ -2,13 +2,13 @@
 
 | Doc | Board revision | Status | Date |
 | --- | --- | --- | --- |
-| DES-CTL | schematic rev 0.3 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; layout next | 18 Dec 2026 |
+| DES-CTL | schematic rev 0.4 (`kicad/control/control.kicad_sch`, A2; netlist `kicad/control/control.net`) | Schematic ERC clean; layout next | 18 Dec 2026 |
 
 How the control brick meets its requirements (CTL-, AUD-, PWR- in [requirements](../requirements.md)). Interfaces:
 [ICD-1](../interfaces/ICD-1-brick-connector.md) (bus), [ICD-2](../interfaces/ICD-2-brick-mechanics.md) (positions),
 [ICD-3](../interfaces/ICD-3-dsp-brick-i2c.md) (DSP bricks), [ICD-4](../interfaces/ICD-4-mixer.md) (mixer). The
 schematic is the master for designators and values; this file explains them. Rationale:
-[ADR-008](../decisions/ADR-008-control-brick-rp2350b.md), [ADR-009](../decisions/ADR-009-display.md),
+[ADR-008](../decisions/ADR-008-control-brick-rp2350b.md), [ADR-014](../decisions/ADR-014-display-module.md),
 [ADR-010](../decisions/ADR-010-control-brick-jacks.md).
 
 ## 1. Function
@@ -94,19 +94,32 @@ parts (no standalone-only parts on this board).
 
 ## 3. Display
 
-- HS20HS072RX (LCSC C5329582): 2.0 in IPS, 240 x 320, ST7789, 4-wire SPI, 3.3 V logic, outline 51.8 x 36.2 x
-  2.05 mm, visible 40.8 x 30.6 mm (`docs/reference/HS20HS072RX_C5329582.pdf`). Fitted by hand.
-- J8: Hirose FH34SRJ-12S-0.5SH(50) (C424659, Extended), 12 pins at 0.5 mm, back flip, contacts top and bottom.
-  Footprint `fx-parts:Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal` drawn from the Hirose catalog
-  (`docs/reference/Hirose_FH34SRJ.pdf`). Panel pin n = J8 pin n. The ZIF takes 20-30 insertions.
-- **Tail and pin order:** the tail leaves a short (36.2 mm) edge, roughly centred, 20.7 mm past the outline, 12
-  contacts over 6.5 mm. With J8 left of the panel, mouth facing the panel, pad 1 to the rear, the order matches as
-  drawn. A tail looping back under the panel into a J8 facing the other way would reverse it (pin n = panel pin
-  13 - n). Worked out in [analyses](../verification/analyses.md#7-display-tail-and-pin-order); position and lid
-  pocket in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95).
-- The image orientation is a MADCTL setting: the panel may also sit rotated 180 degrees if the layout prefers.
-- Backlight: 4 white LEDs in parallel (3.0 V, 80 mA max): 47 ohm 0805 from +5V = about 42 mA, switched by Q1
-  AO3400A (Basic) on the cathode side, PWM from GPIO24.
+- Module HS20S010B (LCSC C5329586): 2.0 in IPS, 240 x 320, ST7789V2, 4-wire SPI, 3.3 V, visible 40.86 x 30.6 mm,
+  on its own PCB 63.2 x 36.2 mm, 2.5 mm thick at most, four corner holes 57.2 x 30.2 mm apart
+  (`docs/reference/HS20S010B_C5329586.pdf`). Fitted by hand.
+- J8: 1 x 10 pin header at 2.54 mm, footprint `Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical`. The
+  module is soldered on with a long-pin header (the plastic on this PCB, at least 7 mm of pin above the plastic; a
+  standard header's 6 mm only reaches 0.3 mm through the module), pins trimmed. Module pin n = J8 pin n:
+
+| J8 | Module | Net |
+| --- | --- | --- |
+| 1 | GND | GND |
+| 2 | VCC | +3V3 |
+| 3 | SCL | DISP_SCK (GPIO14) |
+| 4 | SDA | DISP_MOSI (GPIO15) |
+| 5 | RES | DISP_RST (GPIO12) |
+| 6 | DC | DISP_DC (GPIO16) |
+| 7 | CS | DISP_CS (GPIO17) |
+| 8 | BLK | DISP_BL (GPIO24, PWM) |
+| 9 / 10 | FSO / FCS (font IC, not fitted) | open |
+
+- Mounting: H4-H7, four M2.5 x 7 mm female-female standoffs, so the module is held with or without a case; glass
+  top at the panel underside. Positions in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-brick-pcb-95-x-95),
+  fit and heights in [analyses 7](../verification/analyses.md#7-display-module-fit-and-height).
+- The image orientation is a MADCTL setting: the module may also sit rotated 180 degrees if the layout prefers.
+- Backlight: on the module, 4 white LEDs in parallel (3.0 V, 80 mA typical) from VCC through 10 ohm and an S8050;
+  BLK drives its base through 1 k and has a 10 k pull-up, so the backlight is on when BLK floats (boot) and follows
+  the PWM from GPIO24 after. From +3V3 the LEDs get about 30 mA: dimmer than their rating (OI-30).
 
 ## 4. Controls
 
@@ -160,15 +173,15 @@ codec divider to GNDA):
 | Rail | From | Loads |
 | --- | --- | --- |
 | +12V | DC jack (12 V regulated, centre positive) -> D1 SS14 | VIN for the bricks, NE5532s, L78M05 |
-| +5V | L78M05 | bus pull-ups, +5V_REF, POWER LED, display backlight (42 mA), U2 |
-| +3V3 | U2 AMS1117-3.3 | RP2350B, flash, codec digital, display logic, MCP6002, LEDs (about 100 mA, estimated) |
+| +5V | L78M05 | bus pull-ups, +5V_REF, POWER LED, U2 |
+| +3V3 | U2 AMS1117-3.3 | RP2350B, flash, codec digital, display module with its backlight (about 40 mA), MCP6002, LEDs (about 130 mA, estimated) |
 | +3.3VA | +3V3 through 10 ohm | codec analog |
 | +1V1 | RP2350B internal switching regulator, L1 | RP2350B core |
 
 - Never above 12 V on the DC jack.
 - D1 carries the whole stack: control brick about 0.18 A, about 0.1 A per DSP brick, so about 0.7 A with five DSP
   bricks: within its 1 A but about 0.3 W. SS34 (C8678, Basic, 3 A, same footprint) gives margin (OI-23).
-- L78M05: about 150 mA on +5V, (11.6 V - 5 V) x 0.15 A = 1.0 W. Generous copper under its tab, or a buck (OI-21).
+- L78M05: about 110 mA on +5V, (11.6 V - 5 V) x 0.11 A = 0.73 W. Generous copper under its tab, or a buck (OI-21).
 - U2 has only ceramic output capacitors (10 uF + 100 nF), as on the DSP brick: check for oscillation (OI-24).
 - GND and GNDA joined once, at NT1, at the jacks.
 
@@ -190,7 +203,7 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 | Block | Zone (x, y) | Contents |
 | --- | --- | --- |
 | POWER | x 3-26, y 33-49, front-left near the DC jack | SS14, L78M05 with tab copper, AMS1117-3.3, input caps |
-| MCU | x 3-24, y 50-90, left-rear | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM, J8 |
+| MCU | x 3-24, y 50-90, left-rear | RP2350B, its regulator laid out as the Pico 2, crystal, flash, optional PSRAM, J8 (x = 16.5) and H4 / H6 |
 | AUDIO | x 26-76, y 50-84, under the display, next to the RCA jacks | ES8388, 2 x NE5532, MCP6002 and their R / C, all SMD under 2 mm |
 | Bus parts | x 66-82, y 3-21, left of the socket | SEL / SYNC_OFF 1 k and 4.7 k, I2C 4.7 k, CLK_COUNT 10 k, ladder R14 / R15, C7 / C8, R16 |
 
@@ -199,7 +212,9 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
   NT1 and a GNDA area sit at the jacks.
 - **Copy the Pico 2 core-regulator layout exactly** (Raspberry Pi insists); L1 stays on the MCU side, as far from
   the codec as the board allows.
-- The display cradle stands on a few small printed posts between the audio parts.
+- The display module covers x 14.5-77.7, y 48.0-84.2 on 7 mm standoffs: parts under it 6 mm high at most. Its
+  front-right standoff H5 at (74.7, 51.0) leaves only about 0.3-0.6 mm between its 5 mm hex and the encoder's
+  nearest pin pad: check in the layout, or turn the hex.
 
 ## 11. Firmware notes
 
@@ -211,7 +226,7 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 
 ## 12. Parts that need attention
 
-Extended parts (3.07 USD loading fee each per order): RP2350B, ES8388, AOTA inductor, FH34SRJ; 5 with the PSRAM.
-Hand-soldered (through hole): J2 brick socket, J3-J6 RCA, DC jack, J7, encoder, display. The TS-1187A switches and
-0805 LEDs are SMD and assembled by JLCPCB.
+Extended parts (3.07 USD loading fee each per order): RP2350B, ES8388, AOTA inductor; 4 with the PSRAM.
+Hand-soldered (through hole): J2 brick socket, J3-J6 RCA, DC jack, J7, encoder, display module on J8 with its four
+standoffs. The TS-1187A switches and 0805 LEDs are SMD and assembled by JLCPCB.
 Full rules and costs: [manufacturing](../manufacturing.md).

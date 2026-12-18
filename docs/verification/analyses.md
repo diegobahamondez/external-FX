@@ -85,8 +85,8 @@ $$20\log_{10}\frac{18.0}{18.0 + 0.47} = -0.22\ \text{dB per joint},\qquad 20\log
 
 | Item | Estimate |
 | --- | --- |
-| Control brick +5V load | about 150 mA: L78M05 (11.6 V - 5 V) x 0.15 A = 1.0 W (OI-21) |
-| Control brick +3V3 load | about 100 mA |
+| Control brick +5V load | about 110 mA: L78M05 (11.6 V - 5 V) x 0.11 A = 0.73 W (OI-21) |
+| Control brick +3V3 load | about 130 mA, display backlight included; AMS1117 (5 V - 3.3 V) x 0.13 A = 0.22 W |
 | Control brick from +12V | about 0.18 A |
 | DSP brick | about 80 mA from VIN; L78M05 about 0.5 W, AMS1117 0.14 W |
 | Stack with 5 DSP bricks | about 0.7 A through the control brick's diode: SS14 (1 A) about 0.3 W in SMA; SS34 (3 A) gives margin (OI-23) |
@@ -109,24 +109,29 @@ All of it runs from SRAM. Not modelled: SRAM contention from the other core and 
 then the hall stays under about 70 %. The DSP brick's RP2040 core runs the same hall at about 53 % at 200 MHz. To
 confirm on a Pico 2 with `firmware/bench-pico2/bench_pico2.uf2` (OI-18).
 
-## 7. Display tail and pin order
+## 7. Display module fit and height
 
-Worked out from the drawings 17 Dec 2026: `docs/reference/HS20HS072RX_C5329582.pdf` p.10
-(`img/HS20HS072RX_outline_p10.png`), `docs/reference/Hirose_FH34SRJ.pdf` p.3-4 (`img/FH34SRJ_p3.png`), footprint
-`fx-parts:Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal`.
+From the HS20S010B drawing, 18 Dec 2026 (`docs/reference/HS20S010B_C5329586.pdf` p.6, `img/HS20S010B_drawing.png`).
+The hole spacing across the short side is not dimensioned: 30.2 mm was measured off the drawing (+-0.2 mm). Confirm
+the holes, their diameter (drawn 3.2 mm) and the thickness with a module in hand (OI-30).
 
-![Tail entry](img/display-tail-entry.png)
+![HS20S010B drawing](img/HS20S010B_drawing.png)
 
-- The tail leaves a **short (36.2 mm) edge** of the panel, roughly centred, 20.7 mm past the glass, contacts 3.5 mm
-  long.
-- Display face up, tail pointing left: panel pin 1 is at the rear (the drawing's back view shows the mirror). The
-  FH34SRJ contacts top and bottom, so the contact face does not matter.
-- Folding the tail never changes the left-right order seen from above; only the connector's rotation does. With the
-  footprint (contact 1 at +x, FPC from +y) and panel pin n = J8 pin n:
-  - **A. Tail travels away from the panel into J8: order correct** (chosen). J8 mouth about 11-16 mm past the glass
-    edge (drop about 7.5 mm: 7 mm cradle + 1 mm foam, about 3 mm inserted).
-  - **B. Tail U-turns under the panel into J8: order reversed** (J8 pin n = panel pin 13 - n).
-- To confirm with a panel in hand (OI-19).
+- **Module, seen from above with the header edge to the left** (ICD-2 coordinates, left edge at x = 14.5, front
+  edge at y = 48.0): PCB 63.2 x 36.2; holes 3.0 mm in from each edge, 57.2 x 30.2 apart; header row 2.0 mm in from
+  the left edge, pin 1 6.67 mm from the front edge; glass 51.8 mm long from 5.94 mm; visible area 40.86 x 30.6 from
+  8.04 mm (x) and 2.5 mm (y), so centred at (43.0, 65.8).
+- **Height:** module 2.5 mm at most (PCB 1.2 mm). On 7 mm standoffs the glass top is at 9.5 mm, the panel underside
+  (ICD-2 section 3). Parts under the module 6 mm at most.
+- **Header:** plastic on the control PCB (2.5 mm), short pins through it (1.4 mm below, within the 2 mm rule); the
+  module's PCB spans 7.0-8.2 mm, so the pins need more than 6.7 mm above the plastic: a long-pin header, trimmed.
+- **Encoder** at (86, 46): bushing (7 mm) from x = 82.5 and body from x = 80, the module ends at x = 77.7. The
+  front-right standoff H5 at (74.7, 51.0) with a 5 mm hex (2.9 mm to its corners) leaves about 0.3-0.6 mm to the
+  encoder's nearest 2 x 2 mm pin pad (2.5 mm off the shaft): tight, check in the layout.
+- **RCA jacks** (bodies under the PCB from y = 85.5): the rear standoff screws (M2.5 pan head 4.5 mm) reach y = 83.5.
+- **Backlight:** the module feeds its 4 LEDs from VCC through 10 ohm and an S8050. From +3V3, about
+  (3.3 V - 0.15 V - 2.85 V) / 10 ohm = 30 mA (20-40 mA with the LEDs' and transistor's spread), against 80 mA typical
+  in the datasheet: dimmer, to judge on the bench (OI-30). The bare-panel design gave 42 mA from +5V.
 
 ## 8. BPM detector filter
 

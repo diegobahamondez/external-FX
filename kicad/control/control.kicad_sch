@@ -5,8 +5,8 @@
 	(paper "A2")
 	(title_block
 		(title "Control brick (RP2350B, ES8388 master effect, 2.0 in IPS)")
-		(date "2026-12-17")
-		(rev "0.3")
+		(date "2026-12-18")
+		(rev "0.4")
 		(company "external-FX")
 		(comment 1 "Contract: docs/stack-interface.md sections 1a, 1b, 2 and 5")
 		(comment 2 "Standalone = control brick + end cap. No standalone-only parts.")
@@ -11224,6 +11224,396 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x10"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x10"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x10_1_1"
+				(rectangle
+					(start -1.27 11.43)
+					(end 1.27 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 10.287)
+					(end 0 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -12.573)
+					(end 0 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 10.16 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -12.7 0)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x13_Odd_Even")
@@ -14433,7 +14823,7 @@
 		(lib_id "Device:NetTie_2")
 		(at 43.18 147.32 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "048e7c64-164f-4e3c-9100-0ef2cd56328d")
@@ -14665,7 +15055,7 @@
 		(lib_id "Mechanical:MountingHole")
 		(at 78.74 149.86 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "c2da5e86-b04d-44e5-97b1-2b0ad6ca787c")
@@ -14725,7 +15115,7 @@
 		(lib_id "Mechanical:MountingHole")
 		(at 88.89999999999999 149.86 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "f2568155-2451-4057-b7a6-bfa6850fa9a1")
@@ -14785,7 +15175,7 @@
 		(lib_id "Mechanical:MountingHole")
 		(at 99.06 149.86 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "c20d982a-c2f5-40da-954e-f563092a79c0")
@@ -19519,7 +19909,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C4992378"
+		(property "LCSC" "C4992678"
 			(at 45.72 95.25 0)
 			(effects
 				(font
@@ -19537,7 +19927,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "RCJ-013"
+		(property "MPN" "RCJ-011"
 			(at 45.72 95.25 0)
 			(effects
 				(font
@@ -19555,7 +19945,7 @@
 			)
 			(hide yes)
 		)
-		(property "Description" "RCA jack, white, right angle, through hole, mounted under the PCB at the rear wall"
+		(property "Description" "RCA jack, black, right angle, through hole, mounted under the PCB at the rear wall"
 			(at 45.72 100.33 0)
 			(effects
 				(font
@@ -19739,7 +20129,7 @@
 			)
 			(hide yes)
 		)
-		(property "LCSC" "C4992378"
+		(property "LCSC" "C4992678"
 			(at 45.72 120.64999999999999 0)
 			(effects
 				(font
@@ -19757,7 +20147,7 @@
 			)
 			(hide yes)
 		)
-		(property "MPN" "RCJ-013"
+		(property "MPN" "RCJ-011"
 			(at 45.72 120.64999999999999 0)
 			(effects
 				(font
@@ -19775,7 +20165,7 @@
 			)
 			(hide yes)
 		)
-		(property "Description" "RCA jack, white, right angle, through hole, mounted under the PCB at the rear wall"
+		(property "Description" "RCA jack, black, right angle, through hole, mounted under the PCB at the rear wall"
 			(at 45.72 125.72999999999999 0)
 			(effects
 				(font
@@ -30899,7 +31289,7 @@
 		(lib_id "Jumper:SolderJumper_2_Open")
 		(at 459.74 309.88 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "e77e8663-5f41-4691-9a51-5b53d85c15b6")
@@ -31618,6 +32008,33 @@
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm"
+			(at 515.62 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C42415655"
+			(at 515.62 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "RP2350B"
+			(at 515.62 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "Raspberry Pi"
 			(at 515.62 142.24 0)
 			(effects
 				(font
@@ -39263,959 +39680,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x12_MountingPin")
-		(at 342.9 106.68 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5825a082-4f11-4642-8114-cd8e19b8d210")
-		(property "Reference" "J8"
-			(at 342.9 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DISPLAY 2.0in IPS (HS20HS072RX)"
-			(at 344.17 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "fx-parts:Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Display" "HS20HS072RX (LCSC C5329582), plugged in by hand"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Manufacturer" "Hirose"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "FH34SRJ-12S-0.5SH(50)"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "LCSC" "C424659"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Generic connectable mounting pin connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 342.9 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "J8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 320.04 93.98 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d29e3cb4-e3fd-44fa-92f6-a5c69e6849b6")
-		(property "Reference" "#PWR180"
-			(at 320.04 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 320.04 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 320.04 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 320.04 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 320.04 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR180")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_CS"
-		(at 335.28 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "425fd3e5-ff2c-4e33-b849-05949d300108")
-	)
-	(label "DISP_DC"
-		(at 335.28 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9b7b6589-de95-472b-b343-fbda983b47e1")
-	)
-	(label "DISP_SCK"
-		(at 335.28 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "46f3e817-e590-432f-b16b-9aab2420fbb6")
-	)
-	(label "DISP_MOSI"
-		(at 335.28 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "defc9b4e-f9b3-422a-b267-7472824a4634")
-	)
-	(label "DISP_RST"
-		(at 335.28 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "95500f6b-a7db-479e-9930-5065cb5ab112")
-	)
-	(no_connect
-		(at 337.82 109.22)
-		(uuid "4ae4e4b5-1744-45bf-b9ff-f48f0475284b")
-	)
-	(label "DISP_LEDA"
-		(at 335.28 116.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "be41ca03-d9d5-41d7-bb20-988b6714baf5")
-	)
-	(label "DISP_LEDK"
-		(at 335.28 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c9b87d9e-685e-4edb-aef5-83c71f76262c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 335.28 121.92 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9e102d4e-ec13-4b1c-89b5-f2c4350bc446")
-		(property "Reference" "#PWR183"
-			(at 335.28 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 335.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 335.28 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 335.28 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 335.28 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR183")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 342.9 127.0 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "04ab518a-f8fd-4163-8884-52bfc0cce040")
-		(property "Reference" "#PWR184"
-			(at 342.9 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 342.9 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 342.9 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 342.9 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 342.9 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR184")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 358.14 91.44 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "74c84a49-39df-46cc-8e94-2a266cae92b8")
-		(property "Reference" "R65"
-			(at 360.172 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "47"
-			(at 358.14 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 356.362 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 356.362 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "0805W8F470JT5E"
-			(at 356.362 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "LCSC" "C17714"
-			(at 356.362 91.44 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 358.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Resistor"
-			(at 358.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "R65")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 358.14 87.63 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0cdde3ea-32bb-43fb-a174-5d482741c8e2")
-		(property "Reference" "#PWR185"
-			(at 358.14 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "+5V"
-			(at 358.14 84.074 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 358.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 358.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 358.14 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR185")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_LEDA"
-		(at 358.14 97.79 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "74b9677e-86fc-4cb8-8c9d-8146eac9b0f8")
-	)
-	(symbol
-		(lib_id "Transistor_FET:AO3400A")
-		(at 370.84 121.92 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f2950278-a5b5-4ecd-b8e8-35bcd9a0e639")
-		(property "Reference" "Q1"
-			(at 375.92 120.015 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AO3400A"
-			(at 375.92 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 375.92 123.825 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-			(hide yes)
-		)
-		(property "Manufacturer" "Alpha & Omega"
-			(at 375.92 123.825 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-			(hide yes)
-		)
-		(property "MPN" "AO3400A"
-			(at 375.92 123.825 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-			(hide yes)
-		)
-		(property "LCSC" "C20917"
-			(at 375.92 123.825 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
-			(at 375.92 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-			(hide yes)
-		)
-		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
-			(at 370.84 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_BL_G"
-		(at 363.22 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "70474822-d238-4688-a63b-56989a8a4ed6")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 373.38 127.0 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d051667f-19a8-418c-8024-2f941347d90e")
-		(property "Reference" "#PWR186"
-			(at 373.38 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 373.38 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 373.38 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 373.38 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 373.38 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR186")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_LEDK"
-		(at 373.38 114.3 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "95036f38-c7ec-497d-a059-ea7a7347aa4e")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 355.6 127.0 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "07b3f427-cff7-451d-816d-cd7b5306592c")
-		(property "Reference" "R66"
-			(at 357.632 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100"
-			(at 355.6 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 353.822 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 353.822 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 353.822 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "LCSC" "C22775"
-			(at 353.822 127.0 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 355.6 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Resistor"
-			(at 355.6 127.0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "R66")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_BL"
-		(at 355.6 120.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "426a92eb-5523-4977-9712-3b95364c8618")
-	)
-	(label "DISP_BL_G"
-		(at 355.6 133.35 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f67363dd-e2c3-4359-818e-80b2d0531d63")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 363.22 134.62 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "85878e3f-4878-4a7d-a395-3698ee1ef5d8")
-		(property "Reference" "R67"
-			(at 365.252 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 363.22 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 361.442 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 361.442 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "MPN" "0603WAF1003T5E"
-			(at 361.442 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "LCSC" "C25803"
-			(at 361.442 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 363.22 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Resistor"
-			(at 363.22 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "R67")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "DISP_BL_G"
-		(at 363.22 128.27 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d7c1e249-5225-4744-85c0-8dc333570e07")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 363.22 138.43 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b3d38a8a-afd6-407e-981b-e2ccd7a351b5")
-		(property "Reference" "#PWR187"
-			(at 363.22 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "GND"
-			(at 363.22 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 363.22 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 363.22 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 363.22 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR187")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 213.36 213.36 0)
 		(unit 1)
@@ -44422,36 +43886,6 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 111.76) (xy 332.74 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83127c1e-8f97-49d8-8835-22045e8a2848")
-	)
-	(wire
-		(pts
-			(xy 337.82 114.3) (xy 332.74 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fa147b32-d03d-48c6-bee4-797bfca679db")
-	)
-	(wire
-		(pts
-			(xy 332.74 111.76) (xy 332.74 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c81e5369-2768-4e9e-8629-29e6cb95042f")
-	)
-	(wire
-		(pts
 			(xy 459.74 44.45) (xy 459.74 46.99)
 		)
 		(stroke
@@ -44639,156 +44073,6 @@
 			(type default)
 		)
 		(uuid "38c19990-695c-438f-89c9-846ffbf162a5")
-	)
-	(wire
-		(pts
-			(xy 337.82 93.98) (xy 335.28 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f39b98a5-1442-4bf4-9a6d-fcbd2c834a06")
-	)
-	(wire
-		(pts
-			(xy 337.82 96.52) (xy 335.28 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ef8b1dd-6886-414f-bda4-3d220c9f32a7")
-	)
-	(wire
-		(pts
-			(xy 337.82 99.06) (xy 335.28 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff2adc9a-bd40-4797-9fb9-69540ac00def")
-	)
-	(wire
-		(pts
-			(xy 337.82 101.6) (xy 335.28 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ce499ea-4ead-46a8-a2c4-24e3afe9c48f")
-	)
-	(wire
-		(pts
-			(xy 337.82 104.14) (xy 335.28 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23135cad-7c9b-403f-b6f1-02588ffe7b39")
-	)
-	(wire
-		(pts
-			(xy 337.82 106.68) (xy 335.28 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d6ef0bf-ac5b-4957-b528-566d0ecbe8ea")
-	)
-	(wire
-		(pts
-			(xy 337.82 116.84) (xy 335.28 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e21f900-6c9f-4697-8610-c30f358b276d")
-	)
-	(wire
-		(pts
-			(xy 337.82 119.38) (xy 335.28 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "793d4c9a-90bc-486f-89fe-513d0f3003f3")
-	)
-	(wire
-		(pts
-			(xy 337.82 121.92) (xy 335.28 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bee4ccc3-a31d-4e84-aca3-c9481eab5197")
-	)
-	(wire
-		(pts
-			(xy 358.14 95.25) (xy 358.14 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b93fdf5f-d86f-4cf7-a477-6400cdbe651d")
-	)
-	(wire
-		(pts
-			(xy 365.76 121.92) (xy 363.22 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8458c4f4-fcd4-4563-a613-3a3529826eb3")
-	)
-	(wire
-		(pts
-			(xy 373.38 116.84) (xy 373.38 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f4877cf-dfef-4e75-a950-a11bc7899404")
-	)
-	(wire
-		(pts
-			(xy 355.6 123.19) (xy 355.6 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b6c97b0-1387-49e0-8acb-089c235ee252")
-	)
-	(wire
-		(pts
-			(xy 355.6 130.81) (xy 355.6 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7caf2422-312c-47af-9f9d-d030d7200393")
-	)
-	(wire
-		(pts
-			(xy 363.22 130.81) (xy 363.22 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02c2909f-29e8-46d1-a4d9-502f0d100aac")
 	)
 	(wire
 		(pts
@@ -45100,87 +44384,6 @@
 		)
 		(uuid "7c34860f-7098-4b33-af1a-c854b864990b")
 	)
-	(wire
-		(pts
-			(xy 332.74 111.76) (xy 320.04 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7eeadc02-e234-4ea6-a965-60c9db04ad0a")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 320.04 111.76 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5a5cbaae-2903-4919-acd6-b937ea6b3d75")
-		(property "Reference" "#PWR214"
-			(at 320.04 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Value" "+3V3"
-			(at 320.04 108.204 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 320.04 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Datasheet" ""
-			(at 320.04 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 320.04 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-			(hide yes)
-		)
-		(instances
-			(project ""
-				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
-					(reference "#PWR214")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 335.28 93.98) (xy 320.04 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c1a8ec47-b3e0-4b10-a013-da2081658f25")
-	)
 	(text "RP2350B (QFN-80, 48 GPIO), circuit from Raspberry Pi 'Hardware design with RP2350' (minimal design, RP2350B):\ncore regulator VREG_LX -> L1 3.3u (Abracon AOTA, polarity dot on the +1V1 side) -> +1V1 = VREG_FB = DVDD, 4.7u on VREG_VIN and +1V1,\nVREG_AVDD through 33R + 4.7u. 100n on each supply pin. Layout: copy the Pico 2 regulator layout exactly (datasheet), keep it away from the codec.\nGPIO0-39 are 5 V tolerant with IOVDD up: bus I2C, SEL, SYNC_OFF and CLK_COUNT connect directly (SEL / SYNC_OFF open drain)."
 		(exclude_from_sim no)
 		(at 431.8 24.13 0)
@@ -45246,5 +44449,614 @@
 			(justify left bottom)
 		)
 		(uuid "8cf88de7-32e7-4e1a-96ef-bf47d684a5b3")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x10")
+		(at 342.9 104.14 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b107a5f-2fb2-420a-84f6-45c09ae1048c")
+		(property "Reference" "J8"
+			(at 342.9 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DISPLAY HS20S010B"
+			(at 342.9 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "LCSC" "C5329586"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "MPN" "HS20S010B"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Manufacturer" "HS (Shenzhen Hansheng)"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" "docs/reference/HS20S010B_C5329586.pdf"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "2.0 in IPS 240x320 ST7789V2 SPI display module on its own PCB, soldered by hand on a 1x10 2.54 mm pin header; pins 9-10 font IC, not used"
+			(at 342.9 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 93.98) (xy 314.96 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f613dd28-444b-49aa-9c76-36514ed1398d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 314.96 93.98 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e94eebeb-59d1-4805-8c0b-bfd23bb148cf")
+		(property "Reference" "#PWR214"
+			(at 314.96 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "GND"
+			(at 314.96 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 314.96 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 314.96 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR214")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 96.52) (xy 330.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdda963d-bff7-4952-b62f-249f76942a04")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 330.2 96.52 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "32302603-8685-47eb-978f-cea5def9803e")
+		(property "Reference" "#PWR215"
+			(at 334.01 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Value" "+3V3"
+			(at 326.39 96.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 330.2 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 330.2 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "#PWR215")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 99.06) (xy 335.28 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff56a42e-caec-4b85-8736-04447e53e7f7")
+	)
+	(label "DISP_SCK"
+		(at 335.28 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f7dae290-93d5-4777-a593-312925e50fdd")
+	)
+	(wire
+		(pts
+			(xy 337.82 101.6) (xy 335.28 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12c66155-c4e1-453b-b52a-d20ab505b0af")
+	)
+	(label "DISP_MOSI"
+		(at 335.28 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "763bd1ee-8b3d-469a-a9b6-3824ffbc00dd")
+	)
+	(wire
+		(pts
+			(xy 337.82 104.14) (xy 335.28 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9906fc2-3ef0-4a7c-9ad3-6f1049dd8c05")
+	)
+	(label "DISP_RST"
+		(at 335.28 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d2376b75-c51f-4b32-8bcf-cd93a2256521")
+	)
+	(wire
+		(pts
+			(xy 337.82 106.68) (xy 335.28 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26260fab-9e8d-450a-8487-f2d0f47c0288")
+	)
+	(label "DISP_DC"
+		(at 335.28 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fe3beed1-325f-4181-adc7-f10d76b4086f")
+	)
+	(wire
+		(pts
+			(xy 337.82 109.22) (xy 335.28 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4230ba5-01e9-4b5c-8868-ed1c328851c6")
+	)
+	(label "DISP_CS"
+		(at 335.28 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "186a3db0-3778-4235-91c6-a4e003d4dbed")
+	)
+	(wire
+		(pts
+			(xy 337.82 111.76) (xy 335.28 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4541fddc-a7db-48ac-a8aa-cc2ae30d28e7")
+	)
+	(label "DISP_BL"
+		(at 335.28 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8afe25a5-788c-4291-9677-ca73aa50da41")
+	)
+	(no_connect
+		(at 337.82 114.3)
+		(uuid "67a24cf1-9333-4047-8251-a9c8cd18531f")
+	)
+	(no_connect
+		(at 337.82 116.84)
+		(uuid "9afceac7-b405-4bf8-9e5d-e352ddb1815f")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 355.6 119.38 0)
+		(unit 1)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "04be4a62-e083-4762-97fa-0de7d91661c8")
+		(property "Reference" "H4"
+			(at 355.6 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 355.6 116.205 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 355.6 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 355.6 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Display module standoff, M2.5 x 7 mm female-female, screws from both sides"
+			(at 355.6 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 363.22 119.38 0)
+		(unit 1)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f67e4858-7b7f-4c4a-b28c-db63be6df16f")
+		(property "Reference" "H5"
+			(at 363.22 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 363.22 116.205 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 363.22 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 363.22 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Display module standoff, M2.5 x 7 mm female-female, screws from both sides"
+			(at 363.22 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 370.84 119.38 0)
+		(unit 1)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e5bbff27-4db5-4e89-8b8b-72e5f8d3c0bc")
+		(property "Reference" "H6"
+			(at 370.84 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 370.84 116.205 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 370.84 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 370.84 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Display module standoff, M2.5 x 7 mm female-female, screws from both sides"
+			(at 370.84 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "H6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 378.46 119.38 0)
+		(unit 1)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "9cbd80e1-cc9d-4470-a378-093f73d0664e")
+		(property "Reference" "H7"
+			(at 378.46 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 378.46 116.205 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 378.46 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Datasheet" ""
+			(at 378.46 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(property "Description" "Display module standoff, M2.5 x 7 mm female-female, screws from both sides"
+			(at 378.46 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+			(hide yes)
+		)
+		(instances
+			(project ""
+				(path "/7e7a749f-add4-45c7-bf6f-ee9089c1aace"
+					(reference "H7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "J8: display module HS20S010B (LCSC C5329586) on its own PCB,\nsoldered by hand on a 1x10 2.54 mm long-pin header.\nH4-H7: M2.5 x 7 mm standoffs; glass top 9.5 mm above this PCB (ICD-2 5).\nBLK drives the module's own S8050 (on while floating): PWM from GPIO24.\nBacklight from +3V3 through the module's 10 ohm (about 30 mA).\nPins 9-10: font IC, not fitted: leave open."
+		(exclude_from_sim no)
+		(at 350.52 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ecee311c-5d51-451a-b658-6a491fecd69b")
 	)
 )
