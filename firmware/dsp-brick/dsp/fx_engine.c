@@ -11,7 +11,7 @@
 // coefficients. They share:
 //   - a seqlock'd coefficient block (core 0 writes, core 1 copies at the start of a block)
 //   - mute_request / engine_state for the fade out / load / fade in sequence
-//   - a hardware spinlock held by core 1 while it runs the effect and by core 0 while it loads one, so an effect
+//   - a spinlock held by core 1 while it runs the effect and by core 0 while it loads one, so an effect
 //     is never initialised under a running process(), even if the fade could not complete.
 
 #include <math.h>
@@ -58,20 +58,20 @@ static void (*wait_hook)(void);
 
 // ---------------------------------------------------------------- lock between the cores
 #if defined(DSP_TARGET_RP2040)
+// The SDK's unsafe spinlock calls (no interrupt masking: core 1 takes the lock inside its audio interrupt, core 0
+// in thread context, and neither waits on the other with the lock held for long). They work with the RP2040's
+// hardware spinlocks and with the software spinlocks the SDK uses by default on the RP2350 (erratum RP2350-E2),
+// where reading the lock register directly, as this code did before, would never claim it.
 static spin_lock_t *engine_lock;
 
 static inline bool engine_trylock(void) {
-    return *engine_lock != 0;  // reading a spinlock register claims it
+    return spin_try_lock_unsafe(engine_lock);
 }
 static inline void engine_lock_blocking(void) {
-    while (*engine_lock == 0) {
-        tight_loop_contents();
-    }
-    __mem_fence_acquire();
+    spin_lock_unsafe_blocking(engine_lock);
 }
 static inline void engine_unlock(void) {
-    __mem_fence_release();
-    *engine_lock = 0;
+    spin_unlock_unsafe(engine_lock);
 }
 #else
 static volatile int engine_lock_flag;

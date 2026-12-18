@@ -219,10 +219,6 @@ Placement concept in [ICD-2](../interfaces/ICD-2-brick-mechanics.md#5-control-br
 ## 11. Firmware notes
 
 - To write: `firmware` has no control-brick code yet (OI-10). Prototype on a Pico 2 ([test plan](../verification/test-plan.md#1-prototyping-with-a-raspberry-pi-pico-2)).
-- `dsp/fx_engine.c` claims its core lock by reading a hardware spinlock register. On the RP2350 the SDK uses
-  software spinlocks by default (an RP2350 erratum), and that code then waits forever in `fx_engine_load()`. Port it
-  to `spin_try_lock_unsafe()` / `spin_lock_unsafe_blocking()` / `spin_unlock_unsafe()` (same code on the RP2040).
-  The Pico 2 benchmark builds with `PICO_USE_SW_SPIN_LOCKS=0` meanwhile.
 
 ## 12. Parts that need attention
 

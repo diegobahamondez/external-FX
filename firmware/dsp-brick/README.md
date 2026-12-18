@@ -3,9 +3,9 @@
 Firmware for the reverb / DSP brick, `kicad/reverb` (schematic rev 0.2), to `docs/design/dsp-brick.md`.
 C, Raspberry Pi Pico SDK 2.1.1 or later. One firmware holds every effect.
 
-State on 16 Dec 2026: written and tested on the PC only (no board yet). The audio code is checked against the
-listening-test engine; the hardware side compiles against the SDK headers but has not been built with the ARM
-toolchain or run.
+State on 18 Dec 2026: tested on the PC only (no board yet). The audio code is checked against the listening-test
+engine; the firmware builds with the Arm toolchain (`.tools`, with `-Dpioasm_DIR` from the control brick's
+`build.ps1`) but has not run.
 
 ## What it does
 
@@ -44,7 +44,7 @@ toolchain or run.
 | `src/controls.c`, `src/led.c` | pots, buttons, LED patterns |
 | `src/stack_i2c.c` | I2C slave and address assignment |
 | `src/settings.c` | settings in the last flash sector |
-| `dsp/` | portable audio code (no SDK): building blocks, engine, effects |
+| `dsp/` | portable audio code (no SDK): building blocks, engine, effects; `fx_table.c` lists this brick's effects, `fx_common.c` holds the note divisions (ICD-3) shared with the control brick, which reuses `dsp/` for its master effect |
 | `test/` | host tests: `host_fx.c`, `decay_js.js`, `analyse.py` |
 | `boards/fx_dsp_brick.h` | SDK board file: 16 MB W25Q128, 200 MHz |
 

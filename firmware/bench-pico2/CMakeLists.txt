@@ -26,6 +26,7 @@ add_executable(bench_pico2
     ${DSP_DIR}/fx_reverb.c
     ${DSP_DIR}/fx_delay.c
     ${DSP_DIR}/fx_table.c
+    ${DSP_DIR}/fx_common.c
 )
 
 target_include_directories(bench_pico2 PRIVATE ${DSP_DIR})

@@ -33,6 +33,7 @@ add_executable(dsp_brick
     dsp/fx_reverb.c
     dsp/fx_delay.c
     dsp/fx_table.c
+    dsp/fx_common.c
 )
 
 pico_generate_pio_header(dsp_brick ${CMAKE_CURRENT_LIST_DIR}/src/i2s_duplex.pio)

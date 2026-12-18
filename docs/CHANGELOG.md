@@ -5,6 +5,9 @@ records what changed and where. Board revisions: **Rev A** = the first JLCPCB or
 
 ## 18 Dec 2026
 
+- Shared DSP code: `dsp/fx_engine.c` takes its core lock with the SDK's `spin_*_unsafe()` calls (works with the
+  RP2350's software spinlocks); the note divisions moved from `dsp/fx_table.c` to `dsp/fx_common.c` so each
+  firmware lists its own effects. The DSP brick firmware now builds with the Arm toolchain too.
 - **Display as a module on its own PCB** ([ADR-014](decisions/ADR-014-display-module.md), supersedes ADR-009): the
   HS20S010B (C5329586) replaces the bare HS20HS072RX panel and its FH34SRJ ZIF, so the first boards work without a
   case. ICD-2 1.1: module position, header J8 and standoff holes H4-H7, lid window only. Control schematic rev 0.4:
