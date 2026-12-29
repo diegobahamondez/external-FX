@@ -1,0 +1,9 @@
+# KiCad local and generated files
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+_autosave-*
+
+# Firmware build output
+firmware/**/build*/

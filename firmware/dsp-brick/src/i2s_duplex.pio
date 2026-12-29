@@ -1,0 +1,61 @@
+; I2S slave, full duplex, 16-bit stereo, for the ES8388 as clock master.
+;
+; The codec drives BCLK (GP18) and LRCK (GP19). One state machine shifts the DAC data out on DSDIN (GP20) and the
+; ADC data in from ASDOUT (GP22), so input and output stay frame-locked.
+;
+; I2S: LRCK low = left. LRCK changes on a falling BCLK edge; the MSB follows one BCLK later (on the next falling
+; edge) and is sampled on the rising edge after that. Only the first 16 bits of each half-frame are moved; any
+; further BCLKs (the codec gives 25 per half-frame at BCLK = MCLK / 5) are ignored, so the program does not
+; depend on the BCLK / LRCK ratio.
+;
+; FIFO words: left << 16 | right, MSB first (shift left, autopush / autopull at 32 bits).
+; Timing: at BCLK 2.4 MHz a half period is 208 ns = 41 system clocks at 200 MHz; the loop needs about 6
+; (2 for the input synchroniser, 1 per instruction), so DSDIN changes well before the codec samples it.
+
+.program i2s_duplex_slave
+.define PUBLIC BCLK_GPIO 18
+.define PUBLIC LRCK_GPIO 19
+
+    wait 1 gpio LRCK_GPIO       ; start inside a right half-frame
+.wrap_target
+    wait 0 gpio LRCK_GPIO       ; left half-frame begins
+    wait 1 gpio BCLK_GPIO       ; rising edge 1: the I2S one-bit delay
+    set x, 15
+left_bit:
+    wait 0 gpio BCLK_GPIO       ; falling edge: drive the next DAC bit
+    out pins, 1
+    wait 1 gpio BCLK_GPIO       ; rising edge: sample the next ADC bit
+    in pins, 1
+    jmp x-- left_bit
+    wait 1 gpio LRCK_GPIO       ; right half-frame begins
+    wait 1 gpio BCLK_GPIO
+    set x, 15
+right_bit:
+    wait 0 gpio BCLK_GPIO
+    out pins, 1
+    wait 1 gpio BCLK_GPIO
+    in pins, 1
+    jmp x-- right_bit
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+#include "hardware/gpio.h"
+
+// pin_dout: DSDIN (to the codec), pin_din: ASDOUT (from the codec). BCLK / LRCK are read with absolute
+// "wait gpio" and only need to be inputs.
+static inline void i2s_duplex_slave_program_init(PIO pio, uint sm, uint offset, uint pin_dout, uint pin_din) {
+    pio_sm_config c = i2s_duplex_slave_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, pin_dout, 1);
+    sm_config_set_in_pins(&c, pin_din);
+    sm_config_set_out_shift(&c, false, true, 32);
+    sm_config_set_in_shift(&c, false, true, 32);
+    sm_config_set_clkdiv(&c, 1.0f);
+
+    pio_gpio_init(pio, pin_dout);
+    pio_gpio_init(pio, pin_din);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_dout, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_din, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

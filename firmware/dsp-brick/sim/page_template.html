@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DSP brick + Xone:43 X:FX — listening test</title>
+<style>
+  :root { --bg:#15171b; --panel:#1f2329; --line:#2e333b; --txt:#e6e8eb; --dim:#8b929c; --acc:#3fb6a8; --warn:#e8a33d; --bad:#e5534b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, Segoe UI, sans-serif; }
+  header { padding:18px 24px 6px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:var(--dim); max-width:1100px; }
+  .wrap { padding:12px 24px 24px; display:grid; grid-template-columns: 320px 1fr 300px; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:0 0 10px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .knob { width:92px; text-align:center; user-select:none; outline:none; }
+  .knob.big { width:150px; }
+  .knob svg { display:block; margin:0 auto; cursor:ns-resize; touch-action:none; }
+  .knob .lbl { font-size:12px; color:var(--dim); margin-top:2px; }
+  .knob .val { font-size:12px; font-variant-numeric:tabular-nums; }
+  .knob.disabled { opacity:.35; pointer-events:none; }
+  .knob:focus svg circle.face { stroke:var(--acc); }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:12px; }
+  .seg button { flex:1; background:transparent; color:var(--txt); border:0; padding:8px 6px; cursor:pointer; font-size:12px; }
+  .seg button.on { background:var(--acc); color:#08130f; font-weight:600; }
+  .seg button + button { border-left:1px solid var(--line); }
+  select, input[type=file] { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px; font-size:12px; }
+  label.chk { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--txt); margin:6px 0; }
+  .quick { display:flex; gap:6px; margin:8px 0 2px; justify-content:center; }
+  .quick button { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; font-size:12px; }
+  audio { width:100%; margin-top:8px; }
+  .meter { margin:10px 0; }
+  .meter .name { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .meter .name b { color:var(--txt); font-variant-numeric:tabular-nums; }
+  .bar { position:relative; height:12px; background:#111317; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .bar .fill { position:absolute; top:0; bottom:0; background:var(--acc); }
+  .bar .zero { position:absolute; top:0; bottom:0; width:2px; background:#fff8; }
+  .leds { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
+  .led { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--dim); }
+  .led i { width:10px; height:10px; border-radius:50%; background:#2a2e35; display:inline-block; }
+  .led.on i { background:var(--bad); box-shadow:0 0 6px var(--bad); }
+  .note { font-size:12px; color:var(--dim); }
+  .note b { color:var(--txt); }
+  details { margin-top:8px; }
+  details summary { cursor:pointer; color:var(--txt); font-size:12px; }
+  .status { font-size:12px; color:var(--warn); margin-top:6px; min-height:16px; }
+  canvas#hist { width:100%; height:120px; background:#111317; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  .syncgrid { display:grid; grid-template-columns: 300px 1fr 360px; gap:18px; align-items:start; }
+  .bigbtn { background:#111317; color:var(--txt); border:1px solid var(--acc); border-radius:8px; padding:14px 22px; font-size:15px; font-weight:600; cursor:pointer; }
+  .bigbtn:active { background:var(--acc); color:#08130f; }
+  .smallbtn { background:#111317; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  table.ro { border-collapse:collapse; width:100%; font-size:12px; }
+  table.ro td { padding:3px 4px; border-bottom:1px solid var(--line); }
+  table.ro td:first-child { color:var(--dim); }
+  table.ro td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--acc); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  canvas#synccv { width:100%; height:130px; background:#111317; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+
+  .seg button small { display:block; font-size:11px; opacity:.8; font-weight:normal; }
+  .disp { font-family: "Consolas", monospace; font-size:28px; letter-spacing:.12em; color:#ff4b3e; background:#1a0705;
+          border:1px solid #3a1310; border-radius:6px; padding:6px 12px; text-align:center; min-width:120px; text-shadow:0 0 6px #ff4b3e88; }
+  .divrow { display:flex; gap:8px; align-items:center; margin:8px 0; }
+  .wetoff.on { background:var(--warn); color:#111; border-color:var(--warn); }
+  input[type=range] { accent-color:var(--acc); width:100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DSP brick (RP2040 + ES8388) on the Xone:43 X:FX loop — listening test</h1>
+  <p>The audio runs through <b>the RP2040 firmware's own C code compiled to WebAssembly</b> (firmware/dsp-brick/dsp, bit-exact:
+     the same integer arithmetic as the chip) inside a model of the board from the reverb schematic: input stage, ES8388 ADC and
+     DAC (gain, 16-bit words, datasheet noise and distortion), DMA buffering, wet summer, op-amp clipping. The dry passes the
+     brick in analog. Load a track, turn the Xone's X:FX knob, pick an effect. Built <!--BUILD_DATE-->.
+     Keys: <kbd>space</kbd> play / pause, <kbd>B</kbd> wet off, <kbd>T</kbd> tap.</p>
+</header>
+
+<div class="wrap">
+  <!-- left: track + Xone -->
+  <div class="panel">
+    <h2>Track</h2>
+    <input type="file" id="file" accept="audio/*">
+    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+      <button class="smallbtn" id="testLoop">Built-in test loop (124 BPM)</button>
+      <button class="smallbtn" id="testHits">Single hits with silence</button>
+    </div>
+    <audio id="player" controls loop></audio>
+    <div class="status" id="status">Choose an audio file (mp3, wav, flac…) or a built-in test. It stays on your computer.</div>
+
+    <h2 style="margin-top:16px">Xone:43 channel</h2>
+    <div class="row" style="justify-content:center">
+      <div id="k_xfx" class="knob big"></div>
+    </div>
+    <div class="quick">
+      <button data-x="0">DRY</button><button data-x="0.25">25%</button><button data-x="0.5">50%</button><button data-x="1">WET</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div id="k_send" class="knob"></div>
+      <div id="k_master" class="knob"></div>
+    </div>
+    <label class="chk" style="margin-top:6px">X:FX knob law
+      <select id="law">
+        <option value="lin">linear crossfade (likely)</option>
+        <option value="cp">constant-power (if A&amp;H used it)</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- middle: DSP brick -->
+  <div class="panel">
+    <h2>DSP brick in the FX loop</h2>
+    <div class="seg" id="effects"></div>
+    <div class="seg" id="variants"></div>
+    <div class="row">
+      <div id="k_1" class="knob"></div>
+      <div id="k_2" class="knob"></div>
+      <div id="k_3" class="knob"></div>
+      <div id="k_4" class="knob"></div>
+    </div>
+    <div class="row" style="margin-top:10px; align-items:center">
+      <button class="smallbtn wetoff" id="bypass">Wet off (B)</button>
+      <span class="note" id="fxNote"></span>
+    </div>
+    <canvas id="hist" width="900" height="120"></canvas>
+    <div class="note">History: <span style="color:#3fb6a8">track level</span>, <span style="color:#e8a33d">wet level</span> (dB, relative to the untouched track) and X:FX knob (grey).</div>
+    <details>
+      <summary>What is modelled, and what isn't</summary>
+      <div class="note">
+        <p><b>Exact (the firmware's code):</b> both effects and their variants, knob laws, LEVEL taper, note divisions and their
+        halving above the maximum time, 16-bit delay lines and fixed-point rounding, the 32-frame blocks.
+        <b>From the schematic:</b> stage 1 inverting buffer, codec feed x 0.40 (1 µF coupling), wet x 2.2 (2.2 µF, 10 k),
+        out = in − 2.2 × DAC, NE5532 clipping at about +10.8 dBu, 470 Ω into the next 10 k.
+        <b>From the ES8388 datasheet (typical):</b> 1 V rms full scale, ADC 95 dB SNR / −85 dB THD+N, DAC 96 dB / −83 dB.
+        <b>Assumed:</b> codec group delay (slider below; not in the datasheet), Xone send → return at unity and the X:FX knob
+        law (selectable), as in the echo page.</p>
+        <p><b>Not modelled:</b> PCB noise, hum and digital whine, supply ripple, part tolerances (codec gain ±5 %), the 80 ms
+        fade when changing effect (switches at once here), knob ADC noise.</p>
+        <div class="slider" style="max-width:420px">
+          <div class="note">Codec ADC + DAC group delay (assumed): <b id="cdv"></b>; wet latency in total <b id="latv"></b></div>
+          <input type="range" id="cdelay" min="0" max="96" step="1" value="24">
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- right: meters -->
+  <div class="panel">
+    <h2>What reaches the mix</h2>
+    <div class="meter"><div class="name">Track (dry) level vs. untouched <b id="m_dry">—</b></div><div class="bar"><div class="zero" style="left:80%"></div><div class="fill" id="b_dry"></div></div></div>
+    <div class="meter"><div class="name">Wet level vs. track <b id="m_echo">—</b></div><div class="bar"><div class="fill" id="b_echo" style="background:#e8a33d"></div></div></div>
+    <div class="meter"><div class="name">Total loudness change <b id="m_tot">—</b></div><div class="bar"><div class="zero" style="left:80%"></div><div class="fill" id="b_tot" style="background:#8b929c"></div></div></div>
+    <div class="note">0 dB on the first meter = no volume change. The brick passes the dry at unity, so turning X:FX towards WET
+      should not change the track's level: only the wet comes in.</div>
+    <h2 style="margin-top:14px">Clipping</h2>
+    <div class="leds">
+      <div class="led" id="l_input"><i></i>Input stage (NE5532)</div>
+      <div class="led" id="l_adc"><i></i>Codec ADC</div>
+      <div class="led" id="l_dac"><i></i>Codec DAC (wet)</div>
+      <div class="led" id="l_output"><i></i>Output summer</div>
+      <div class="led" id="l_digital"><i></i>Your speakers (digital)</div>
+    </div>
+    <div class="note" style="margin-top:8px">Send level sets how hot the Xone drives the brick for a 0 dBFS peak in your file.
+      The brick's input clips at about +10 dBu peak by design.</div>
+    <table class="ro" id="peaks" style="margin-top:8px"></table>
+  </div>
+
+  <!-- full width: control brick tempo -->
+  <div class="panel" style="grid-column: 1 / -1">
+    <h2>Control brick tempo — what the Nano sends to the DSP brick over I2C</h2>
+    <div class="syncgrid">
+      <div>
+        <div class="seg" id="syncMode">
+          <button data-m="free">SYNC off<br><small>knob 4 sets the time</small></button>
+          <button data-m="sync" class="on">SYNC on<br><small>time follows the tempo</small></button>
+        </div>
+        <div class="row" style="align-items:center">
+          <div id="k_bpm" class="knob"></div>
+          <div style="text-align:center">
+            <button id="tap" class="bigbtn">TAP</button>
+            <div class="note" id="tapInfo">tap 4× on the beat</div>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="click"> Beat click into the send (hear where the repeats land)</label>
+        <button id="clickOnly" class="smallbtn">Start the click without a track</button>
+      </div>
+      <div>
+        <div class="note">DIV− / DIV+ on the brick (the control brick's display shows the division for a moment)</div>
+        <div class="divrow">
+          <button class="smallbtn" id="divMinus">DIV −</button>
+          <div class="disp" id="disp">124.0</div>
+          <button class="smallbtn" id="divPlus">DIV +</button>
+        </div>
+        <label class="chk">Division <select id="div"></select></label>
+        <div class="note">FREE, or SYNC off: knob 4 sets the time (reverb pre-delay 0–250 ms, delay 20–900 ms). A division longer
+          than the maximum (pre-delay 0.6 s, delay 0.9 s) is halved until it fits, keeping the rhythm.</div>
+      </div>
+      <div>
+        <table class="ro" id="syncTable"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="wasm-b64" type="text/plain">/*WASM_B64*/</script>
+<script>
+// ---------- firmware tables (mirror of dsp/fx_table.c and the effects' knob laws) ----------
+const DIVS = [["FREE", "FrEE", 0], ["1/32", "1-32", 0.125], ["1/16 triplet", "16t", 1 / 6], ["1/16", "1-16", 0.25],
+  ["1/8 triplet", "8t", 1 / 3], ["1/16 dotted", "16d", 0.375], ["1/8", "1-8", 0.5], ["1/4 triplet", "4t", 2 / 3],
+  ["1/8 dotted", "8d", 0.75], ["1/4", "1-4", 1], ["1/2 triplet", "2t", 4 / 3], ["1/4 dotted", "4d", 1.5], ["1/2", "1-2", 2]];
+const toneHz = (k) => 1500 * Math.pow(16000 / 1500, k);
+const levelDb = (k) => { const g = k <= 0 ? 0 : (Math.pow(10, 2 * k) - 1) / 99; return g > 0 ? 20 * Math.log10(g) : -Infinity; };
+const fmtHz = (f) => f >= 1000 ? (f / 1000).toFixed(1) + " kHz" : Math.round(f) + " Hz";
+const fmtLvl = (k) => isFinite(levelDb(k)) ? levelDb(k).toFixed(1) + " dB" : "off";
+
+const params = {
+  effect: 0, variant: 0, xfx: 0.5, law: "lin", sendDbu: 10, master: 0.8, bypass: false, codecDelay: 24,
+  sync: true, bpm: 124, division: 6, clickOn: false,
+};
+const EFFECTS = [
+  { name: "Reverb", disp: "rEv", variants: [["Plate", "Dattorro", "PLAt"], ["Hall", "8-line FDN", "HALL"]],
+    knobs: [[0.6, "1 LEVEL"], [0.75, "2 TONE"], [0.53, "3 DECAY"], [0, "4 PRE-DELAY"]], maxS: 0.6,
+    freeS: (k) => 0.25 * k * k,
+    fmt: [fmtLvl, (k) => fmtHz(toneHz(k)),
+      (k) => params.variant === 0 ? "gain " + (0.2 + 0.77 * k).toFixed(2) : "T60 " + (0.8 * Math.pow(10, k)).toFixed(1) + " s",
+      (k) => timeText(k)] },
+  { name: "Delay", disp: "dLY", variants: [["Stereo", "L to L, R to R", "StEr"], ["Ping-pong", "bounces L / R", "PinG"]],
+    knobs: [[0.7, "1 LEVEL"], [0.6, "2 TONE"], [0.45, "3 FEEDBACK"], [0.5, "4 TIME"]], maxS: 0.9,
+    freeS: (k) => 0.02 * Math.pow(45, k),
+    fmt: [fmtLvl, (k) => fmtHz(toneHz(k)), (k) => Math.round(95 * k) + " %", (k) => timeText(k)] },
+];
+const knobVals = EFFECTS.map((e) => e.knobs.map((k) => k[0]));
+
+function effectTime() {
+  const e = EFFECTS[params.effect];
+  const free = e.freeS(knobVals[params.effect][3]);
+  const d = DIVS[params.division];
+  if (!params.sync || params.division === 0 || params.bpm < 20) return { s: free, synced: false, halved: 0 };
+  let s = 60 / params.bpm * d[2];
+  let halved = 0;
+  while (s > e.maxS) { s *= 0.5; halved++; }
+  return { s, synced: true, halved };
+}
+function timeText() {
+  const t = effectTime();
+  return Math.round(t.s * 1000) + " ms" + (t.synced ? " (tempo)" : "");
+}
+
+// ---------- knob widget (from kicad/echo/simulation/echo_listening_test.html) ----------
+function makeKnob(el, opt) {
+  const size = el.classList.contains("big") ? 120 : 64;
+  const r = size / 2 - 6;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", size); svg.setAttribute("height", size);
+  const face = document.createElementNS(ns, "circle");
+  face.setAttribute("class", "face");
+  face.setAttribute("cx", size / 2); face.setAttribute("cy", size / 2); face.setAttribute("r", r);
+  face.setAttribute("fill", "#111317"); face.setAttribute("stroke", "#2e333b"); face.setAttribute("stroke-width", "2");
+  const arc = document.createElementNS(ns, "path");
+  arc.setAttribute("fill", "none"); arc.setAttribute("stroke", "#3fb6a8"); arc.setAttribute("stroke-width", "4");
+  arc.setAttribute("stroke-linecap", "round");
+  const tick = document.createElementNS(ns, "line");
+  tick.setAttribute("stroke", "#e6e8eb"); tick.setAttribute("stroke-width", "3"); tick.setAttribute("stroke-linecap", "round");
+  svg.append(face, arc, tick);
+  const lbl = document.createElement("div"); lbl.className = "lbl"; lbl.textContent = opt.label;
+  const val = document.createElement("div"); val.className = "val";
+  el.append(svg, lbl, val);
+  el.tabIndex = 0;
+  let v = opt.value;
+  const a0 = -135, a1 = 135;
+  function polar(a, rr) {
+    const t = (a - 90) * Math.PI / 180;
+    return [size / 2 + rr * Math.cos(t), size / 2 + rr * Math.sin(t)];
+  }
+  function draw() {
+    const a = a0 + (a1 - a0) * v;
+    const [x0, y0] = polar(a0, r + 1);
+    const [x1, y1] = polar(a, r + 1);
+    const large = a - a0 > 180 ? 1 : 0;
+    arc.setAttribute("d", v > 0.001 ? `M ${x0} ${y0} A ${r + 1} ${r + 1} 0 ${large} 1 ${x1} ${y1}` : "");
+    const [tx, ty] = polar(a, r - 4);
+    const [cx, cy] = polar(a, r * 0.35);
+    tick.setAttribute("x1", cx); tick.setAttribute("y1", cy); tick.setAttribute("x2", tx); tick.setAttribute("y2", ty);
+    val.textContent = opt.format(v);
+  }
+  function set(nv, fire = true) {
+    v = Math.min(1, Math.max(0, nv));
+    draw();
+    if (fire) opt.onChange(v);
+  }
+  let dragY = null, startV = 0;
+  svg.addEventListener("pointerdown", (e) => { dragY = e.clientY; startV = v; svg.setPointerCapture(e.pointerId); el.focus(); });
+  svg.addEventListener("pointermove", (e) => {
+    if (dragY === null) return;
+    const fine = e.shiftKey ? 0.2 : 1;
+    set(startV + (dragY - e.clientY) / 200 * fine);
+  });
+  svg.addEventListener("pointerup", () => { dragY = null; });
+  svg.addEventListener("wheel", (e) => { e.preventDefault(); set(v - Math.sign(e.deltaY) * (e.shiftKey ? 0.005 : 0.02)); }, { passive: false });
+  svg.addEventListener("dblclick", () => set(opt.value));
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") { set(v + 0.01); e.preventDefault(); }
+    if (e.key === "ArrowDown" || e.key === "ArrowLeft") { set(v - 0.01); e.preventDefault(); }
+  });
+  draw();
+  return { set, get: () => v, setLabel: (t) => { lbl.textContent = t; }, setEnabled: (on) => el.classList.toggle("disabled", !on) };
+}
+
+// ---------- UI ----------
+let sendParams = () => {};
+function update(p) { Object.assign(params, p); refreshText(); sendParams(); }
+
+const knobs = {
+  xfx: makeKnob(document.getElementById("k_xfx"), { label: "X:FX  dry ↔ wet", value: params.xfx, format: (v) => `${Math.round(v * 100)} % wet`, onChange: (v) => update({ xfx: v }) }),
+  send: makeKnob(document.getElementById("k_send"), { label: "Send level", value: (params.sendDbu + 10) / 26, format: (v) => `${(v * 26 - 10).toFixed(0)} dBu @0dBFS`, onChange: (v) => update({ sendDbu: v * 26 - 10 }) }),
+  master: makeKnob(document.getElementById("k_master"), { label: "Monitor vol.", value: params.master, format: (v) => `${Math.round(v * 100)} %`, onChange: (v) => update({ master: v }) }),
+};
+const fxKnobs = [1, 2, 3, 4].map((i) => makeKnob(document.getElementById("k_" + i), {
+  label: "", value: 0.5, format: (v) => EFFECTS[params.effect].fmt[i - 1](v),
+  onChange: (v) => { knobVals[params.effect][i - 1] = v; update({}); },
+}));
+document.querySelectorAll(".quick button").forEach((b) => b.addEventListener("click", () => knobs.xfx.set(parseFloat(b.dataset.x))));
+document.getElementById("law").addEventListener("change", (e) => update({ law: e.target.value }));
+
+function buildFx() {
+  const eb = document.getElementById("effects");
+  eb.innerHTML = "";
+  EFFECTS.forEach((e, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `${i + 1}. ${e.name}<br><small>"${e.disp}", LED ${i + 1} blink${i ? "s" : ""}</small>`;
+    b.className = i === params.effect ? "on" : "";
+    b.onclick = () => { params.effect = i; params.variant = 0; buildFx(); flash(EFFECTS[i].disp); update({}); };
+    eb.appendChild(b);
+  });
+  const vb = document.getElementById("variants");
+  vb.innerHTML = "";
+  EFFECTS[params.effect].variants.forEach(([n, d, disp], i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `${n}<br><small>${d}</small>`;
+    b.className = i === params.variant ? "on" : "";
+    b.onclick = () => { params.variant = i; buildFx(); flash(disp); update({}); };
+    vb.appendChild(b);
+  });
+  EFFECTS[params.effect].knobs.forEach(([, label], i) => {
+    fxKnobs[i].setLabel(label);
+    fxKnobs[i].set(knobVals[params.effect][i], false);
+  });
+  document.getElementById("fxNote").textContent = params.effect === 0
+    ? "Effect select on the brick: hold both DIV 2 s. Variant: short press of both."
+    : "Delay time glides when it changes (tape-like), no clicks.";
+}
+
+// ---------- control brick tempo ----------
+const divSel = document.getElementById("div");
+DIVS.forEach((d, i) => { const o = document.createElement("option"); o.value = i; o.textContent = d[0]; divSel.appendChild(o); });
+divSel.value = params.division;
+divSel.addEventListener("change", (e) => { update({ division: +e.target.value }); flash(DIVS[params.division][1]); });
+document.getElementById("divMinus").onclick = () => stepDiv(-1);
+document.getElementById("divPlus").onclick = () => stepDiv(+1);
+function stepDiv(s) {
+  const n = Math.max(0, Math.min(DIVS.length - 1, params.division + s));
+  divSel.value = n;
+  update({ division: n });
+  flash(DIVS[n][1]);
+}
+function setSync(m) {
+  document.querySelectorAll("#syncMode button").forEach((b) => b.classList.toggle("on", b.dataset.m === m));
+  update({ sync: m === "sync" });
+}
+document.querySelectorAll("#syncMode button").forEach((b) => b.addEventListener("click", () => setSync(b.dataset.m)));
+const bpmKnob = makeKnob(document.getElementById("k_bpm"), { label: "BPM", value: (124 - 60) / 140, format: (v) => `${(60 + v * 140).toFixed(1)}`,
+  onChange: (v) => update({ bpm: 60 + v * 140 }) });
+const taps = [];
+function tap() {
+  const now = performance.now();
+  if (taps.length && now - taps[taps.length - 1] > 2000) taps.length = 0;
+  taps.push(now);
+  if (taps.length > 5) taps.shift();
+  if (taps.length >= 2) {
+    const span = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
+    const bpm = Math.min(200, Math.max(60, 60000 / span));
+    bpmKnob.set((bpm - 60) / 140);
+    document.getElementById("tapInfo").textContent = `${bpm.toFixed(1)} BPM from ${taps.length} taps`;
+  } else {
+    document.getElementById("tapInfo").textContent = "keep tapping…";
+  }
+}
+document.getElementById("tap").addEventListener("pointerdown", tap);
+document.getElementById("click").addEventListener("change", (e) => update({ clickOn: e.target.checked }));
+document.getElementById("clickOnly").addEventListener("click", async () => {
+  document.getElementById("click").checked = true;
+  update({ clickOn: true });
+  await ensureAudio();
+  if (ctx.state === "suspended") await ctx.resume();
+});
+let flashUntil = 0, flashText = "";
+function flash(t) { flashText = t; flashUntil = performance.now() + 1200; showDisp(); }
+function showDisp() {
+  const d = document.getElementById("disp");
+  d.textContent = performance.now() < flashUntil ? flashText : params.bpm.toFixed(1);
+}
+setInterval(showDisp, 200);
+
+document.getElementById("bypass").onclick = (ev) => { params.bypass = !params.bypass; ev.target.classList.toggle("on", params.bypass); update({}); };
+const cdEl = document.getElementById("cdelay");
+cdEl.oninput = () => update({ codecDelay: +cdEl.value });
+
+function refreshText() {
+  fxKnobs.forEach((k, i) => k.set(knobVals[params.effect][i], false));  // redraw only
+  document.getElementById("cdv").textContent = params.codecDelay + " samples";
+  document.getElementById("latv").textContent = ((64 + params.codecDelay) / 48).toFixed(2) + " ms";
+  const e = EFFECTS[params.effect];
+  const t = effectTime();
+  const beat = 60000 / params.bpm;
+  const what = params.effect === 0 ? "Pre-delay" : "Delay time";
+  const rows = [
+    ["Tempo sent", params.sync ? `${params.bpm.toFixed(1)} BPM (beat ${beat.toFixed(1)} ms)` : "none (SYNC off)"],
+    ["Division", DIVS[params.division][0]],
+    [what, `${(t.s * 1000).toFixed(1)} ms` + (t.synced ? "" : " (from knob 4)")],
+    ["Halved to fit", t.halved ? `${t.halved}× (max ${e.maxS * 1000} ms)` : "no"],
+    ["Knob 4", t.synced ? "ignored while synced" : "sets the time"],
+    ["Wet latency (DMA + codec)", `${((64 + params.codecDelay) / 48).toFixed(2)} ms`],
+  ];
+  document.getElementById("syncTable").innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+}
+
+// ---------- meters ----------
+const hist = [];
+const recent = [];
+function onMeter(m) {
+  recent.push(m);
+  if (recent.length > 5) recent.shift();
+  const sum = (k) => recent.reduce((a, r) => a + r[k], 0);
+  const inp = sum("inp");
+  const lit = (id, on) => document.getElementById(id).classList.toggle("on", on);
+  lit("l_input", m.clips.input > 0);
+  lit("l_adc", m.clips.adc > 0);
+  lit("l_dac", m.clips.dac > 0);
+  lit("l_output", m.clips.output > 0);
+  lit("l_digital", m.clips.digital > 0);
+  if (!(inp > 1e-12)) return;
+  const db = (x) => 10 * Math.log10(Math.max(x, 1e-12));
+  const dry = db(sum("dry") / inp);
+  const wet = db(sum("wet") / Math.max(sum("dry"), 1e-12));
+  const tot = db(sum("tot") / inp);
+  const show = (val, bar, x, lo, hi) => {
+    document.getElementById(val).textContent = `${x >= 0 ? "+" : ""}${x.toFixed(1)} dB`;
+    const z = (0 - lo) / (hi - lo);
+    const p = Math.min(1, Math.max(0, (x - lo) / (hi - lo)));
+    const el = document.getElementById(bar);
+    if (bar === "b_echo") { el.style.left = "0"; el.style.width = `${p * 100}%`; return; }
+    el.style.left = `${Math.min(p, z) * 100}%`;
+    el.style.width = `${Math.abs(p - z) * 100}%`;
+    el.style.background = bar === "b_dry" ? (x < -1 ? "#e5534b" : "#3fb6a8") : "#8b929c";
+  };
+  show("m_dry", "b_dry", dry, -12, 3);
+  show("m_echo", "b_echo", wet, -40, 0);
+  show("m_tot", "b_tot", tot, -12, 3);
+  const dbu = (v) => 20 * Math.log10(v / (0.7746 * Math.SQRT2) + 1e-9);
+  document.getElementById("peaks").innerHTML = [
+    ["Send peak (into the brick)", `${dbu(m.peakSend).toFixed(1)} dBu`],
+    ["Codec ADC peak", `${(20 * Math.log10(m.peakAdc + 1e-9)).toFixed(1)} dBFS`],
+    ["Wet peak at the brick's output", m.peakWet > 1e-6 ? `${dbu(m.peakWet).toFixed(1)} dBu` : "—"],
+    ["Return peak (brick output)", `${dbu(m.peakRet).toFixed(1)} dBu`],
+  ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+  hist.push({ dry, echo: wet + dry, x: params.xfx });
+  if (hist.length > 300) hist.shift();
+  drawHist();
+}
+function drawHist() {
+  const c = document.getElementById("hist");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  const y = (db) => H * (1 - (Math.max(-30, Math.min(3, db)) + 30) / 33);
+  g.strokeStyle = "#2e333b"; g.lineWidth = 1;
+  for (const d of [0, -6, -12, -18, -24]) { g.beginPath(); g.moveTo(0, y(d)); g.lineTo(W, y(d)); g.stroke(); g.fillStyle = "#555"; g.fillText(`${d} dB`, 4, y(d) - 2); }
+  const line = (key, color, map) => {
+    g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
+    hist.forEach((h, i) => { const X = W * i / 300; const Y = map(h[key]); i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke();
+  };
+  line("x", "#8b929c88", (v) => H * (1 - v));
+  line("echo", "#e8a33d", y);
+  line("dry", "#3fb6a8", y);
+}
+
+// ---------- test material (from kicad/reverb/simulation/engine/page_template.html) ----------
+/*TEST_JS*/
+
+// ---------- the processor: Xone:43 + firmware + board, the brick in WebAssembly ----------
+const PROCESSOR = `
+const DIV_BEATS = ${JSON.stringify(DIVS.map((d) => d[2]))};
+class XoneAndBrick {
+  constructor(module, fs) {
+    this.w = new WebAssembly.Instance(module, {}).exports;
+    if (this.w._initialize) this.w._initialize();
+    this.w.sim_init(12345);
+    this.fs = fs;
+    this.ptr = [0, 1, 2, 3, 4, 5].map((i) => this.w.sim_buffer(i) >> 2);
+    this.p = null;
+    this.a = 1; this.b = 0;
+    this.meterEvery = Math.round(fs * 0.1);
+    this.meterCount = 0;
+    this.acc = { inp: 0, dry: 0, wet: 0, tot: 0 };
+    this.digital = 0;
+    this.peakSend = 0; this.peakRet = 0;
+    this.clickPos = 0; this.clickEnv = 0; this.clickPh = 0; this.beatCount = 0;
+    this.clickDecay = Math.exp(-1 / (0.006 * fs));
+    this.onMeter = null;
+  }
+  set(p) {
+    const fx = p.knobs;
+    const bpm = p.sync ? p.bpm : 0;
+    this.w.sim_set(p.effect, p.variant, fx[0], fx[1], fx[2], fx[3], bpm, p.division);
+    this.w.sim_set_codec_delay(p.codecDelay);
+    this.w.sim_set_bypass(p.bypass ? 1 : 0);
+    this.vfs = Math.pow(10, p.sendDbu / 20) * 0.7746 * Math.SQRT2;  // volts for a 0 dBFS peak
+    const x = p.xfx;
+    this.ta = p.law === "lin" ? 1 - x : Math.cos(x * Math.PI / 2);
+    this.tb = p.law === "lin" ? x : Math.sin(x * Math.PI / 2);
+    if (!this.p) { this.a = this.ta; this.b = this.tb; }
+    this.p = p;
+  }
+  process(inL, inR, outL, outR, n) {
+    if (!this.p) { outL.fill(0); outR.fill(0); return; }
+    const p = this.p, vfs = this.vfs;
+    const sm = 1 - Math.exp(-1 / (0.015 * this.fs));
+    let m = new Float32Array(this.w.memory.buffer);
+    const xl = new Float32Array(n), xr = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let clk = 0;
+      if (p.clickOn) {
+        this.clickPos += 1;
+        const period = this.fs * 60 / Math.max(30, p.bpm || 120);
+        if (this.clickPos >= period) {
+          this.clickPos -= period;
+          this.clickEnv = this.beatCount % 4 === 0 ? 0.7 : 0.4;
+          this.beatCount++;
+          this.clickPh = 0;
+        }
+      }
+      if (this.clickEnv > 1e-4) {
+        clk = this.clickEnv * Math.sin(this.clickPh);
+        this.clickPh += 2 * Math.PI * 1800 / this.fs;
+        this.clickEnv *= this.clickDecay;
+      }
+      this.a += (this.ta - this.a) * sm;
+      this.b += (this.tb - this.b) * sm;
+      xl[i] = (inL[i] + clk) * vfs;
+      xr[i] = (inR[i] + clk) * vfs;
+      // Xone X:FX send: the knob sets how much goes to the loop
+      const sl = this.b * xl[i], sr = this.b * xr[i];
+      m[this.ptr[0] + i] = sl;
+      m[this.ptr[1] + i] = sr;
+      const ps = Math.max(Math.abs(sl), Math.abs(sr));
+      if (ps > this.peakSend) this.peakSend = ps;
+    }
+    this.w.sim_process(n);
+    m = new Float32Array(this.w.memory.buffer);
+    const a = this.acc;
+    for (let i = 0; i < n; i++) {
+      const retL = m[this.ptr[2] + i], retR = m[this.ptr[3] + i];
+      const wetL = m[this.ptr[4] + i], wetR = m[this.ptr[5] + i];
+      const pr = Math.max(Math.abs(retL), Math.abs(retR));
+      if (pr > this.peakRet) this.peakRet = pr;
+      // Xone mix bus: direct part + return
+      const mixL = this.a * xl[i] + retL;
+      const mixR = this.a * xr[i] + retR;
+      const oL = mixL / vfs * p.master;
+      const oR = mixR / vfs * p.master;
+      if (oL > 1 || oL < -1 || oR > 1 || oR < -1) this.digital++;
+      outL[i] = Math.max(-1, Math.min(1, oL));
+      outR[i] = Math.max(-1, Math.min(1, oR));
+      // meters: track part (direct + the brick's dry) vs wet part, relative to the untouched input
+      a.inp += xl[i] * xl[i] + xr[i] * xr[i];
+      const trL = mixL - wetL, trR = mixR - wetR;
+      a.dry += trL * trL + trR * trR;
+      a.wet += wetL * wetL + wetR * wetR;
+      a.tot += mixL * mixL + mixR * mixR;
+    }
+    this.meterCount += n;
+    if (this.meterCount >= this.meterEvery) {
+      this.meterCount = 0;
+      const st = [0, 1, 2, 3, 4, 5, 6].map((k) => this.w.sim_stat(k));
+      this.w.sim_reset_stats();
+      if (this.onMeter) this.onMeter({ inp: a.inp, dry: a.dry, wet: a.wet, tot: a.tot,
+        clips: { input: st[0], adc: st[1], dac: st[2], output: st[3], digital: this.digital },
+        peakSend: this.peakSend, peakRet: this.peakRet, peakWet: st[5], peakAdc: st[6] });
+      a.inp = a.dry = a.wet = a.tot = 0;
+      this.digital = 0; this.peakSend = 0; this.peakRet = 0;
+    }
+  }
+}
+`;
+
+// ---------- audio ----------
+const statusEl = document.getElementById("status");
+const player = document.getElementById("player");
+let ctx = null, port = null, mainEngine = null;
+function engineParams() {
+  return Object.assign({}, params, { knobs: knobVals[params.effect].slice() });
+}
+async function ensureAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+  if (ctx.sampleRate !== 48000) statusEl.textContent = `The browser runs at ${ctx.sampleRate} Hz, not 48 kHz: times are off by ${(48000 / ctx.sampleRate * 100 - 100).toFixed(1)} %.`;
+  const b64 = document.getElementById("wasm-b64").textContent.trim();
+  const module = await WebAssembly.compile(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+  const src = ctx.createMediaElementSource(player);
+  try {
+    const code = PROCESSOR + `
+      class BrickProcessor extends AudioWorkletProcessor {
+        constructor(o) {
+          super();
+          this.e = new XoneAndBrick(o.processorOptions.module, sampleRate);
+          this.e.onMeter = (m) => this.port.postMessage(m);
+          this.port.onmessage = (ev) => this.e.set(ev.data);
+          this.zero = new Float32Array(128);
+        }
+        process(inputs, outputs) {
+          const i = inputs[0], o = outputs[0];
+          const n = o[0].length;
+          const L = i && i[0] ? i[0] : this.zero.subarray(0, n);
+          const R = i && i[1] ? i[1] : L;
+          this.e.process(L, R, o[0], o[1] || o[0], n);
+          return true;
+        }
+      }
+      registerProcessor("xone-dsp-brick", BrickProcessor);`;
+    // a page opened from disk has a null origin: Chrome refuses a blob: worklet there but accepts a data: URL
+    try {
+      await ctx.audioWorklet.addModule("data:text/javascript;base64," + btoa(unescape(encodeURIComponent(code))));
+    } catch (e1) {
+      await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
+    }
+    const node = new AudioWorkletNode(ctx, "xone-dsp-brick", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+      processorOptions: { module } });
+    port = node.port;
+    port.onmessage = (ev) => onMeter(ev.data);
+    sendParams = () => port.postMessage(engineParams());
+    src.connect(node).connect(ctx.destination);
+  } catch (err) {
+    console.warn("AudioWorklet failed:", err && (err.stack || err.message || err));
+    // fallback: main thread (ScriptProcessor, 4096 frames = a multiple of the firmware's 32-frame block)
+    eval(PROCESSOR + "; window.__XB = XoneAndBrick;");
+    mainEngine = new window.__XB(module, ctx.sampleRate);
+    mainEngine.onMeter = onMeter;
+    const sp = ctx.createScriptProcessor(4096, 2, 2);
+    sp.onaudioprocess = (e) => {
+      const ib = e.inputBuffer, ob = e.outputBuffer;
+      mainEngine.process(ib.getChannelData(0), ib.getChannelData(1), ob.getChannelData(0), ob.getChannelData(1), ib.length);
+    };
+    sendParams = () => mainEngine.set(engineParams());
+    src.connect(sp).connect(ctx.destination);
+    statusEl.textContent = "AudioWorklet unavailable: running on the main thread.";
+  }
+  sendParams();
+}
+
+let currentUrl = null;
+function setSource(blob, name) {
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = URL.createObjectURL(blob);
+  player.src = currentUrl;
+  statusEl.textContent = name;
+}
+async function startWith(blob, name) {
+  setSource(blob, name);
+  await ensureAudio();
+  if (ctx.state === "suspended") await ctx.resume();
+  player.play();
+}
+document.getElementById("testLoop").onclick = () => startWith(renderTest("loop", 48000), "Built-in test loop, 124 BPM (−6 dBFS peak)");
+document.getElementById("testHits").onclick = () => startWith(renderTest("hits", 48000), "Single hits with silence: best for tails and repeats");
+document.getElementById("file").onchange = (ev) => { const f = ev.target.files[0]; if (f) startWith(f, f.name); };
+player.addEventListener("play", async () => { await ensureAudio(); if (ctx.state === "suspended") await ctx.resume(); });
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type !== "range" && e.target.type !== "checkbox") return;
+  if (e.key === " ") { e.preventDefault(); if (player.src) { player.paused ? player.play() : player.pause(); } }
+  if (e.key === "b" || e.key === "B") document.getElementById("bypass").click();
+  if (e.key === "t" || e.key === "T") tap();
+});
+
+buildFx();
+refreshText();
+</script>
+</body>
+</html>

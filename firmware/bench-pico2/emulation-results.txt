@@ -1,0 +1,6 @@
+Emulated (Unicorn, Cortex-M33): firmware\bench-pico2\build-emu\bench_pico2.elf; budget 3125 cycles per frame at 150 MHz
+effect            instr  cyc low cyc high  % low % high from RAM wet dBFS
+reverb plate        656      587      847  18.8%  27.1%     100%    -26.3
+reverb hall        1318     1290     1723  41.3%  55.1%     100%    -26.6
+delay stereo        179      169      226   5.4%   7.2%     100%    -21.7
+delay ping-pong     179      168      225   5.4%   7.2%     100%    -24.8
